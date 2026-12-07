@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "artifacts": {
+    "xunlian-zhushou": {
+      "id": "xunlian-zhushou",
+      "title": "训练助手",
+      "kind": "html",
+      "createdAt": "2026-12-07T04:45:55.651Z",
+      "updatedAt": "2026-12-07T04:45:55.651Z",
+      "rev": 1,
+      "files": [
+        "index.html"
+      ],
+      "description": "8 天循环训练助手：多组记录、动作库、热身冷身、进阶建议、数据看板与导出，数据只存在本机浏览器。"
+    }
+  },
+  "tombstones": []
+}

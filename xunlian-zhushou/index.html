@@ -1,0 +1,5333 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'" data-dsh-artifacts>
+<meta name="robots" content="noindex, nofollow" data-dsh-artifacts>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F4EE">
+<meta name="description" content="8 天循环训练助手：多组记录、动作库、热身冷身、进阶建议、数据看板、导出。数据只存在你的浏览器里。">
+<title>训练助手</title>
+<script>try{var th=localStorage.getItem("p8.theme");if(th==="neon"||th==="cream"||th==="swiss"||th==="paper")document.documentElement.setAttribute("data-theme",th);}catch(e){}</script>
+<style>
+  /* ============ 主题变量：默认 01 纸感极简 ============ */
+  :root{
+    --ink:#1B1A17; --gray:#6E675C; --soft:#A79F91;
+    --line:#E3DCCE; --bg:#F7F4EE; --card:#FFFDF9; --ok:#4B6B52; --warn:#A6583F;
+    --bg-out:#E8E2D7;
+    --card-2:#F4EEE3; --field:#FFFDF9;
+    --body:#4A4438; --line-strong:#C9BFAD; --track:#EAE3D5; --cur:#C9BFAD;
+    --accent:#A6583F; --accent-soft:#F3E3D7; --on-accent:#FFFDF9;
+    --on-ok:#FFFDF9; --danger:#B4452F;
+    --solid:#1B1A17; --on-solid:#F7F4EE;
+    --chip-on-bg:#1B1A17; --chip-on-fg:#F7F4EE;
+    --tag-bg:#F4E5D8; --tag-fg:#8A4A32;
+    --scrim:rgba(27,26,23,.42);
+    --shadow-card:none; --shadow-sm:none;
+    --body-shadow:0 0 0 1px rgba(27,26,23,.04), 0 24px 60px rgba(27,26,23,.08);
+    --card-bd:1px solid #E7E0D3;
+    --r-card:6px; --r-sm:6px; --r-btn:8px; --r-pill:999px; --r-sheet:14px;
+    --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    --font-display:"Songti SC","Source Han Serif SC","Noto Serif SC",SimSun,serif;
+    --font-num:"Songti SC","Source Han Serif SC","Noto Serif SC",SimSun,serif;
+    --title-ls:.01em; --label-ls:.02em;
+    --hover:#F5F0E7;
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A79F91' stroke-width='1.5'/%3E%3C/svg%3E");
+    --bar-h:3px; --bar-r:2px; --bar-fill:#A6583F;
+    --num-color:#1B1A17;
+    --tick-line:#C6BCA9; --tick-fg:#FFFDF9;
+  }
+
+  /* ============ 02 夜训霓虹 ============ */
+  html[data-theme="neon"]{
+    --bg:#0A0B0E; --bg-out:#060708;
+    --card:#14161C; --card-2:#1B1E26; --field:#171A21;
+    --ink:#EFF2F8; --body:#C6CCD9; --gray:#8C94A6; --soft:#5D6476;
+    --line:rgba(255,255,255,.1); --line-strong:rgba(255,255,255,.24); --track:rgba(255,255,255,.08); --cur:rgba(255,255,255,.35);
+    --accent:#D9FF4D; --accent-soft:rgba(217,255,77,.12); --on-accent:#0A0B0E;
+    --ok:#4BE3A0; --on-ok:#06120D;
+    --warn:#FFB86B; --danger:#FF6B5A;
+    --solid:#D9FF4D; --on-solid:#0A0B0E;
+    --chip-on-bg:#D9FF4D; --chip-on-fg:#0A0B0E;
+    --tag-bg:rgba(217,255,77,.14); --tag-fg:#D9FF4D;
+    --scrim:rgba(0,0,0,.62);
+    --shadow-card:0 18px 44px rgba(0,0,0,.5);
+    --shadow-sm:0 10px 26px rgba(0,0,0,.35);
+    --body-shadow:0 0 0 1px rgba(255,255,255,.05), 0 24px 60px rgba(0,0,0,.6);
+    --card-bd:1px solid rgba(255,255,255,.07);
+    --r-card:18px; --r-sm:14px; --r-btn:12px; --r-sheet:22px;
+    --font-display:inherit; --font-num:inherit;
+    --title-ls:-.02em; --label-ls:.02em;
+    --hover:rgba(255,255,255,.05);
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238C94A6' stroke-width='1.5'/%3E%3C/svg%3E");
+    --bar-h:6px; --bar-r:3px; --bar-fill:linear-gradient(90deg,#D9FF4D,#8CFFB0);
+    --num-color:#F7FAFF;
+    --tick-line:rgba(255,255,255,.22); --tick-fg:#06120D;
+  }
+
+  /* ============ 03 奶油柔光 ============ */
+  html[data-theme="cream"]{
+    --bg:#FFF7F1; --bg-out:#F3E3D6;
+    --card:#FFFFFF; --card-2:#FFF2EA; --field:#FFFFFF;
+    --ink:#332B27; --body:#5C4C44; --gray:#94837A; --soft:#C0AFA5;
+    --line:#F4E5D9; --line-strong:#E8D2C2; --track:#FBE9DF; --cur:#E8D2C2;
+    --accent:#FF7A59; --accent-soft:#FFEDE4; --on-accent:#FFFFFF;
+    --ok:#3FB98F; --on-ok:#FFFFFF;
+    --warn:#C97B3F; --danger:#C0503F;
+    --solid:#332B27; --on-solid:#FFF7F1;
+    --chip-on-bg:#FF7A59; --chip-on-fg:#FFFFFF;
+    --tag-bg:#FFEDE3; --tag-fg:#B4644F;
+    --scrim:rgba(51,43,39,.4);
+    --shadow-card:0 14px 30px rgba(255,122,89,.12), 0 2px 6px rgba(51,43,39,.04);
+    --shadow-sm:0 8px 20px rgba(255,122,89,.1);
+    --body-shadow:0 0 0 1px rgba(51,43,39,.03), 0 24px 60px rgba(51,43,39,.08);
+    --card-bd:0;
+    --r-card:24px; --r-sm:14px; --r-btn:14px; --r-sheet:26px;
+    --font-display:inherit; --font-num:inherit;
+    --title-ls:-.01em; --label-ls:.01em;
+    --hover:#FFF4EC;
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23C0AFA5' stroke-width='1.5'/%3E%3C/svg%3E");
+    --bar-h:6px; --bar-r:3px; --bar-fill:linear-gradient(90deg,#FFA07E,#FF7A59);
+    --num-color:#FF7A59;
+    --tick-line:#EAD9CD; --tick-fg:#FFFFFF;
+  }
+
+  /* ============ 04 瑞士白场 ============ */
+  html[data-theme="swiss"]{
+    --bg:#FFFFFF; --bg-out:#EDEDED;
+    --card:#FFFFFF; --card-2:#F4F4F4; --field:#FFFFFF;
+    --ink:#0A0A0A; --body:#3D3D3D; --gray:#6B6B6B; --soft:#9E9E9E;
+    --line:#E4E4E4; --line-strong:#0A0A0A; --track:#EDEDED; --cur:#DADADA;
+    --accent:#0B49F4; --accent-soft:#E9EFFF; --on-accent:#FFFFFF;
+    --ok:#0B49F4; --on-ok:#FFFFFF;
+    --warn:#0A0A0A; --danger:#D92D20;
+    --solid:#0A0A0A; --on-solid:#FFFFFF;
+    --chip-on-bg:#0B49F4; --chip-on-fg:#FFFFFF;
+    --tag-bg:#E9EFFF; --tag-fg:#0B49F4;
+    --scrim:rgba(10,10,10,.45);
+    --shadow-card:none; --shadow-sm:none;
+    --body-shadow:0 0 0 1px rgba(10,10,10,.08);
+    --card-bd:1px solid #0A0A0A;
+    --r-card:0; --r-sm:0; --r-btn:0; --r-pill:0; --r-sheet:0;
+    --font-display:"Helvetica Neue",Helvetica,Arial,"PingFang SC",sans-serif;
+    --font-num:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    --title-ls:-.03em; --label-ls:.12em;
+    --hover:#F7F7F7;
+    --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%230A0A0A' stroke-width='1.5'/%3E%3C/svg%3E");
+    --bar-h:4px; --bar-r:0; --bar-fill:#0B49F4;
+    --num-color:#0A0A0A;
+    --tick-line:#0A0A0A; --tick-fg:#FFFFFF;
+  }
+  html[data-theme="swiss"] body{
+    background-color:#fff;
+    background-image:
+      linear-gradient(rgba(10,10,10,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,10,10,.05) 1px, transparent 1px);
+    background-size:24px 24px;
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{color-scheme:light}
+  html[data-theme="neon"]{color-scheme:dark; scrollbar-color:rgba(255,255,255,.22) #0A0B0E}
+  input[type=checkbox]{accent-color:var(--accent)}
+  html{margin:0; background:var(--bg-out)}
+  body.timing{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+  body{
+    margin:0 auto; max-width:560px;
+    background:var(--bg); color:var(--ink);
+    box-shadow:var(--body-shadow);
+    font:15px/1.5 var(--font);
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  }
+  .top{
+    position:sticky; top:0; z-index:9;
+    display:flex; align-items:flex-end; justify-content:flex-start; gap:10px;
+    padding:calc(14px + env(safe-area-inset-top)) 18px 6px;
+    background:var(--bg); box-shadow:0 1px 0 var(--line);
+  }
+  .brand{font-family:var(--font-display); font-size:19px; font-weight:700; letter-spacing:var(--title-ls)}
+  .plan-pill{
+    display:flex; align-items:center; gap:4px; margin-bottom:2px; max-width:54vw;
+    border:1px solid var(--line); background:var(--card); border-radius:var(--r-pill);
+    padding:3px 10px; font:inherit; font-size:12px; color:var(--gray);
+    touch-action:manipulation;
+  }
+  #planBtnText{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .plan-pill i{font-style:normal; font-size:9px; color:var(--soft)}
+  .plan-pill:active{background:var(--hover)}
+  .today{font-size:12px; color:var(--gray); text-align:right; margin-left:auto; letter-spacing:var(--label-ls)}
+  .streak{font-size:11px; color:var(--soft); margin-top:2px}
+  .days{display:flex; gap:6px; overflow-x:auto; padding:8px 18px 8px; scrollbar-width:none}
+  .days::-webkit-scrollbar{display:none}
+  .chip{
+    flex:1 1 0; min-width:39px; height:36px; padding:0;
+    border-radius:var(--r-pill); border:1px solid var(--line); background:var(--card);
+    color:var(--gray); font-size:13px; font-family:inherit; position:relative;
+    touch-action:manipulation;
+  }
+  .chip.active{background:var(--chip-on-bg); border-color:var(--chip-on-bg); color:var(--chip-on-fg); font-weight:600}
+  .chip .dot{position:absolute; top:7px; right:8px; width:5px; height:5px; border-radius:50%; background:var(--ok)}
+  .chip.active .dot{background:var(--chip-on-fg)}
+
+  .datebar{position:relative; display:flex; align-items:center; justify-content:center;
+    gap:10px; padding:0 18px 10px; min-height:30px}
+  .datebar button{
+    height:30px; min-width:32px; padding:0 8px; border:1px solid var(--line);
+    background:var(--card); border-radius:var(--r-btn); color:var(--gray); font:inherit; font-size:13px;
+    touch-action:manipulation;
+  }
+  .datebar .dl{font-size:13px; text-align:center}
+  .datebar .dl span{color:var(--soft); font-size:12px; margin-left:4px}
+  .datebar .today-btn{position:absolute; right:18px; top:0; color:var(--ink); border-color:var(--line-strong)}
+
+  main{padding:0 18px}
+  .wrap{padding:0 18px}
+  .card{
+    background:var(--card); border:var(--card-bd); border-radius:var(--r-card);
+    padding:16px 14px 14px;
+    box-shadow:var(--shadow-card);
+    margin-bottom:14px;
+  }
+  .head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:10px}
+  .h-title{font-family:var(--font-display); font-size:17px; font-weight:700; letter-spacing:var(--title-ls)}
+  .h-sub{font-size:12px; color:var(--gray); white-space:nowrap; letter-spacing:var(--label-ls)}
+  .tag{font-size:10px; padding:2px 6px; border-radius:var(--r-sm); background:var(--tag-bg); color:var(--tag-fg); margin-left:6px; vertical-align:2px; font-weight:400}
+  .bar{height:var(--bar-h); border-radius:var(--bar-r); background:var(--track); overflow:hidden; margin-bottom:4px}
+  .bar>i{display:block; height:100%; width:0; background:var(--bar-fill); transition:width .18s}
+  .countrow{display:flex; align-items:center; justify-content:space-between; margin-bottom:2px}
+  .day-vol{font-size:11px; color:var(--ok); font-weight:600; font-variant-numeric:tabular-nums}
+  .count{font-size:11px; color:var(--soft); letter-spacing:var(--label-ls)}
+  .count.done{color:var(--ok); font-weight:600}
+  .toggle{
+    font-size:11px; color:var(--gray); background:var(--card); border:1px solid var(--line);
+    border-radius:var(--r-pill); padding:3px 10px; font-family:inherit; touch-action:manipulation;
+  }
+  .toggle.on{color:var(--ink); border-color:var(--line-strong)}
+
+  .row{
+    display:grid; grid-template-columns:26px 1fr auto auto; gap:10px; align-items:flex-start;
+    width:100%; padding:12px 0; border:0; border-bottom:1px solid var(--line);
+    background:none; text-align:left; color:inherit; font-family:inherit;
+  }
+  .row:last-of-type{border-bottom:0}
+  .tick{
+    position:relative;
+    margin-top:2px; width:22px; height:22px; padding:0; border-radius:50%; border:1.5px solid var(--tick-line);
+    display:flex; align-items:center; justify-content:center; background:var(--card);
+    font:12px/1 inherit; color:var(--tick-fg); transition:.15s; touch-action:manipulation;
+  }
+  .tick::after{content:""; position:absolute; inset:-11px -8px}
+  .row.done .tick{background:var(--ok); border-color:var(--ok)}
+  .body{display:flex; flex-direction:column; min-width:0}
+  .nline{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+  .name{font-size:15px}
+  .swap{
+    position:relative;
+    font-size:11px; line-height:1.5; color:var(--gray); background:var(--card);
+    border:1px solid var(--line); border-radius:var(--r-pill); padding:1px 9px;
+    font-family:inherit; touch-action:manipulation;
+  }
+  .swap::after{content:""; position:absolute; top:-9px; bottom:-9px; left:-3px; right:-7px}
+  .row.swapped .swap{color:var(--ink); border-color:var(--line-strong); background:var(--card-2)}
+  .from{font-size:10.5px; color:var(--soft); margin-top:2px}
+  .meta{display:flex; flex-direction:column; align-items:flex-end; gap:1px; margin-top:2px; padding:2px 0 2px 6px;
+    border:0; background:none; font:inherit; color:inherit; text-align:right}
+  .meta b{font-size:14px; font-weight:600; font-variant-numeric:tabular-nums}
+  .meta em{font-size:11px; color:var(--gray); font-style:normal; white-space:nowrap}
+  .meta .rec{font-size:11px; color:var(--ok); font-weight:600}
+  .meta .vol{font-size:11px; color:var(--ok); font-weight:600; white-space:nowrap}
+  .up-mark{font-style:normal; font-weight:700; color:var(--accent); font-size:13px; margin-right:1px}
+  .prog{
+    align-self:flex-start; margin-top:4px; border:1px solid var(--line); background:var(--card-2);
+    border-radius:var(--r-pill); padding:1px 8px; font:inherit; font-size:10.5px; color:var(--gray);
+    touch-action:manipulation;
+  }
+  .m-exp{
+    flex:0 0 auto; align-self:flex-start; margin-top:2px; width:24px; height:24px;
+    border:1px solid var(--line); border-radius:var(--r-btn); background:var(--card);
+    color:var(--gray); font:12px/1 inherit; padding:0; touch-action:manipulation;
+  }
+  .m-exp.on{color:var(--accent); border-color:var(--accent)}
+  .set-detail{
+    display:none; margin:-4px 0 8px 36px; padding:8px 10px; border:1px dashed var(--line);
+    border-radius:var(--r-sm); background:var(--card-2); flex-wrap:wrap; gap:6px;
+  }
+  .set-detail.open{display:flex}
+  .sd-set{display:inline-flex; align-items:baseline; gap:4px; font-size:11.5px; color:var(--body)}
+  .sd-set i{
+    font-style:normal; font-size:9.5px; color:var(--soft); border:1px solid var(--line);
+    border-radius:4px; padding:0 4px; line-height:1.5;
+  }
+  .row.done .name{color:var(--soft)}
+  .row.done .meta{opacity:.75}
+  .note{margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); font-size:12px; color:var(--gray)}
+  .rest-line{display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px}
+  .rest-line:last-of-type{border-bottom:0}
+
+  .warm{margin-bottom:10px; padding:10px 12px; border:1px dashed var(--line); border-radius:var(--r-sm); background:var(--card-2)}
+  .warm-h{font-size:11px; color:var(--gray); letter-spacing:var(--label-ls); margin-bottom:6px}
+  .warm-h span{color:var(--accent); font-weight:600}
+  .warm-item{
+    display:flex; align-items:center; gap:8px; width:100%; padding:6px 0;
+    border:0; border-top:1px solid var(--line); background:none; font:inherit;
+    color:var(--body); font-size:13px; text-align:left; touch-action:manipulation;
+  }
+  .warm-item:first-of-type{border-top:0}
+  .w-tick{width:18px; height:18px; border-radius:50%; border:1.5px solid var(--tick-line);
+    display:grid; place-items:center; font-size:10px; color:var(--tick-fg); flex:0 0 auto}
+  .warm-item.on .w-tick{background:var(--ok); border-color:var(--ok)}
+  .warm-item.on .w-name{color:var(--soft)}
+  .w-name{flex:1; min-width:0}
+  .w-cue{font-size:10.5px; color:var(--accent); flex:0 0 auto}
+  .cool{margin-top:10px; padding:12px; border:1px dashed var(--line); border-radius:var(--r-sm); background:var(--card-2)}
+  .cool.done{border-color:var(--ok)}
+  .cool-h{font-size:11px; color:var(--gray); letter-spacing:var(--label-ls); margin-bottom:6px}
+  .cool-list{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+  .cool-item{font-size:12px; color:var(--body); border:1px solid var(--line); border-radius:var(--r-pill); padding:2px 9px}
+  .cool-done{border:1px solid var(--line-strong); background:var(--card); border-radius:var(--r-btn);
+    color:var(--ink); font:inherit; font-size:12.5px; padding:7px 12px; touch-action:manipulation}
+  .cool-ok{font-size:12px; color:var(--ok); font-weight:600}
+  .pref{display:flex; align-items:center; gap:8px; padding:9px 2px; border-bottom:1px solid var(--line); font-size:13.5px; color:var(--ink)}
+  .pref:last-child{border-bottom:0}
+  .pref span{flex:1}
+
+  .daylog{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line)}
+  .dl-head{display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:11px; color:var(--gray)}
+  .dl-label{letter-spacing:var(--label-ls)}
+  .dl-dur{display:flex; align-items:center; gap:5px}
+  .dl-dur input{width:58px; height:26px; border:1px solid var(--line); border-radius:var(--r-sm);
+    text-align:center; font:inherit; font-size:12px; color:var(--ink); background:var(--field)}
+  .dl-note{width:100%; height:34px; margin-top:8px; border:1px solid var(--line); border-radius:var(--r-sm);
+    padding:0 10px; font:inherit; font-size:12.5px; color:var(--ink); background:var(--field)}
+  .dl-tags{display:flex; gap:6px; margin-top:8px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none}
+  .dl-tags::-webkit-scrollbar{display:none}
+  .dl-tag{flex:0 0 auto; border:1px solid var(--line); background:var(--card); border-radius:var(--r-pill);
+    padding:4px 10px; min-height:26px; font:inherit; font-size:11.5px; color:var(--gray); touch-action:manipulation}
+  .dl-tag.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent)}
+
+  details{
+    background:var(--card); border:var(--card-bd); border-radius:var(--r-card); padding:14px 16px; margin-bottom:12px;
+    box-shadow:var(--shadow-sm);
+  }
+  summary{
+    font-size:14px; font-weight:600; cursor:pointer; list-style:none;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋"; color:var(--soft); font-weight:400}
+  details[open] summary::after{content:"－"}
+  details p{margin:10px 0 0; font-size:13px; color:var(--body)}
+  details p b{font-weight:600}
+  .kv{display:flex; gap:8px; margin-top:10px; align-items:center}
+  .kv select{
+    flex:1 1 0; min-width:0; border:1px solid var(--line); border-radius:var(--r-btn);
+    padding:10px 20px 10px 8px; font:inherit; font-size:14px; color:var(--ink);
+    background:var(--field) var(--chev) no-repeat right 8px center;
+    background-size:10px 6px;
+    -webkit-appearance:none; appearance:none; text-align:center;
+  }
+  .kv select option{background:var(--card); color:var(--ink)}
+  .kv button{
+    flex:0 0 auto; border:1px solid var(--line); background:var(--card); border-radius:var(--r-btn);
+    padding:10px 14px; font:inherit; font-size:13px; color:var(--gray);
+    touch-action:manipulation;
+  }
+  .hit{margin-top:10px; display:flex; gap:8px}
+  .hit button{
+    flex:1; border:1px solid var(--line); background:var(--card); border-radius:var(--r-btn);
+    padding:11px 0; font:inherit; font-size:13px; color:var(--gray);
+    touch-action:manipulation;
+  }
+
+  .themes{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+  .theme-opt{
+    display:flex; align-items:center; gap:8px; padding:10px 11px;
+    border:1px solid var(--line); background:var(--card); border-radius:var(--r-btn);
+    font:inherit; font-size:12.5px; color:var(--ink); text-align:left;
+    touch-action:manipulation;
+  }
+  .theme-opt .tp{display:flex; gap:3px; flex:0 0 auto}
+  .theme-opt .tp i{width:12px; height:12px; border-radius:50%; border:1px solid var(--line); display:block}
+  .theme-opt .tp-name{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .theme-opt .tp-check{margin-left:auto; font-size:11px; color:var(--accent); opacity:0}
+  .theme-opt.on{border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent)}
+  .theme-opt.on .tp-check{opacity:1}
+
+  .stats{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px; text-align:center}
+  .stats div{background:var(--card-2); border-radius:var(--r-sm); padding:12px 0}
+  .stats b{display:block; font-size:20px; font-weight:700}
+  .stats span{font-size:11px; color:var(--gray)}
+
+  /* 数据看板 */
+  .rep-tabs{display:flex; gap:6px; margin-top:10px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none}
+  .rep-tabs::-webkit-scrollbar{display:none}
+  .rep-tabs button{flex:0 0 auto; height:30px; padding:0 12px; border:1px solid var(--line);
+    border-radius:var(--r-pill); background:var(--card); font:inherit; font-size:12px; color:var(--gray);
+    touch-action:manipulation}
+  .rep-tabs button.on{background:var(--chip-on-bg); border-color:var(--chip-on-bg); color:var(--chip-on-fg)}
+  .rep-seg{display:flex; gap:6px; margin:10px 0 8px}
+  .rep-seg button{flex:1; height:32px; border:1px solid var(--line); border-radius:var(--r-sm);
+    background:var(--card); font:inherit; font-size:12px; color:var(--gray); touch-action:manipulation}
+  .rep-seg button.on{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+  .rep-sum{font-size:12px; color:var(--gray); margin-bottom:8px}
+  .rep-sum b{color:var(--ink); font-weight:600}
+  .bars{display:flex; align-items:flex-end; gap:6px; height:104px; padding-top:4px}
+  .bcol{flex:1; min-width:0; height:100%; display:flex; flex-direction:column; justify-content:flex-end;
+    align-items:center; gap:4px}
+  .bcol i{width:100%; max-width:26px; background:var(--bar-fill); border-radius:var(--bar-r) var(--bar-r) 0 0;
+    min-height:2px; opacity:.9}
+  .bcol span{font-size:9px; color:var(--soft); white-space:nowrap}
+  .bar-legend{font-size:10.5px; color:var(--soft); margin-top:8px; line-height:1.6}
+  .rep-exports{display:flex; gap:8px; margin-top:10px}
+  .rep-export{flex:1; height:34px; border:1px dashed var(--line-strong);
+    border-radius:var(--r-sm); background:none; color:var(--gray); font:inherit; font-size:12px;
+    touch-action:manipulation}
+  .pdist{margin-top:10px}
+  .pd-row{display:grid; grid-template-columns:26px 1fr 44px; gap:8px; align-items:center; margin-bottom:8px}
+  .pd-name{font-size:12px; color:var(--body)}
+  .pd-bar{height:8px; background:var(--track); border-radius:4px; overflow:hidden}
+  .pd-bar i{display:block; height:100%; background:var(--bar-fill); border-radius:4px}
+  .pd-val{font-size:11px; color:var(--gray); text-align:right; font-variant-numeric:tabular-nums}
+  .rep-empty{font-size:12px; color:var(--soft); padding:14px 0; text-align:center}
+  .ex-list{margin-top:4px}
+  .ex-item{border-bottom:1px solid var(--line)}
+  .ex-item:last-child{border-bottom:0}
+  .ex-row{display:flex; align-items:center; gap:8px; width:100%; padding:10px 0; border:0; background:none;
+    font:inherit; color:var(--ink); text-align:left; touch-action:manipulation}
+  .ex-name{flex:1; min-width:0; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .ex-meta{font-size:11px; color:var(--gray); white-space:nowrap}
+  .ex-meta em{font-style:normal; color:var(--ok); font-size:10px; margin-left:4px}
+  .ex-arrow{width:16px; text-align:center; color:var(--soft); font-size:11px}
+  .ex-detail{padding:4px 0 12px}
+  .spark{width:100%; height:90px; display:block}
+  .spark-x{display:flex; justify-content:space-between; font-size:10px; color:var(--soft); margin-top:2px}
+  .spark-cap{font-size:10.5px; color:var(--gray); margin-top:4px}
+  .spark-one{font-size:12px; color:var(--gray); padding:10px 0}
+  .log-list{margin-top:8px}
+  .log-item{padding:10px 0; border-bottom:1px solid var(--line)}
+  .log-item:last-child{border-bottom:0}
+  .log-top{display:flex; justify-content:space-between; gap:8px; font-size:12px}
+  .log-date{color:var(--ink); font-weight:600}
+  .log-sum{color:var(--soft); font-size:11px}
+  .log-tags{display:flex; flex-wrap:wrap; gap:4px; margin-top:6px}
+  .log-tags span{font-size:10.5px; color:var(--accent); background:var(--accent-soft);
+    border-radius:var(--r-pill); padding:1px 8px}
+  .log-note{font-size:12px; color:var(--body); margin-top:6px; line-height:1.6}
+
+  .p-line{display:flex; align-items:baseline; justify-content:space-between; margin-top:2px}
+  .p-num b{font-family:var(--font-num); font-size:30px; font-weight:700; letter-spacing:-.5px; color:var(--num-color)}
+  .p-num span{font-size:13px; color:var(--gray); margin-left:4px}
+  .p-sub{font-size:12px; color:var(--soft)}
+  .p-actions{display:flex; gap:8px; margin-top:12px}
+  .p-actions button{flex:1; height:42px; border-radius:var(--r-btn); border:1px solid var(--line);
+    background:var(--card); font:inherit; font-size:14px; color:var(--ink); touch-action:manipulation}
+  .p-actions button:active{background:var(--hover)}
+  .p-actions button.ghost{flex:0 0 64px; color:var(--gray); font-size:12px}
+  .p-weight{display:flex; align-items:center; gap:8px; margin-top:14px; padding-top:12px;
+    border-top:1px dashed var(--line); font-size:12px; color:var(--gray)}
+  .p-weight input{width:66px; border:1px solid var(--line); border-radius:var(--r-btn); padding:8px 6px;
+    font:inherit; font-size:14px; text-align:center; color:var(--ink); background:var(--field)}
+  .p-weight .sp{flex:1}
+  .p-hint{margin-top:10px; font-size:11px; color:var(--soft); line-height:1.6}
+
+  .cycle{display:flex; gap:5px; margin:0 2px 10px}
+  .cycle i{flex:1; height:4px; border-radius:2px; background:var(--track); transition:background .3s}
+  .cycle i.cur{background:var(--cur)}
+  .cycle i.done{background:var(--ink)}
+  .card.complete{
+    box-shadow:0 0 0 2px var(--ok);
+    box-shadow:inset 0 0 0 1px var(--ok), 0 0 0 6px color-mix(in srgb, var(--ok) 10%, transparent);
+    animation:glow .9s ease;
+  }
+  @keyframes glow{
+    0%{box-shadow:inset 0 0 0 1px var(--ok), 0 0 0 0 color-mix(in srgb, var(--ok) 28%, transparent)}
+    100%{box-shadow:inset 0 0 0 1px var(--ok), 0 0 0 12px transparent}
+  }
+  .card.complete .bar>i{background:var(--ok)}
+  .row.flash{animation:flash .6s ease}
+  @keyframes flash{0%{background:color-mix(in srgb, var(--ok) 10%, transparent)}100%{background:transparent}}
+  .tick.pop{animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+  .toast{position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 16px); background:var(--solid); color:var(--on-solid); font-size:13px;
+    padding:10px 18px; border-radius:var(--r-pill); opacity:0; pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease; z-index:60; white-space:nowrap}
+  .toast.show{opacity:1; transform:translate(-50%, 0)}
+  .confetti{position:fixed; inset:0; pointer-events:none; z-index:55; overflow:hidden}
+  .confetti i{position:absolute; width:7px; height:7px; border-radius:2px; opacity:0;
+    animation:burst .85s ease-out forwards}
+  @keyframes burst{0%{opacity:1; transform:translate(0,0) scale(1)}
+    100%{opacity:0; transform:translate(var(--dx), var(--dy)) scale(.6) rotate(160deg)}}
+
+  .timerbar{position:fixed; left:50%; transform:translateX(-50%);
+    width:min(524px, calc(100% - 36px)); bottom:calc(14px + env(safe-area-inset-bottom));
+    display:none; align-items:center; gap:10px; background:var(--solid); color:var(--on-solid);
+    border-radius:var(--r-card); padding:10px 14px; z-index:58;
+    box-shadow:0 10px 24px rgba(0,0,0,.18)}
+  .timerbar.show{display:flex}
+  .timerbar .tt{display:flex; flex-direction:column; line-height:1.2}
+  .timerbar b{font-size:17px; font-variant-numeric:tabular-nums}
+  .timerbar small{font-size:11px; opacity:.65}
+  .timerbar button{
+    border:0; background:color-mix(in srgb, var(--on-solid) 16%, transparent); color:var(--on-solid); font:inherit;
+    font-size:12px; padding:8px 10px; border-radius:var(--r-btn); touch-action:manipulation;
+  }
+  .timerbar button:first-of-type{margin-left:auto}
+
+  .sheet{position:fixed; inset:0; z-index:70; display:none}
+  .sheet.show{display:block}
+  .sheet .bg{position:absolute; inset:0; background:var(--scrim)}
+  .sheet .panel{
+    position:absolute; left:0; right:0; bottom:0; margin:0 auto; max-width:560px; background:var(--card);
+    border-radius:var(--r-sheet) var(--r-sheet) 0 0; padding:18px 18px calc(20px + env(safe-area-inset-bottom));
+    animation:up .22s ease; max-height:90vh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  }
+  @keyframes up{from{transform:translateY(24px); opacity:.6}to{transform:none; opacity:1}}
+  .s-title{font-family:var(--font-display); font-size:16px; font-weight:700; letter-spacing:var(--title-ls)}
+  .s-title span{font-size:12px; color:var(--gray); font-weight:400; margin-left:6px}
+  .s-last{font-size:12px; color:var(--gray); margin-top:6px}
+  .stepper{display:flex; align-items:center; gap:10px; margin-top:12px}
+  .stepper button{
+    width:46px; height:46px; border-radius:var(--r-btn); border:1px solid var(--line);
+    background:var(--card); font-size:20px; color:var(--ink); touch-action:manipulation;
+  }
+  .stepper input{
+    flex:1; min-width:0; height:46px; border:1px solid var(--line); border-radius:var(--r-btn);
+    text-align:center; font:inherit; font-size:18px; color:var(--ink); background:var(--field);
+  }
+  .stepper span{width:22px; font-size:12px; color:var(--gray); text-align:center}
+  .s-rec{margin-top:12px; padding-top:10px; border-top:1px dashed var(--line);
+    font-size:12.5px; line-height:1.5; color:var(--gray)}
+  .s-rec b{font-weight:600; color:var(--ink)}
+  .s-rec em{font-style:normal; font-weight:600; color:var(--ok)}
+  .s-sug{font-size:12px; color:var(--ok); margin-top:10px; min-height:18px}
+  .s-actions{display:flex; gap:10px; margin-top:16px}
+  .s-actions button{
+    flex:1; height:46px; border-radius:var(--r-btn); border:1px solid var(--line);
+    background:var(--card); font:inherit; font-size:15px; color:var(--gray);
+  }
+  .s-actions button.primary{background:var(--solid); border-color:var(--solid); color:var(--on-solid)}
+
+  /* 多组记录弹层 */
+  .set-head{display:grid; grid-template-columns:26px 1fr 1fr 64px 26px; gap:8px; margin-top:14px;
+    font-size:10.5px; color:var(--soft); letter-spacing:var(--label-ls)}
+  .set-head span{text-align:center}
+  .set-head .sh-no{text-align:left}
+  .set-head .sh-x{width:26px}
+  .set-rows{margin-top:6px; display:flex; flex-direction:column; gap:8px}
+  .srow{display:grid; grid-template-columns:26px 1fr 1fr 64px 26px; gap:8px; align-items:center}
+  .srow .s-no{
+    font-size:12px; color:var(--gray); text-align:left; font-variant-numeric:tabular-nums;
+  }
+  .srow input, .srow select{
+    min-width:0; height:40px; border:1px solid var(--line); border-radius:var(--r-btn);
+    text-align:center; font:inherit; font-size:14px; color:var(--ink); background:var(--field);
+  }
+  .srow select{font-size:12px; color:var(--gray); -webkit-appearance:none; appearance:none}
+  .srow .s-del{
+    width:26px; height:26px; border:0; background:none; color:var(--soft); font-size:14px;
+    padding:0; touch-action:manipulation;
+  }
+  .set-add{
+    margin-top:10px; width:100%; height:38px; border:1px dashed var(--line-strong); border-radius:var(--r-btn);
+    background:none; color:var(--gray); font:inherit; font-size:13px; touch-action:manipulation;
+  }
+  .s-vol{margin-top:10px; font-size:12px; color:var(--gray); font-variant-numeric:tabular-nums}
+  .s-advice{margin-top:8px; font-size:12.5px; min-height:16px}
+  .s-advice .adv{font-weight:600}
+  .s-advice .adv.up{color:var(--accent)}
+  .s-advice .adv.down{color:var(--warn)}
+  .s-advice .adv.ok{color:var(--ok)}
+
+  .swap-list{margin-top:12px; display:flex; flex-direction:column; gap:8px}
+  .swap-list .opt{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    width:100%; padding:13px 14px; border:1px solid var(--line); border-radius:var(--r-btn);
+    background:var(--card); font:inherit; font-size:14.5px; color:var(--ink); text-align:left;
+    touch-action:manipulation;
+  }
+  .swap-list .opt.on{border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink)}
+  .swap-list .opt .opt-t{font-size:11px; color:var(--soft); white-space:nowrap}
+  .swap-list .opt .opt-desc{font-size:11.5px; color:var(--gray); font-weight:400}
+  .swap-list .opt.on .opt-t{color:var(--ink)}
+  .sheet textarea{
+    width:100%; height:150px; margin-top:12px; border:1px solid var(--line);
+    border-radius:var(--r-sm); padding:10px; font:12px/1.5 ui-monospace,Menlo,monospace;
+    color:var(--body); resize:none; background:var(--field);
+  }
+  @media (min-width: 1000px){
+    body{max-width:1120px; display:grid; grid-template-columns:minmax(0,1fr) 400px;
+      column-gap:28px; align-items:start; padding-left:24px; padding-right:24px}
+    .top{grid-column:1 / -1; grid-row:1; padding-left:0; padding-right:0}
+    .views{grid-column:1 / -1; grid-row:2; padding-left:0; padding-right:0}
+    .days{grid-column:1; grid-row:3; padding-left:0; padding-right:0}
+    .datebar{grid-column:1; grid-row:4; padding-left:0; padding-right:0}
+    .datebar .today-btn{right:0}
+    main{grid-column:1; grid-row:5; padding:0}
+    .side{grid-column:2; grid-row:5}
+    .wrap{padding:0}
+    footer{grid-column:1 / -1; grid-row:6}
+    body.view-lib #libView{grid-column:1 / -1; grid-row:3; padding:0}
+  }
+  @media (hover:hover) and (pointer:fine){
+    .row:hover{background:var(--hover)}
+    .chip:hover{border-color:var(--line-strong)}
+    .datebar button:hover,
+    .p-actions button:hover,
+    .hit button:hover,
+    .toggle:hover{background:var(--hover)}
+    .stepper button:hover{background:var(--hover)}
+  }
+  html[data-theme="paper"] .chip{
+    background:transparent; border-color:transparent; border-bottom:1px solid var(--line);
+    border-radius:0; height:34px;
+  }
+  html[data-theme="paper"] .chip.active{
+    background:transparent; border-color:transparent; border-bottom:2px solid var(--ink);
+    color:var(--ink); font-weight:700;
+  }
+  html[data-theme="paper"] .chip.active .dot{background:var(--accent)}
+  html[data-theme="paper"] .chip:hover{border-color:transparent; border-bottom-color:var(--line-strong)}
+  html[data-theme="neon"] .chip.active{
+    box-shadow:0 0 0 1px var(--accent), 0 0 18px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  html[data-theme="neon"] .chip.active .dot{background:var(--chip-on-fg)}
+  html[data-theme="neon"] .bar>i{box-shadow:0 0 12px color-mix(in srgb, var(--accent) 45%, transparent)}
+  html[data-theme="neon"] .p-num b{text-shadow:0 0 26px color-mix(in srgb, var(--accent) 22%, transparent)}
+  html[data-theme="neon"] .fab{box-shadow:0 8px 26px color-mix(in srgb, var(--accent) 28%, transparent)}
+  html[data-theme="cream"] .chip.active{box-shadow:0 6px 14px color-mix(in srgb, var(--accent) 30%, transparent)}
+  html[data-theme="cream"] .fab{box-shadow:0 10px 22px rgba(51,43,39,.22)}
+  html[data-theme="swiss"] .chip{border-radius:0; border-color:#DADADA}
+  html[data-theme="swiss"] .tick{border-radius:0}
+  html[data-theme="swiss"] .fab{border-radius:0}
+  html[data-theme="swiss"] .themes .tp i{border-radius:0}
+
+  .views{display:flex; gap:6px; padding:8px 18px 0}
+  .views button{flex:1; height:34px; border:1px solid var(--line); background:var(--card);
+    border-radius:var(--r-btn); color:var(--gray); font:inherit; font-size:13px; touch-action:manipulation}
+  .views button.on{background:var(--chip-on-bg); border-color:var(--chip-on-bg); color:var(--chip-on-fg)}
+  #libView{display:none; padding:0 18px}
+  body.view-lib #libView{display:block}
+  body.view-lib .days, body.view-lib .datebar, body.view-lib main,
+  body.view-lib footer{display:none}
+  body.view-lib .side > .wrap, body.view-lib .side > details{display:none}
+  #libQ{width:100%; height:40px; border:1px solid var(--line); border-radius:var(--r-btn);
+    padding:0 12px; font:inherit; font-size:14px; color:var(--ink); background:var(--field); margin:10px 0 8px}
+  #libQ::placeholder{color:var(--soft)}
+  #libCats{display:flex; gap:6px; overflow-x:auto; padding:2px 0 8px; scrollbar-width:none}
+  #libCats::-webkit-scrollbar{display:none}
+  .lib-tab{flex:0 0 auto; height:32px; padding:0 12px; border-radius:var(--r-pill); border:1px solid var(--line);
+    background:var(--card); color:var(--gray); font:inherit; font-size:12.5px; touch-action:manipulation}
+  .lib-tab.on{background:var(--chip-on-bg); border-color:var(--chip-on-bg); color:var(--chip-on-fg)}
+  #libTypes{display:flex; gap:6px; flex-wrap:wrap; padding:0 0 10px}
+  #libTypes button{height:28px; padding:0 10px; border-radius:var(--r-pill); border:1px solid var(--line);
+    background:var(--card); color:var(--gray); font:inherit; font-size:12px; touch-action:manipulation}
+  #libTypes button.on{color:var(--ink); border-color:var(--line-strong); background:var(--card-2)}
+  #libList{display:grid; gap:12px; padding-bottom:8px}
+  .lib-card{background:var(--card); border:var(--card-bd); border-radius:var(--r-card); padding:14px;
+    box-shadow:var(--shadow-sm)}
+  .lib-h{display:flex; justify-content:space-between; gap:10px; align-items:flex-start}
+  .lib-h h3{margin:0; font-size:15.5px; font-weight:700; font-family:var(--font-display); letter-spacing:var(--title-ls)}
+  .lib-en{font-size:11px; color:var(--soft); margin-top:2px; letter-spacing:var(--label-ls)}
+  .lib-ts{font-size:11px; color:var(--soft); white-space:nowrap}
+  .lib-tags{display:flex; flex-wrap:wrap; gap:6px; margin:9px 0}
+  .lib-tags span{font-size:11px; color:var(--gray); background:var(--card-2); border-radius:var(--r-sm); padding:2px 7px}
+  .lib-tags span.hl{color:var(--ink); background:var(--track)}
+  .lib-card ul{margin:0; padding-left:16px}
+  .lib-card .cues li{font-size:13px; color:var(--body); margin:3px 0}
+  .lib-mist{margin-top:9px; padding-top:9px; border-top:1px dashed var(--line)}
+  .lib-mist b{font-size:11px; color:var(--warn); font-weight:600}
+  .lib-mist ul{margin-top:3px}
+  .lib-mist li{font-size:12px; color:var(--gray); margin:2px 0}
+  .lib-alt{margin-top:8px; font-size:12px; color:var(--gray)}
+  .lib-body{margin-top:8px; font-size:13px; color:var(--body)}
+  .name.cue{border-bottom:1px dotted var(--line-strong); padding-bottom:1px}
+  .fab{position:fixed; right:18px; bottom:calc(18px + env(safe-area-inset-bottom));
+    width:58px; height:58px; border-radius:50%; border:0; background:var(--solid); color:var(--on-solid);
+    z-index:56; box-shadow:0 10px 24px rgba(0,0,0,.22);
+    font:600 12px/1 var(--font);
+    display:flex; align-items:center; justify-content:center; touch-action:manipulation}
+  .fab.on{background:var(--ok); color:var(--on-ok)}
+  .timer-big{font-family:var(--font-num); font-size:46px; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; margin:16px 0 4px}
+  .t-presets{display:flex; gap:8px; margin:10px 0}
+  .t-presets button{flex:1; height:38px; border:1px solid var(--line); border-radius:var(--r-btn);
+    background:var(--card); font:inherit; font-size:13px; color:var(--ink)}
+  .t-presets button.on{border-color:var(--line-strong); background:var(--card-2)}
+  .cue-target{font-size:12px; color:var(--gray); margin-top:3px}
+  .cue-list ul{padding-left:16px; margin:10px 0 0}
+  .cue-list li{font-size:13.5px; margin:3px 0; color:var(--body)}
+  .cue-mist{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line)}
+  .cue-mist b{font-size:11px; color:var(--warn)}
+  @media (min-width:1000px){
+    body.view-lib #libView{grid-column:1 / -1}
+    #libList{grid-template-columns:1fr 1fr}
+  }
+  .plan-row{display:flex; gap:8px; align-items:stretch}
+  .plan-pick{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; align-items:flex-start;
+    padding:12px 14px; border:1px solid var(--line); border-radius:var(--r-btn); background:var(--card);
+    font:inherit; color:var(--ink); text-align:left; touch-action:manipulation}
+  .plan-pick b{font-size:14.5px; font-weight:600}
+  .plan-pick b em{font-style:normal; font-size:10.5px; color:var(--ok); font-weight:400; margin-left:2px}
+  .plan-pick.on{border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink)}
+  .plan-edit{flex:0 0 58px; border:1px solid var(--line); border-radius:var(--r-btn);
+    background:var(--card); color:var(--gray); font:inherit; font-size:12.5px; touch-action:manipulation}
+  .ed-new{margin-top:2px; width:100%; height:44px; border:1px dashed var(--line-strong); border-radius:var(--r-btn);
+    background:var(--card); color:var(--gray); font:inherit; font-size:13px; touch-action:manipulation}
+
+  #editView{display:none; padding:0 18px 40px}
+  body.view-edit #editView{display:block}
+  body.view-edit .top, body.view-edit .days, body.view-edit .datebar, body.view-edit main,
+  body.view-edit footer, body.view-edit .views, body.view-edit .plan-pill{display:none}
+  body.view-edit .side > .wrap, body.view-edit .side > details{display:none}
+  body.view-edit .fab{display:none}
+  @media (min-width:1000px){
+    body.view-edit #editView{grid-column:1 / -1; grid-row:3; max-width:640px; margin:0 auto; width:100%; padding:0}
+  }
+  .ed-bar{display:flex; align-items:center; gap:10px; padding:12px 0 10px; position:sticky; top:0;
+    background:var(--bg); box-shadow:0 1px 0 var(--line); z-index:6}
+  .ed-bar button{height:38px; padding:0 14px; border:1px solid var(--line); border-radius:var(--r-btn);
+    background:var(--card); font:inherit; font-size:13px; color:var(--gray); touch-action:manipulation}
+  .ed-bar button.primary{background:var(--solid); border-color:var(--solid); color:var(--on-solid)}
+  .ed-ttl{flex:1; text-align:center; font-size:14px; font-weight:600}
+  #edName{width:100%; height:44px; border:1px solid var(--line); border-radius:var(--r-btn); padding:0 12px;
+    font:inherit; font-size:15px; font-weight:600; color:var(--ink); background:var(--field); margin-bottom:12px}
+  .ed-day{background:var(--card); border:var(--card-bd); border-radius:var(--r-card); padding:12px 14px 14px; margin-bottom:12px;
+    box-shadow:var(--shadow-sm)}
+  .ed-dh{display:flex; align-items:center; gap:8px}
+  .ed-num{font-size:12px; color:var(--soft); flex:0 0 auto}
+  .ed-t{flex:1; min-width:0; border:1px solid var(--line); border-radius:var(--r-sm); height:36px; padding:0 9px;
+    font:inherit; font-size:14px; font-weight:600; color:var(--ink); background:var(--field)}
+  .ed-rest{flex:0 0 auto; display:flex; align-items:center; gap:4px; font-size:12px; color:var(--gray)}
+  .ed-items{border-top:1px dashed var(--line); margin-top:10px; padding-top:10px}
+  .ed-rest ~ .ed-items{border-top:0}
+  .ed-item{display:grid; grid-template-columns:1fr 1fr 26px; gap:6px; margin-bottom:8px}
+  .ed-item input{height:38px; border:1px solid var(--line); border-radius:var(--r-sm); padding:0 9px;
+    font:inherit; font-size:13.5px; color:var(--ink); background:var(--field); min-width:0}
+  .ed-n{grid-column:1 / 3; grid-row:1}
+  .ed-x{grid-column:3; grid-row:1; border:0; background:none; color:var(--soft); font-size:14px;
+    padding:0; touch-action:manipulation}
+  .ed-s{grid-column:1; grid-row:2}
+  .ed-w{grid-column:2; grid-row:2}
+  .ed-add{width:100%; height:36px; border:1px dashed var(--line-strong); border-radius:var(--r-sm); background:none;
+    color:var(--gray); font:inherit; font-size:13px; touch-action:manipulation}
+  .ed-note{width:100%; height:36px; margin-top:10px; border:1px solid var(--line); border-radius:var(--r-sm);
+    padding:0 9px; font:inherit; font-size:12.5px; color:var(--gray); background:var(--field)}
+  .ed-foot{display:flex; gap:10px; margin:2px 0 12px}
+  .ed-foot button{flex:1; height:42px; border:1px solid var(--line); border-radius:var(--r-btn); background:var(--card);
+    font:inherit; font-size:13px; color:var(--gray); touch-action:manipulation}
+  #edDel{color:var(--danger)}
+  .ed-tip{font-size:11.5px; color:var(--soft); line-height:1.6; margin:0}
+  .ed-hint{font-size:11.5px; color:var(--soft); line-height:1.6; margin:-6px 0 12px}
+  .ed-empty{font-size:12.5px; color:var(--soft); padding:6px 0}
+
+  footer{padding:6px 18px 0; font-size:11px; color:var(--soft); text-align:center; line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">训练助手</div>
+  <button class="plan-pill" id="planBtn" aria-label="切换训练计划">
+    <span id="planBtnText">一版 · 推拉腿</span><i>▾</i>
+  </button>
+  <div class="today" id="todayLabel"></div>
+</div>
+
+<div class="views" id="views">
+  <button data-view="plan" class="on">训练</button>
+  <button data-view="lib">动作库</button>
+</div>
+
+<nav class="days" id="days" aria-label="循环日"></nav>
+
+<div class="datebar">
+  <button id="prevD" aria-label="前一天">‹</button>
+  <div class="dl" id="dateLabel">--</div>
+  <button id="nextD" aria-label="后一天">›</button>
+  <button id="todayD" class="today-btn">今天</button>
+</div>
+
+<main id="main"></main>
+
+<aside class="side">
+<div class="wrap" id="proteinWrap"></div>
+
+<div class="toast" id="toast"></div>
+<div class="confetti" id="confetti"></div>
+
+<button class="fab" id="timerFab"><span id="fabTime">计时</span></button>
+
+<div class="sheet" id="setSheet">
+  <div class="bg" data-close="set"></div>
+  <div class="panel">
+    <div class="s-title" id="setTitle">记录</div>
+    <div class="s-last" id="setLast"></div>
+    <div class="set-head">
+      <span class="sh-no">组</span>
+      <span>重量 kg</span>
+      <span id="setUnit">次数</span>
+      <span>RPE</span>
+      <span class="sh-x"></span>
+    </div>
+    <div class="set-rows" id="setRows"></div>
+    <button class="set-add" id="setAdd">＋ 加一组</button>
+    <div class="s-vol" id="setVol"></div>
+    <div class="s-advice" id="setAdvice"></div>
+    <div class="s-sug" id="setSug"></div>
+    <div class="s-actions">
+      <button data-close="set">取消</button>
+      <button id="setSave" class="primary">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="timerSheet">
+  <div class="bg" data-close="timer"></div>
+  <div class="panel">
+    <div class="s-title">组间计时</div>
+    <div class="timer-big" id="tBig">1:30</div>
+    <div class="t-presets" id="tPresets">
+      <button data-sec="60">60 秒</button>
+      <button data-sec="90" class="on">90 秒</button>
+      <button data-sec="120">120 秒</button>
+      <button data-sec="180">180 秒</button>
+    </div>
+    <div class="s-actions">
+      <button id="tStart">开始</button>
+      <button id="tAdd">+30 秒</button>
+      <button data-close="timer">收起</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="planSheet">
+  <div class="bg" data-close="plan"></div>
+  <div class="panel">
+    <div class="s-title">训练计划</div>
+    <div class="s-last">打卡、重量、替换各记各的；也可以自己排一套</div>
+    <div class="swap-list" id="planList"></div>
+    <div class="s-actions"><button data-close="plan">取消</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="swapSheet">
+  <div class="bg" data-close="swap"></div>
+  <div class="panel">
+    <div class="s-title" id="swapTitle">换成</div>
+    <div class="s-last" id="swapSub"></div>
+    <div class="swap-list" id="swapList"></div>
+    <div class="s-actions"><button data-close="swap">取消</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="cueSheet">
+  <div class="bg" data-close="cue"></div>
+  <div class="panel">
+    <div class="s-title" id="cueTitle">要领</div>
+    <div class="cue-target" id="cueTarget"></div>
+    <div class="cue-list" id="cueBody"></div>
+    <div class="s-actions"><button data-close="cue">关闭</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="ioSheet">
+  <div class="bg" data-close="io"></div>
+  <div class="panel">
+    <div class="s-title" id="ioTitle">备份</div>
+    <textarea id="ioText" spellcheck="false" placeholder="粘贴备份内容…"></textarea>
+    <div class="s-actions">
+      <button id="ioA">复制</button>
+      <button id="ioB" class="primary">导入</button>
+    </div>
+  </div>
+</div>
+
+<details>
+  <summary>执行规则</summary>
+  <div id="rules"></div>
+</details>
+
+<details id="repDetails">
+  <summary>我的记录</summary>
+  <div class="rep">
+    <div class="rep-tabs" id="repTabs">
+      <button data-rep="overview" class="on">概览</button>
+      <button data-rep="period">周期</button>
+      <button data-rep="part">部位</button>
+      <button data-rep="ex">动作</button>
+      <button data-rep="log">日志</button>
+    </div>
+    <div id="repBody"></div>
+  </div>
+  <p style="font-size:12px;color:var(--soft)">数据只存在本机浏览器，记得定期导出备份。</p>
+</details>
+
+<details>
+  <summary>设置</summary>
+  <p>第 1 天是哪天？改完会自动定位「今天该练哪天」。</p>
+  <div class="kv">
+    <select id="sy" aria-label="年"></select>
+    <select id="sm" aria-label="月"></select>
+    <select id="sd" aria-label="日"></select>
+    <button id="todayBtn">今天</button>
+  </div>
+  <p>界面主题。默认 01 纸感极简，只换外观，打卡、重量和起始日都不受影响。</p>
+  <div class="themes" id="themePick"></div>
+
+  <p>训练卡片顶部/底部的热身、冷身推荐。</p>
+  <div class="pref" id="prefBox"></div>
+
+  <p>组间休息不自动计时了，需要时点右下角「计时」手动开，时长会记住。</p>
+  <div id="swapBox"></div>
+  <div class="hit">
+    <button id="exportBtn">导出备份</button>
+    <button id="importBtn">导入备份</button>
+  </div>
+  <div class="hit">
+    <button id="csvBtn">导出 CSV</button>
+    <button id="imgBtn">当日长图</button>
+  </div>
+  <div class="hit">
+    <button id="reset">清空所有记录</button>
+  </div>
+</details>
+</aside>
+
+<section id="libView">
+  <input id="libQ" type="search" placeholder="搜索动作、肌群、要领……" autocomplete="off">
+  <nav id="libCats"></nav>
+  <div id="libTypes"></div>
+  <div id="libList"></div>
+</section>
+
+<section id="editView">
+  <div class="ed-bar">
+    <button id="edCancel">取消</button>
+    <div class="ed-ttl" id="edTitle">编辑计划</div>
+    <button id="edSave" class="primary">保存</button>
+  </div>
+  <input id="edName" maxlength="16" placeholder="计划名，例如 我的计划">
+  <div class="ed-hint" id="edHint"></div>
+  <div id="edBody"></div>
+  <div class="ed-foot">
+    <button id="edDel">删除这个计划</button>
+    <button id="edClear">清空全部动作</button>
+  </div>
+  <p class="ed-tip">动作名可以手打，也可以从下拉里选库里已有的（有要领的会带下划线）。重量不填就按自重记。</p>
+  <datalist id="libNames"></datalist>
+</section>
+
+<footer>点动作名看要领 · 点「换」换动作 · 点右侧重量记成绩 · 右下角计时<br>数据只存本机，记得导出备份</footer>
+
+<script>
+const BUILTIN = {
+  a: {
+    tag: "一版",
+    title: "推拉腿",
+    desc: "胸 / 背 / 腿分开，器械为主",
+    plan: [
+      {d:1, t:"推日 · 力量", s:"胸厚优先", m:"60 分钟", items:[
+        {n:"卧推", s:"4 × 5", w:"42.5–45 kg", a:["哑铃卧推","史密斯卧推","器械推胸"]},
+        {n:"器械上斜推胸", s:"4 × 6–8", w:"30 kg", a:["上斜哑铃推举","上斜史密斯推胸","上斜器械推胸"]},
+        {n:"器械夹胸", s:"2 × 10–12", w:"35 kg", a:["绳索夹胸","哑铃飞鸟","蝴蝶机夹胸"]},
+        {n:"器械推肩", s:"3 × 8–10", w:"20 kg", a:["坐姿哑铃推举","史密斯肩推","单臂地雷管推举"]},
+        {n:"绳索侧平举", s:"4 × 12–15", w:"5 kg", a:["哑铃侧平举","单臂绳索侧平举","器械侧平举","侧卧哑铃侧平举"]},
+        {n:"绳索下压", s:"3 × 10–12", w:"20 kg", a:["反手下压","过头绳索臂屈伸","仰卧哑铃臂屈伸"]}
+      ], note:"卧推放第一个、必须用安全销；上斜是胸饱满重点；侧平举轻重量不甩。"},
+    
+      {d:2, t:"拉日 + 腹", s:"背宽优先", m:"70 分钟", items:[
+        {n:"绳索高位下拉", s:"4 × 8–10", w:"40 kg", a:["对握高位下拉","辅助引体向上","器械下拉","单臂绳索下拉"]},
+        {n:"单手器械反手高位下拉", s:"3 × 10–12", w:"20 kg 起", a:["单手绳索反手高位下拉","对握高位下拉"]},
+        {n:"绳索坐姿划船", s:"4 × 10–12", w:"25 kg", a:["胸垫器械划船","单臂哑铃划船","T 杠划船"]},
+        {n:"单臂哑铃划船", s:"2 × 10–12", w:"中等重量", a:["坐姿绳索划船","史密斯划船","胸垫器械划船"]},
+        {n:"反向飞鸟", s:"4 × 15", w:"20 kg", a:["绳索面拉","哑铃俯身飞鸟","弹力带拉开"]},
+        {n:"绳索 / 哑铃弯举", s:"2 × 12–15", w:"轻重量", a:["锤式弯举","牧师凳弯举","反手引体向上"]},
+        {n:"绳索卷腹", s:"3 × 12–15", w:"轻重量", a:["器械卷腹","健腹轮","悬垂举腿"]},
+        {n:"悬垂举腿", s:"2 × 10–12", w:"自重", a:["罗马椅举腿","反向卷腹"]}
+      ], note:"反手高位下拉单边做，找背下缘；背练完再练腹，举腿握力不够改罗马椅。"},
+    
+      {d:3, t:"腿日 · 维持", s:"RIR 4", m:"50 分钟", items:[
+        {n:"倒蹬机", s:"3 × 12–15", w:"20 kg 起", a:["腿举（换脚位）","史密斯深蹲","高脚杯深蹲"]},
+        {n:"坐姿腿屈伸", s:"2 × 12–15", w:"20 kg", a:["单腿腿屈伸","腿举（窄距）","保加利亚分腿蹲"]},
+        {n:"俯身腿弯举", s:"3 × 12", w:"15 kg", a:["坐姿腿弯举","哑铃罗马尼亚硬拉","臀桥"]},
+        {n:"坐姿髋外展", s:"3 × 12–15", w:"20 kg", a:["弹力带侧走","单腿臀桥","绳索后踢腿"]},
+        {n:"站姿提踵", s:"3 × 15–20", w:"轻重量", a:["坐姿提踵","单腿提踵","腿举机提踵"]}
+      ], note:"不做到力竭；慢速离心只留给腿弯举；当天及次日不跑步。"},
+    
+      {d:4, t:"休息", s:"主动恢复", m:"—", rest:true, items:[
+        {n:"快走或轻松单车", s:"10–15 分钟", w:""},
+        {n:"睡够 7–9 小时", s:"", w:""},
+        {n:"不跑步，脚踝放松", s:"", w:""}
+      ], note:"休息日也记一行；走够一万步即可。"},
+    
+      {d:5, t:"推日 · 增肌", s:"肩宽 + 胸饱满", m:"65 分钟", items:[
+        {n:"器械上斜推胸", s:"4 × 8–10", w:"32.5 kg", a:["上斜哑铃推举","上斜史密斯推胸","上斜器械推胸"]},
+        {n:"器械夹胸", s:"3 × 12–15", w:"35–37.5 kg", a:["绳索夹胸","哑铃飞鸟","蝴蝶机夹胸"]},
+        {n:"卧推", s:"3 × 8", w:"40 kg", a:["哑铃卧推","史密斯卧推","器械推胸"]},
+        {n:"器械推肩", s:"3 × 10–12", w:"22.5 kg", a:["坐姿哑铃推举","史密斯肩推","单臂地雷管推举"]},
+        {n:"绳索侧平举", s:"5 × 15–20", w:"5 kg", a:["哑铃侧平举","单臂绳索侧平举","器械侧平举","侧卧哑铃侧平举"]},
+        {n:"绳索下压", s:"3 × 12–15", w:"20 kg", a:["反手下压","过头绳索臂屈伸","仰卧哑铃臂屈伸"]}
+      ], note:"中束 5 组是肩宽重点；夹胸底部要有拉伸感；卧推 3 秒下放。"},
+    
+      {d:6, t:"拉日 + 腹", s:"背厚优先", m:"70 分钟", items:[
+        {n:"直臂下压", s:"2 × 12–15", w:"轻重量", a:["单臂绳索下拉","仰卧哑铃上拉"]},
+        {n:"绳索高位下拉", s:"4 × 8–10", w:"45–50 kg", a:["对握高位下拉","辅助引体向上","器械下拉","单臂绳索下拉"]},
+        {n:"绳索坐姿划船", s:"4 × 10–12", w:"25–30 kg", a:["胸垫器械划船","单臂哑铃划船","T 杠划船"]},
+        {n:"单臂哑铃划船", s:"2 × 10–12", w:"中等重量", a:["坐姿绳索划船","史密斯划船","胸垫器械划船"]},
+        {n:"反向飞鸟", s:"4 × 15", w:"20 kg", a:["绳索面拉","哑铃俯身飞鸟","弹力带拉开"]},
+        {n:"绳索 / 哑铃弯举", s:"2 × 12–15", w:"轻重量", a:["锤式弯举","牧师凳弯举","反手引体向上"]},
+        {n:"绳索卷腹", s:"3 × 12–15", w:"中等重量", a:["器械卷腹","健腹轮","悬垂举腿"]},
+        {n:"悬垂举腿", s:"2 × 10–12", w:"自重", a:["罗马椅举腿","反向卷腹"]}
+      ], note:"直臂下压放第一个当激活，背阔先充血再拉；腹肌最后练，卷腹加重量、举腿控制下放。"},
+    
+      {d:7, t:"腿日 · 维持", s:"只加次数", m:"50 分钟", items:[
+        {n:"倒蹬机", s:"3 × 15–20", w:"轻重量", a:["腿举（换脚位）","史密斯深蹲","高脚杯深蹲"]},
+        {n:"坐姿腿屈伸", s:"2 × 15", w:"20 kg", a:["单腿腿屈伸","腿举（窄距）","保加利亚分腿蹲"]},
+        {n:"俯身腿弯举", s:"3 × 12–15", w:"15 kg", a:["坐姿腿弯举","哑铃罗马尼亚硬拉","臀桥"]},
+        {n:"坐姿髋外展", s:"3 × 15–20", w:"20 kg", a:["弹力带侧走","单腿臀桥","绳索后踢腿"]},
+        {n:"站姿提踵", s:"3 × 15–20", w:"轻重量", a:["坐姿提踵","单腿提踵","腿举机提踵"]}
+      ], note:"只加次数不加组；跑量大的周再减 2 组；当天及次日不跑步。"},
+    
+      {d:8, t:"休息", s:"主动恢复", m:"—", rest:true, items:[
+        {n:"快走或轻松单车", s:"10–15 分钟", w:""},
+        {n:"睡够 7–9 小时", s:""},
+        {n:"不跑步，脚踝放松", s:""}
+      ], note:"休息日也记一行；走够一万步即可。"}
+    ],
+    rules: [
+      ["顺序", "按 1 → 8 走，第 8 天结束回到第 1 天，不与星期几对齐。每 3 轮（24 天）减载 1 轮：组数 −40%、重量 −10%、RPE ≤ 6。"],
+      ["腿部", "只求维持。腿部 11 组 + 提踵 3 组，RIR 4（离力竭差 4 次就停），不做到力竭。"],
+      ["跑步", "腿日当天和次日不跑步；户外跑放第 1、2、5、6 天，跑量每周增幅 ≤ 10%。"],
+      ["腹肌", "放拉日末尾，10 组 / 8 天；要刻度先降体脂，目标约 12%。"],
+      ["进阶", "次数区间下限都完成且 RPE ≤ 8 再加重量：上肢 +2.5 kg、腿 +2.5–5 kg（跑量没加的周）。器械按配重档位加，常见 5 kg 一档。"]
+    ]
+  },
+  b: {
+    tag: "二版",
+    title: "全身",
+    desc: "徒手 + 哑铃为主，每天 4 个动作",
+    plan: [
+      {d:1, t:"腿臀 + 核心", s:"11 组", m:"40 分钟", items:[
+        {n:"徒手深蹲", s:"3 × 10–12", w:"", a:["箱式深蹲","靠墙静蹲","倒蹬机","坐姿腿屈伸"]},
+        {n:"臀桥", s:"3 × 12–15", w:"", a:["单腿臀桥","负重臀桥"]},
+        {n:"哑铃罗马尼亚硬拉", s:"3 × 10–12", w:"", a:["哑铃直腿硬拉","单腿罗马尼亚硬拉","俯身腿弯举"]},
+        {n:"平板支撑", s:"2 × 20–30 秒", w:"", a:["跪姿平板支撑","侧平板"]}
+      ], note:"深蹲膝盖跟着脚尖方向；臀桥顶到髋伸直就停，不用顶腰。"},
+    
+      {d:2, t:"胸肩 · 推", s:"10 组", m:"35 分钟", items:[
+        {n:"跪姿俯卧撑", s:"3 × 6–10", w:"", a:["上斜俯卧撑","器械推胸"]},
+        {n:"哑铃卧推", s:"3 × 8–12", w:"", a:["器械推胸","史密斯卧推","跪姿俯卧撑"]},
+        {n:"坐姿哑铃推肩", s:"2 × 8–12", w:"", a:["器械推肩","史密斯肩推"]},
+        {n:"绳索侧平举", s:"2 × 12–15", w:"", a:["哑铃侧平举","器械侧平举","弹力带侧平举"]}
+      ], note:"跪姿俯卧撑先把手垫高一点；哑铃卧推下放到肘略低于胸。"},
+    
+      {d:3, t:"背 · 拉 + 核心", s:"10 组", m:"35 分钟", items:[
+        {n:"坐姿绳索划船", s:"3 × 10–12", w:"", a:["单臂绳索划船","胸垫器械划船","哑铃划船"]},
+        {n:"绳索高位下拉", s:"3 × 10–12", w:"", a:["对握高位下拉","辅助引体向上","器械下拉"]},
+        {n:"鸟狗", s:"2 × 8–10 次/侧", w:"", a:["死虫","跪姿对侧伸展"]},
+        {n:"死虫", s:"2 × 8–10 次/侧", w:"", a:["鸟狗","仰卧交替伸腿"]}
+      ], note:"下拉先沉肩再屈肘；鸟狗、死虫慢做，腰别离开地面。"},
+    
+      {d:4, t:"休息", s:"", m:"—", rest:true, items:[
+        {n:"休息", s:"主动恢复", w:""}
+      ], note:"不安排训练；走路、拉伸都行，别加量。"},
+    
+      {d:5, t:"腿臀", s:"10 组", m:"40 分钟", items:[
+        {n:"高脚杯深蹲", s:"3 × 10–12", w:"", a:["徒手深蹲","杠铃深蹲","史密斯深蹲","倒蹬机","坐姿腿屈伸"]},
+        {n:"箭步蹲", s:"2 × 8–10 次/侧", w:"", a:["保加利亚分腿蹲","后撤步箭步蹲","高脚杯深蹲"]},
+        {n:"臀推", s:"3 × 12–15", w:"", a:["臀桥","单腿臀推","绳索后踢腿"]},
+        {n:"侧卧抬腿", s:"2 × 12–15 次/侧", w:"", a:["弹力带侧走","站姿髋外展","坐姿髋外展","站姿提踵"]}
+      ], note:"高脚杯深蹲把哑铃捧在胸前；箭步蹲步幅小一点更稳膝盖。"},
+    
+      {d:6, t:"胸肩 · 推", s:"9 组", m:"30 分钟", items:[
+        {n:"哑铃卧推", s:"3 × 8–12", w:"", a:["器械推胸","史密斯卧推","跪姿俯卧撑"]},
+        {n:"坐姿哑铃推肩", s:"2 × 8–12", w:"", a:["器械推肩","史密斯肩推"]},
+        {n:"跪姿俯卧撑", s:"2 × 8–12", w:"", a:["上斜俯卧撑","器械推胸"]},
+        {n:"绳索侧平举", s:"2 × 12–15", w:"", a:["哑铃侧平举","器械侧平举","弹力带侧平举"]}
+      ], note:"和第 2 天同一批动作，重量按记录往上走。"},
+    
+      {d:7, t:"背 · 拉 + 核心", s:"9 组", m:"30 分钟", items:[
+        {n:"坐姿绳索划船", s:"3 × 10–12", w:"", a:["单臂绳索划船","胸垫器械划船","哑铃划船"]},
+        {n:"直臂下压", s:"2 × 12–15", w:"", a:["单臂绳索下拉","仰卧哑铃上拉"]},
+        {n:"鸟狗", s:"2 × 8–10 次/侧", w:"", a:["死虫","跪姿对侧伸展"]},
+        {n:"死虫", s:"2 × 8–10 次/侧", w:"", a:["鸟狗","仰卧交替伸腿"]}
+      ], note:"划船和直臂下压都先稳住躯干，别用腰借力。"},
+    
+      {d:8, t:"休息", s:"", m:"—", rest:true, items:[
+        {n:"休息", s:"主动恢复", w:""}
+      ], note:"不安排训练；走路、拉伸都行，别加量。"}
+    ],
+    rules: [
+      ["顺序", "按 1 → 8 走，第 8 天结束回到第 1 天，不与星期几对齐。"],
+      ["休息", "第 4、8 天不安排训练；走路、拉伸随意，别在这两天加练。"],
+      ["组数次数", "照表做。次数到上限还很轻松，就下次加一点重量（哑铃 +1–2 kg、绳索加一档）。"],
+      ["自重动作", "记录只记次数（平板支撑记秒数）；做不满下限就先减次数或换更简单的版本。"],
+      ["疼痛", "关节刺痛就停，不要用「忍着做完」换进度。"]
+    ]
+  }
+};
+
+const VERSIONS = {};
+
+/* 每个版本各存一份：一版 p8.*，二版 p8b.*，自定计划 p8.<id>.*；体重、蛋白、计时共用 */
+const LS_CUSTOM = "p8.custom";
+const LS_W   = "p8.weight";
+const LS_P   = "p8.protein";
+const LS_T   = "p8.timer";
+const LS_VER = "p8.ver";
+
+function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){ /* ignore */ } }
+
+function pad(n){ return String(n).padStart(2, "0"); }
+function iso(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+function parseISO(s){
+  const p = String(s).split("-").map(Number);
+  return new Date(p[0], p[1]-1, p[2]);
+}
+function todayISO(){ return iso(new Date()); }
+function addDays(dateStr, n){
+  const d = parseISO(dateStr);
+  d.setDate(d.getDate() + n);
+  return iso(d);
+}
+const WEEK = ["周日","周一","周二","周三","周四","周五","周六"];
+function md(dateStr){
+  const d = parseISO(dateStr);
+  return (d.getMonth()+1) + "/" + d.getDate() + " · " + WEEK[d.getDay()];
+}
+
+function prefixOf(id){
+  if (id === "a") return "p8.";
+  if (id === "b") return "p8b.";
+  return "p8." + id + ".";
+}
+function loadCustomPlans(){
+  try {
+    const v = JSON.parse(lsGet(LS_CUSTOM) || "[]");
+    return Array.isArray(v) ? v.filter(p => p && p.id && Array.isArray(p.plan)) : [];
+  } catch(e){ return []; }
+}
+/* 内置两版 + 自定计划，重新组装可选列表 */
+function registerVersions(){
+  Object.keys(VERSIONS).forEach(k => { delete VERSIONS[k]; });
+  Object.keys(BUILTIN).forEach(k => { VERSIONS[k] = BUILTIN[k]; });
+  loadCustomPlans().forEach(p => { VERSIONS[p.id] = p; });
+}
+registerVersions();
+
+let activeId = lsGet(LS_VER);
+if (!VERSIONS[activeId]) activeId = "a";
+let PLAN = VERSIONS[activeId].plan;
+
+function K(name){ return prefixOf(activeId) + name; }
+function readJSON(k, fb){
+  try {
+    const v = JSON.parse(lsGet(k) || "null");
+    return (v && typeof v === "object" && !Array.isArray(v)) ? v : fb;
+  } catch(e){ return fb; }
+}
+
+let log = {}, sets = {}, swap = {}, warm = {}, cool = {}, dur = {}, daylog = {}, start = todayISO();
+let plog = readJSON(LS_P, {});
+let weight = Number(lsGet(LS_W)) || 62;
+let pref = readJSON("p8.pref", { warm: true, cool: true });
+if (!pref || typeof pref !== "object") pref = { warm: true, cool: true };
+let viewDate = todayISO();
+let expandedSet = -1;   // 主页面展开组明细的动作下标
+
+/* 读当前版本的打卡 / 重量 / 替换 / 起始日 */
+function loadPlanData(){
+  const stored = lsGet(K("start"));
+  start = stored || todayISO();
+  if (!stored) lsSet(K("start"), start);   /* 第一次用这个版本就把起始日记住，否则隔天会回到第 1 天 */
+  log = readJSON(K("log"), {});
+  sets = readJSON(K("sets"), {});
+  swap = readJSON(K("swap"), {});
+  warm = readJSON(K("warm"), {});
+  cool = readJSON(K("cool"), {});
+  dur = readJSON(K("dur"), {});
+  daylog = readJSON(K("daylog"), {});
+  migrateSets();
+  migrateSetsV2();
+  migrateSwap();
+}
+loadPlanData();
+
+/* 重量记录改为按「日期|天|序号|动作名」存，旧记录自动迁移一次 */
+function migrateSets(){
+  let changed = false;
+  Object.keys(sets).forEach(k => {
+    const v = sets[k];
+    if (!v || typeof v !== "object"){ delete sets[k]; changed = true; return; }
+    const parts = k.split("|");
+    if (parts.length >= 4) return;
+    let name = v.n;
+    if (!name){
+      const day = Number(parts[1]), idx = Number(parts[2]);
+      const arr = ((PLAN[day-1] || {}).items) || [];
+      name = arr[idx] ? arr[idx].n : "";
+    }
+    if (!name) return;
+    delete sets[k];
+    sets[k + "|" + name] = v;
+    changed = true;
+  });
+  if (changed) lsSet(K("sets"), JSON.stringify(sets));
+}
+
+/* 单条记录 -> 多组记录（v2），幂等迁移，旧数据不丢 */
+function migrateSetsV2(){
+  let changed = false;
+  Object.keys(sets).forEach(k => {
+    const v = sets[k];
+    if (!v || typeof v !== "object") return;
+    if (Array.isArray(v.sets)) return;
+    if (typeof v.w !== "number") return;
+    sets[k] = { n: v.n || "", sets: [{ w: v.w, r: v.r }], note: "" };
+    changed = true;
+  });
+  if (changed) lsSet(K("sets"), JSON.stringify(sets));
+}
+
+/* 替换从「按动作名」改成「按天 + 位置」，旧的按名字记的展开到对应位置 */
+function migrateSwap(){
+  let changed = false;
+  Object.keys(swap).forEach(k => {
+    if (/^\d+\|\d+$/.test(k)) return;
+    const from = k, to = swap[k];
+    delete swap[k];
+    changed = true;
+    if (!to || to === from) return;
+    PLAN.forEach(p => {
+      (p.items || []).forEach((it, i) => {
+        if (it.n === from) swap[swapKey(p.d, i)] = to;
+      });
+    });
+  });
+  if (changed) lsSet(K("swap"), JSON.stringify(swap));
+}
+
+function dayFor(dateStr){
+  const a = parseISO(dateStr), b = parseISO(start);
+  const diff = Math.round((a - b) / 86400000);
+  if (diff < 0) return 1;
+  return (diff % 8) + 1;
+}
+function cycleIdx(dateStr){
+  const a = parseISO(dateStr), b = parseISO(start);
+  const diff = Math.round((a - b) / 86400000);
+  return Math.max(0, Math.floor(diff / 8));
+}
+function dateForDay(day, cyc){
+  return addDays(start, cyc * 8 + day - 1);
+}
+
+const $days = document.getElementById("days");
+const $main = document.getElementById("main");
+const $label = document.getElementById("todayLabel");
+
+function keyFor(dateStr, day){ return dateStr + "|" + day; }
+function listFor(dateStr, day){
+  const k = keyFor(dateStr, day);
+  if (!log[k]) log[k] = [];
+  return log[k];
+}
+function save(){ lsSet(K("log"), JSON.stringify(log)); }
+function saveSets(){ lsSet(K("sets"), JSON.stringify(sets)); }
+
+function itemsDone(dateStr, day){
+  const arr = log[keyFor(dateStr, day)] || [];
+  return arr.length === PLAN[day-1].items.length;
+}
+
+function cycleSegments(dateStr){
+  const cyc = cycleIdx(dateStr);
+  const curDay = dayFor(dateStr);
+  let h = "";
+  for (let d = 1; d <= 8; d++){
+    const done = itemsDone(dateForDay(d, cyc), d);
+    h += `<i class="${done ? "done" : ""}${d === curDay ? " cur" : ""}"></i>`;
+  }
+  return `<div class="cycle">${h}</div>`;
+}
+
+function streakDays(){
+  const has = ds => Object.keys(log).some(k => k.indexOf(ds + "|") === 0 && log[k].length > 0);
+  let d = new Date();
+  if (!has(iso(d))) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (has(iso(d)) && n < 1000){ n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+function repTarget(s){
+  const m = String(s).match(/×\s*(\d+)(?:\s*[–-]\s*(\d+))?/);
+  return m ? Number(m[2] || m[1]) : 0;
+}
+function planWeight(s){
+  const m = String(s).match(/(\d+(?:\.\d+)?)/);
+  return m ? Number(m[1]) : 0;
+}
+/* 替换按「哪一天 · 第几项」记，8 天里每个位置各自独立 */
+function swapKey(day, i){ return day + "|" + i; }
+function effName(day, i){
+  const p = PLAN[day-1];
+  const it = (p && p.items) ? p.items[i] : null;
+  if (!it) return "";
+  return swap[swapKey(day, i)] || it.n;
+}
+function setKeyFor(dateStr, i, name){
+  return keyFor(dateStr, dayFor(dateStr)) + "|" + i + "|" + name;
+}
+function getSet(day, i){
+  return sets[setKeyFor(viewDate, i, effName(day, i))] || null;
+}
+/* 秒数动作（平板支撑）按「秒」显示，其余按次；负重为空记「自重」 */
+function isTimed(it){ return /秒/.test((it && it.s) || ""); }
+function recText(rec, it){
+  if (rec.w) return rec.w + " kg × " + rec.r + (isTimed(it) ? " 秒" : "");
+  return "自重 × " + rec.r + (isTimed(it) ? " 秒" : "");
+}
+/* —— 多组记录：统一取组 + 派生计算 —— */
+function recSets(rec){
+  if (!rec) return [];
+  if (Array.isArray(rec.sets)) return rec.sets;
+  if (typeof rec.w === "number") return [{ w: rec.w, r: rec.r }];
+  return [];
+}
+function volOfSet(s){ return (Number(s.w)||0) * (Number(s.r)||0); }
+function volOfRec(rec){ return recSets(rec).reduce((a,s)=>a+volOfSet(s),0); }
+function recTopW(rec){ return Math.max(0, ...recSets(rec).map(s=>Number(s.w)||0)); }
+function recTopR(rec){ return Math.max(0, ...recSets(rec).map(s=>Number(s.r)||0)); }
+function recTopVol(rec){ return Math.max(0, ...recSets(rec).map(volOfSet)); }
+function recEpley(rec){ return Math.max(0, ...recSets(rec).map(s=> (Number(s.w)||0)*(1+(Number(s.r)||0)/30))); }
+function lastRpe(rec){ const a = recSets(rec); return a.length ? (Number(a[a.length-1].rpe)||0) : 0; }
+function plannedSets(it){ const m = String((it && it.s)||"").match(/(\d+)/); return m ? Number(m[1]) : 1; }
+function firstRep(s){ const m = String(s).match(/×\s*(\d+)(?:\s*[–-]\s*(\d+))?/); return m ? Number(m[1]) : 0; }
+function setText(s, timed){
+  if (timed) return (s.w ? s.w + " kg · " : "") + s.r + " 秒" + (s.rpe ? " · RPE " + s.rpe : "");
+  return (s.w ? s.w + " kg × " : "自重 × ") + s.r + (s.rpe ? " · RPE " + s.rpe : "");
+}
+function summarizeRec(rec, it){
+  const a = recSets(rec);
+  if (!a.length) return "";
+  return a.map(s => setText(s, isTimed(it))).join(" · ");
+}
+/* —— 数据复盘派生 —— */
+function historyAll(name){
+  return Object.keys(sets)
+    .filter(k => sets[k] && sets[k].n === name)
+    .map(k => ({ date: k.split("|")[0], rec: sets[k] }))
+    .sort((a,b) => a.date < b.date ? -1 : 1);
+}
+function planLabel(){
+  const V = VERSIONS[activeId];
+  return V ? (V.tag + " · " + V.title) : "";
+}
+function dateVolume(dateStr){
+  return Object.keys(sets)
+    .filter(k => k.indexOf(dateStr + "|") === 0)
+    .reduce((a,k) => a + volOfRec(sets[k]), 0);
+}
+function totalVolume(){
+  return Object.keys(sets).reduce((a,k) => a + volOfRec(sets[k]), 0);
+}
+function avgDuration(){
+  const arr = Object.keys(dur).map(k => Number(dur[k])).filter(v => v > 0);
+  if (!arr.length) return 0;
+  return Math.round(arr.reduce((a,b)=>a+b,0) / arr.length);
+}
+function datesWithTraining(){
+  const s = new Set();
+  Object.keys(log).forEach(k => { if (log[k] && log[k].length) s.add(k.split("|")[0]); });
+  return s;
+}
+function weekStart(dateStr){
+  const d = parseISO(dateStr);
+  const wd = (d.getDay() + 6) % 7;   // 周一为 0
+  return addDays(dateStr, -wd);
+}
+function weekTrainDays(ref){
+  const ws = weekStart(ref || todayISO());
+  const set = datesWithTraining();
+  let n = 0;
+  for (let i = 0; i < 7; i++) if (set.has(addDays(ws, i))) n++;
+  return n;
+}
+const PART_LABEL = { chest:"胸", back:"背", leg:"腿", shoulder:"肩", arm:"臂", core:"核心" };
+/* 库里没有条目、但能明确归位的动作（否则部位分布会漏掉卧推这类主力） */
+const PART_FALLBACK = {
+  "卧推":"胸", "器械夹胸":"胸", "上斜器械推胸":"胸",
+  "器械推肩":"肩", "坐姿哑铃推举":"肩", "坐姿哑铃推肩":"肩",
+  "绳索下压":"臂", "绳索 / 哑铃弯举":"臂", "锤式弯举":"臂", "牧师凳弯举":"臂",
+  "绳索卷腹":"核心", "悬垂举腿":"核心", "器械卷腹":"核心",
+  "单臂哑铃划船":"背", "哑铃划船":"背", "T 杠划船":"背",
+  "直臂下压":"背", "绳索坐姿划船":"背", "绳索高位下拉":"背",
+  "倒蹬机":"腿", "坐姿腿屈伸":"腿", "俯身腿弯举":"腿", "站姿提踵":"腿",
+  "坐姿髋外展":"腿", "高脚杯深蹲":"腿", "箭步蹲":"腿", "徒手深蹲":"腿",
+  "臀桥":"腿", "臀推":"腿", "侧卧抬腿":"腿", "哑铃罗马尼亚硬拉":"腿"
+};
+function partOf(name){
+  const lib = findCue(name);
+  if (lib){
+    const c = lib.cat === "glute" ? "leg" : lib.cat;
+    if (PART_LABEL[c]) return PART_LABEL[c];
+  }
+  return PART_FALLBACK[name] || "";
+}
+function partVolume(){
+  const out = {};
+  Object.keys(sets).forEach(k => {
+    const r = sets[k];
+    if (!r || !r.n) return;
+    const label = partOf(r.n);
+    if (!label) return;
+    out[label] = (out[label] || 0) + volOfRec(r);
+  });
+  return out;
+}
+function prCountThisMonth(){
+  const month = todayISO().slice(0, 7);
+  const names = new Set(Object.keys(sets).map(k => sets[k] && sets[k].n).filter(Boolean));
+  let n = 0;
+  names.forEach(name => {
+    let best = 0, bestDate = "";
+    Object.keys(sets).forEach(k => {
+      const r = sets[k];
+      if (!r || r.n !== name) return;
+      const v = recEpley(r);
+      if (v > best){ best = v; bestDate = k.split("|")[0]; }
+    });
+    if (best > 0 && bestDate.slice(0, 7) === month) n++;
+  });
+  return n;
+}
+function lastSetFor(name){
+  let best = null, bestDate = "";
+  Object.keys(sets).forEach(k => {
+    const v = sets[k];
+    if (!v || v.n !== name) return;
+    const ds = k.split("|")[0];
+    if (ds > viewDate) return;
+    if (ds > bestDate){ bestDate = ds; best = v; }
+  });
+  return best;
+}
+
+function renderChips(){
+  const d0 = dayFor(viewDate);
+  $days.innerHTML = PLAN.map(p => {
+    const dt = dateForDay(p.d, cycleIdx(viewDate));
+    const done = (log[keyFor(dt, p.d)] || []).length;
+    const dot = done > 0 ? '<span class="dot"></span>' : '';
+    return `<button class="chip ${p.d===d0?'active':''}" data-day="${p.d}">${p.d}${dot}</button>`;
+  }).join("");
+  const act = $days.querySelector(".chip.active");
+  if (act){
+    const left = Math.max(0, act.offsetLeft - ($days.clientWidth - act.offsetWidth) / 2) || 0;
+    if (typeof $days.scrollTo === "function") $days.scrollTo({ left: left, behavior: "smooth" });
+    else $days.scrollLeft = left;
+  }
+}
+
+function renderDateBar(){
+  const isToday = viewDate === todayISO();
+  document.getElementById("dateLabel").innerHTML =
+    md(viewDate) + (isToday ? ' <span>今天</span>' : "");
+  document.getElementById("todayD").style.display = isToday ? "none" : "block";
+}
+
+/* —— 单组进阶建议（近 3 次同动作） —— */
+function historyFor(name){
+  return Object.keys(sets)
+    .filter(k => sets[k] && sets[k].n === name)
+    .map(k => ({ date: k.split("|")[0], rec: sets[k] }))
+    .filter(x => x.date <= viewDate)
+    .sort((a,b) => a.date < b.date ? -1 : 1);
+}
+function adviceFor(name, it){
+  const h = historyFor(name);
+  if (h.length < 2) return null;
+  const lo = it ? firstRep(it.s) : 0;
+  const hi = it ? repTarget(it.s) : 0;
+  const cat = (findCue(name)||{}).cat || "";
+  const lower = /leg|glute/.test(cat);
+  const step = lower ? "2.5–5 kg" : "2.5 kg";
+  const last2 = h.slice(-2);
+  // 1) 加重：最近 2 次都达上限，且最近一次最后一组 RPE<=8（未填 RPE 视为可通过）
+  const hitTop = hi > 0 && last2.every(x => recTopR(x.rec) >= hi);
+  const rpeOK = lastRpe(last2[1].rec) === 0 || lastRpe(last2[1].rec) <= 8;
+  if (hitTop && rpeOK) return { type: "up", step };
+  // 2) 降重：最近 2 次都低于下限
+  if (lo > 0 && last2.every(x => recTopR(x.rec) < lo)) return { type: "down", step };
+  // 3) 趋势：总容量连续 3 次上涨
+  if (h.length >= 3){
+    const a = volOfRec(h[h.length-1].rec), b = volOfRec(h[h.length-2].rec), c = volOfRec(h[h.length-3].rec);
+    if (a > b && b > c) return { type: "trend", step };
+  }
+  return null;
+}
+function adviceMark(name, it){
+  const a = adviceFor(name, it);
+  if (!a || a.type !== "up") return "";
+  return `<i class="up-mark" title="建议下次加重">↑</i>`;
+}
+
+/* —— 热身 / 冷身推荐 —— */
+const WARM_MAP = {
+  push: ["弹力带绕肩","泡沫轴Y字抬臂","泡沫轴Y字推举","手臂训练轻重量热身组"],
+  pull: ["跪姿泡沫轴前推","跪姿肘屈伸","弹力带绕肩"],
+  legs: ["青蛙拉伸","世界最伟大拉伸","90/90 髋部转换","青蛙式髋内旋"],
+  full: ["世界最伟大拉伸","弹力带绕肩","青蛙拉伸"]
+};
+const COOL_MAP = {
+  push: ["世界最伟大拉伸","泡沫轴Y字抬臂","跪姿泡沫轴前推"],
+  pull: ["跪姿泡沫轴前推","世界最伟大拉伸","90/90 髋部转换"],
+  legs: ["青蛙拉伸","90/90 髋部转换","世界最伟大拉伸"],
+  full: ["世界最伟大拉伸","青蛙拉伸","90/90 髋部转换"]
+};
+const DAY_TAGS = ["状态好","一般","疲劳","睡眠充足","睡眠不足","肌肉酸痛","加练","减载"];
+const FOCUS_NAME = { push:"推", pull:"拉", legs:"腿", full:"全身" };
+function dayFocus(p){
+  const counts = {};
+  (p.items||[]).forEach(it => {
+    const lib = findCue(it.n);
+    if (!lib) return;
+    const c = lib.cat === "glute" ? "leg" : lib.cat;
+    counts[c] = (counts[c]||0) + 1;
+  });
+  const top = Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+  if (top === "chest" || top === "shoulder" || top === "arm") return "push";
+  if (top === "back") return "pull";
+  if (top === "leg") return "legs";
+  return "full";
+}
+
+function renderCard(){
+  const day = dayFor(viewDate);
+  const p = PLAN[day-1];
+  const done = listFor(viewDate, day);
+  const total = p.items.length;
+  const pct = total ? Math.round(done.length / total * 100) : 0;
+  const isDone = total > 0 && done.length === total;
+
+  const rows = p.items.map((it, i) => {
+    const on = done.includes(i) ? "done" : "";
+    const nm = effName(day, i);
+    const swapped = nm !== it.n;
+    const w = (it.w && !swapped) ? `<em>${it.w}</em>` : "";
+    const rec = getSet(day, i);
+    const arr = recSets(rec);
+    const doneSets = arr.filter(s => (Number(s.r)||0) >= 1).length;
+    const targetSets = plannedSets(it);
+    const vol = volOfRec(rec);
+    const prog = (!p.rest && doneSets > 0)
+      ? `<button class="prog" data-expand="${i}">${doneSets}/${targetSets} 组</button>` : "";
+    const volHtml = (vol > 0) ? `<span class="vol">${vol} kg</span>` : "";
+    const up = adviceMark(nm, it);
+    const swapBtn = (!p.rest && it.a && it.a.length) ? `<button class="swap" data-swap="${i}">换</button>` : "";
+    const from = swapped ? `<span class="from">原：${it.n}</span>` : "";
+    const open = expandedSet === i;
+    const detail = (!p.rest && arr.length)
+      ? `<div class="set-detail ${open ? "open" : ""}">${arr.map((s,k)=>
+          `<span class="sd-set"><i>${k+1}</i>${setText(s, isTimed(it))}</span>`).join("")}</div>` : "";
+    const meta = p.rest
+      ? `<span class="meta"><b>${it.s}</b></span>`
+      : `<button class="meta" data-edit="${i}"><b>${it.s}</b>${w}${volHtml}</button>`;
+    const expBtn = (!p.rest && arr.length)
+      ? `<button class="m-exp ${open ? "on" : ""}" data-expand="${i}" aria-label="展开明细">${open ? "▴" : "▾"}</button>` : "";
+    return `<div class="row ${on}${swapped ? " swapped" : ""}" data-i="${i}">
+      <button class="tick" data-check="${i}" aria-label="完成">✓</button>
+      <div class="body">
+        <span class="nline">${nameHtml(nm)}${up}${swapBtn}</span>
+        ${from}
+        ${prog}
+      </div>
+      ${meta}
+      ${expBtn}
+    </div>${detail}`;
+  }).join("");
+
+  const tag = viewDate === todayISO() ? "" : '<span class="tag">补记</span>';
+
+  const focus = p.rest ? null : dayFocus(p);
+  const warmKey = viewDate + "|" + day;
+  const warmNames = (!p.rest && pref.warm) ? (WARM_MAP[focus]||[]).filter(n => findCue(n)) : [];
+  const warmDone = warm[warmKey] || [];
+  const warmHtml = warmNames.length ? `
+    <div class="warm">
+      <div class="warm-h">热身 <span>${FOCUS_NAME[focus]}</span></div>
+      ${warmNames.map(n => {
+        const on = warmDone.indexOf(n) >= 0;
+        return `<button class="warm-item ${on?"on":""}" data-warm="${libEsc(n)}">
+          <span class="w-tick">✓</span><span class="w-name">${libEsc(n)}</span><span class="w-cue" data-cue="${libEsc(n)}">看</span>
+        </button>`;
+      }).join("")}
+    </div>` : "";
+  const coolNames = (!p.rest && pref.cool) ? (COOL_MAP[focus]||[]).filter(n => findCue(n)) : [];
+  const coolDone = cool[warmKey];
+  const coolHtml = (coolNames.length && isDone) ? `
+    <div class="cool ${coolDone?"done":""}">
+      <div class="cool-h">冷身 · 拉伸放松</div>
+      <div class="cool-list">${coolNames.map(n => `<span class="cool-item" data-cue="${libEsc(n)}">${libEsc(n)}</span>`).join("")}</div>
+      ${coolDone ? '<div class="cool-ok">✓ 已冷身</div>' : '<button class="cool-done" data-cool="1">完成冷身</button>'}
+    </div>` : "";
+
+  let dayVol = 0;
+  if (!p.rest) p.items.forEach((it, i) => { const rr = getSet(day, i); dayVol += rr ? volOfRec(rr) : 0; });
+
+  const dl = daylog[viewDate] || { note:"", tags:[] };
+  const durVal = dur[viewDate] || "";
+  const daylogHtml = `
+    <div class="daylog">
+      <div class="dl-head">
+        <span class="dl-label">训练日志</span>
+        <label class="dl-dur">时长 <input id="durInput" type="number" inputmode="numeric" min="0" max="400" step="5" value="${durVal || ""}" placeholder="—"> 分钟</label>
+      </div>
+      <input id="noteInput" class="dl-note" maxlength="120" placeholder="今日备注（可空）" value="${libEsc(dl.note || "")}">
+      <div class="dl-tags">${DAY_TAGS.map(t => `<button class="dl-tag ${((dl.tags||[]).indexOf(t)>=0)?"on":""}" data-dl-tag="${libEsc(t)}">${libEsc(t)}</button>`).join("")}</div>
+    </div>`;
+
+  $main.innerHTML = `
+    ${cycleSegments(viewDate)}
+    <section class="card ${isDone ? "complete" : ""}">
+      <div class="head">
+        <div class="h-title">${day}. ${p.t}${tag}</div>
+        <div class="h-sub">${p.s}${p.m !== "—" ? " · " + p.m : ""}</div>
+      </div>
+      ${warmHtml}
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="countrow">
+        <span class="count ${isDone ? "done" : ""}">${isDone ? "全部完成 ✓" : done.length + " / " + total + (p.rest ? " 项" : " 动作")}</span>
+        ${dayVol > 0 ? `<span class="day-vol">总容量 ${dayVol} kg</span>` : ""}
+      </div>
+      ${rows}
+      <div class="note">${p.note}</div>
+      ${daylogHtml}
+      ${coolHtml}
+    </section>`;
+
+  updateLabel();
+  updateStats();
+}
+
+function updateLabel(){
+  const st = streakDays();
+  const tDay = dayFor(todayISO());
+  $label.innerHTML = `<div>今天 · 第 ${tDay} 天</div>`
+    + `<div class="streak">${st > 0 ? "连续 " + st + " 天" : "今天开练"}</div>`;
+}
+
+/* ---------- 数据复盘看板 ---------- */
+let repState = { tab: "overview", period: "week", metric: "wrm", ex: null, tag: "" };
+
+function fmtVol(v){
+  v = Math.round(v || 0);
+  return v >= 10000 ? (v / 1000).toFixed(1) + " t" : v + " kg";
+}
+function fmtNum(v){ return Math.round((v || 0) * 10) / 10; }
+function logDays(){ return Object.keys(log).filter(k => log[k] && log[k].length); }
+function isDayComplete(k){
+  const parts = k.split("|");
+  const p = PLAN[Number(parts[1]) - 1];
+  return !!(p && log[k].length === p.items.length);
+}
+function trainedSet(){ return new Set(logDays().map(k => k.split("|")[0])); }
+function completeSet(){ return new Set(logDays().filter(isDayComplete).map(k => k.split("|")[0])); }
+
+function updateStats(){
+  const body = document.getElementById("repBody");
+  if (!body) return;
+  document.querySelectorAll("#repTabs button").forEach(b => b.classList.toggle("on", b.dataset.rep === repState.tab));
+  if (repState.tab === "overview") body.innerHTML = repOverview();
+  else if (repState.tab === "period") body.innerHTML = repPeriod();
+  else if (repState.tab === "part") body.innerHTML = repPart();
+  else if (repState.tab === "ex") body.innerHTML = repEx();
+  else body.innerHTML = repLog();
+}
+
+function repOverview(){
+  const keys = logDays();
+  const totalChecks = keys.reduce((s, k) => s + log[k].length, 0);
+  const doneDays = keys.filter(isDayComplete).length;
+  const t = proteinTarget();
+  const pday = Object.keys(plog).filter(k => {
+    const v = plog[k];
+    const sum = Array.isArray(v) ? v.reduce((a, b) => a + b, 0) : (Number(v) || 0);
+    return sum >= t;
+  }).length;
+  const ad = avgDuration();
+  return `<div class="stats">
+    <div><b>${totalChecks}</b><span>累计打勾</span></div>
+    <div><b>${doneDays}</b><span>完成整天</span></div>
+    <div><b>${streakDays()}</b><span>连续天数</span></div>
+    <div><b>${pday}</b><span>蛋白达标</span></div>
+    <div><b>${fmtVol(totalVolume())}</b><span>累计容量</span></div>
+    <div><b>${ad ? ad + "′" : "—"}</b><span>平均时长</span></div>
+    <div><b>${weekTrainDays()}</b><span>本周训练</span></div>
+    <div><b>${prCountThisMonth()}</b><span>本月 PR</span></div>
+  </div>`;
+}
+
+function periodBuckets(mode){
+  const today = todayISO();
+  const buckets = [];
+  if (mode === "week"){
+    const ws = weekStart(today);
+    for (let i = 7; i >= 0; i--){
+      const start = addDays(ws, -7 * i);
+      const days = [];
+      for (let k = 0; k < 7; k++) days.push(addDays(start, k));
+      const d = parseISO(start);
+      buckets.push({ label: (d.getMonth() + 1) + "/" + d.getDate(), days });
+    }
+  } else {
+    const t = parseISO(today);
+    for (let i = 5; i >= 0; i--){
+      let y = t.getFullYear(), m = t.getMonth() + 1 - i;
+      while (m <= 0){ m += 12; y -= 1; }
+      const dim = daysInMonth(y, m);
+      const days = [];
+      for (let k = 1; k <= dim; k++) days.push(y + "-" + pad(m) + "-" + pad(k));
+      buckets.push({ label: m + "月", days });
+    }
+  }
+  return buckets;
+}
+function periodData(mode){
+  const buckets = periodBuckets(mode);
+  const ts = trainedSet(), cs = completeSet();
+  const volByDate = {};
+  Object.keys(sets).forEach(k => {
+    const d = k.split("|")[0];
+    volByDate[d] = (volByDate[d] || 0) + volOfRec(sets[k]);
+  });
+  return buckets.map(b => ({
+    label: b.label,
+    vol: b.days.reduce((a, dd) => a + (volByDate[dd] || 0), 0),
+    trained: b.days.filter(dd => ts.has(dd)).length,
+    complete: b.days.filter(dd => cs.has(dd)).length
+  }));
+}
+function repPeriod(){
+  const mode = repState.period;
+  const data = periodData(mode);
+  const max = Math.max(1, ...data.map(d => d.vol));
+  const last = data[data.length - 1];
+  const rate = last.trained ? Math.round(last.complete / last.trained * 100) : 0;
+  const w = mode === "week" ? "周" : "月";
+  return `
+    <div class="rep-seg">
+      <button data-period="week" class="${mode === "week" ? "on" : ""}">按周</button>
+      <button data-period="month" class="${mode === "month" ? "on" : ""}">按月</button>
+    </div>
+    <div class="rep-sum">本${w}训练 <b>${last.trained}</b> 天 · 完成率 <b>${last.trained ? rate + "%" : "—"}</b> · 容量 <b>${fmtVol(last.vol)}</b></div>
+    <div class="bars">
+      ${data.map(d => `<div class="bcol"><i style="height:${Math.max(2, Math.round(d.vol / max * 76))}px"></i><span>${d.label}</span></div>`).join("")}
+    </div>
+    <div class="bar-legend">每根柱子 = 该${w}总容量（Σ 重量 × 次数）</div>
+    <div class="rep-exports">
+      <button class="rep-export" data-export="${mode}">本${w}汇总 CSV</button>
+      <button class="rep-export" data-export-img="${mode}">本${w}报告长图</button>
+    </div>`;
+}
+
+function repPart(){
+  const pv = partVolume();
+  const order = ["胸", "背", "腿", "肩", "臂", "核心"];
+  const total = order.reduce((a, k) => a + (pv[k] || 0), 0);
+  if (!total) return `<div class="rep-empty">还没有能归到部位上的记录</div>`;
+  const unmatched = Math.max(0, Math.round(totalVolume()) - Math.round(total));
+  return `<div class="pdist">
+    ${order.map(k => {
+      const v = pv[k] || 0;
+      const pct = Math.round(v / total * 100);
+      return `<div class="pd-row">
+        <span class="pd-name">${k}</span>
+        <div class="pd-bar"><i style="width:${pct}%"></i></div>
+        <span class="pd-val">${pct}%</span>
+      </div>`;
+    }).join("")}
+  </div>
+  <div class="bar-legend">共 ${fmtVol(total)} · 按动作库部位归并（臀并入腿）${unmatched > 0 ? `<br>另有 ${fmtVol(unmatched)} 未归类（库里没有对应部位）` : ""}</div>`;
+}
+
+function exChart(series, label){
+  if (!series.length) return "";
+  const vals = series.map(s => s.v);
+  const pr = Math.max(...vals);
+  const w = 300, h = 90;
+  if (series.length === 1){
+    return `<div class="spark-one">${series[0].date} · ${fmtNum(series[0].v)} kg（${label}）</div>`;
+  }
+  const min = Math.min(...vals);
+  const X = i => 10 + i * (w - 20) / (series.length - 1);
+  const Y = v => (h - 12) - (v - min) / ((pr - min) || 1) * (h - 24);
+  const d = series.map((s, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(s.v).toFixed(1)).join(" ");
+  const dots = series.map((s, i) => s.v === pr
+    ? `<circle cx="${X(i).toFixed(1)}" cy="${Y(s.v).toFixed(1)}" r="3.2" fill="var(--accent)"/>` : "").join("");
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">
+      <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      ${dots}
+    </svg>
+    <div class="spark-x"><span>${series[0].date}</span><span>${series[series.length - 1].date}</span></div>
+    <div class="spark-cap">最高 ${fmtNum(pr)} kg · ${label} · 共 ${series.length} 次</div>`;
+}
+
+function repEx(){
+  const names = [...new Set(Object.keys(sets).map(k => sets[k] && sets[k].n).filter(Boolean))];
+  if (!names.length) return `<div class="rep-empty">还没有重量记录</div>`;
+  const metric = repState.metric;
+  const label = { wrm: "最大重量", oneRm: "估算1RM", topVol: "单组容量" }[metric];
+  const fn = metric === "wrm" ? recTopW : metric === "oneRm" ? recEpley : recTopVol;
+  const month = todayISO().slice(0, 7);
+  const list = names.map(n => {
+    const h = historyAll(n);
+    const last = h[h.length - 1];
+    const best = Math.max(0, ...h.map(x => fn(x.rec)));
+    const bestRec = h.filter(x => fn(x.rec) === best).slice(-1)[0];
+    return { n, h, lastDate: last.date, best, bestDate: bestRec ? bestRec.date : "" };
+  }).sort((a, b) => a.lastDate < b.lastDate ? 1 : -1);
+  return `
+    <div class="rep-seg">
+      <button data-metric="wrm" class="${metric === "wrm" ? "on" : ""}">最大重量</button>
+      <button data-metric="oneRm" class="${metric === "oneRm" ? "on" : ""}">估算1RM</button>
+      <button data-metric="topVol" class="${metric === "topVol" ? "on" : ""}">单组容量</button>
+    </div>
+    <div class="ex-list">
+      ${list.map(x => {
+        const open = repState.ex === x.n;
+        const series = x.h.map(r => ({ date: r.date, v: fn(r.rec) }));
+        const isPRMonth = x.best > 0 && x.bestDate.slice(0, 7) === month;
+        return `<div class="ex-item">
+          <button class="ex-row ${open ? "on" : ""}" data-ex="${libEsc(x.n)}">
+            <span class="ex-name">${libEsc(x.n)}</span>
+            <span class="ex-meta">${fmtNum(x.best)} kg${isPRMonth ? " <em>本月PR</em>" : ""}</span>
+            <span class="ex-arrow">${open ? "▴" : "▾"}</span>
+          </button>
+          ${open ? `<div class="ex-detail">${exChart(series, label)}</div>` : ""}
+        </div>`;
+      }).join("")}
+    </div>`;
+}
+
+function repLog(){
+  const dates = [...new Set(Object.keys(daylog).concat(logDays().map(k => k.split("|")[0])))].sort().reverse();
+  const tags = [...new Set(Object.values(daylog).flatMap(d => (d && d.tags) || []))];
+  const filter = repState.tag;
+  const rows = dates.filter(dt => {
+    if (!filter) return true;
+    const d = daylog[dt];
+    return d && (d.tags || []).indexOf(filter) >= 0;
+  });
+  const chips = [`<button class="dl-tag ${filter ? "" : "on"}" data-rep-tag="">全部</button>`]
+    .concat(tags.map(t => `<button class="dl-tag ${filter === t ? "on" : ""}" data-rep-tag="${libEsc(t)}">${libEsc(t)}</button>`))
+    .join("");
+  if (!rows.length) return `<div class="dl-tags">${chips}</div><div class="rep-empty">还没有日志</div>`;
+  return `<div class="dl-tags">${chips}</div>
+    <div class="log-list">
+      ${rows.slice(0, 40).map(dt => {
+        const d = daylog[dt] || {};
+        const ks = logDays().filter(k => k.indexOf(dt + "|") === 0);
+        const acts = ks.reduce((a, k) => a + log[k].length, 0);
+        return `<div class="log-item">
+          <div class="log-top"><span class="log-date">${md(dt)}</span><span class="log-sum">${acts} 动作 · ${fmtVol(dateVolume(dt))}</span></div>
+          ${(d.tags && d.tags.length) ? `<div class="log-tags">${d.tags.map(t => `<span>${libEsc(t)}</span>`).join("")}</div>` : ""}
+          ${d.note ? `<div class="log-note">${libEsc(d.note)}</div>` : ""}
+        </div>`;
+      }).join("")}
+    </div>`;
+}
+
+document.getElementById("repTabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-rep]");
+  if (!b) return;
+  repState.tab = b.dataset.rep;
+  updateStats();
+});
+document.getElementById("repBody").addEventListener("click", e => {
+  const p = e.target.closest("[data-period]");
+  if (p){ repState.period = p.dataset.period; updateStats(); return; }
+  const m = e.target.closest("[data-metric]");
+  if (m){ repState.metric = m.dataset.metric; updateStats(); return; }
+  const ex = e.target.closest("[data-ex]");
+  if (ex){ const n = ex.dataset.ex; repState.ex = repState.ex === n ? null : n; updateStats(); return; }
+  const tg = e.target.closest("[data-rep-tag]");
+  if (tg){ repState.tag = tg.dataset.repTag; updateStats(); return; }
+  const exb = e.target.closest("[data-export]");
+  if (exb){ exportCSV(exb.dataset.export); return; }
+  const exi = e.target.closest("[data-export-img]");
+  if (exi){ exportPeriodImage(exi.dataset.exportImg); return; }
+});
+
+let toastTimer = null;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function burst(el){
+  const layer = document.getElementById("confetti");
+  if (!layer || !el) return;
+  const r = el.getBoundingClientRect();
+  const cs = getComputedStyle(document.documentElement);
+  const colors = ["--ok", "--accent", "--ink", "--soft"]
+    .map(k => cs.getPropertyValue(k).trim())
+    .filter(Boolean);
+  for (let i = 0; i < 18; i++){
+    const s = document.createElement("i");
+    const a = Math.random() * Math.PI * 2;
+    const dist = 26 + Math.random() * 54;
+    s.style.left = (r.left + r.width / 2) + "px";
+    s.style.top = (r.top + r.height / 2) + "px";
+    s.style.background = colors[i % colors.length];
+    s.style.setProperty("--dx", Math.cos(a) * dist + "px");
+    s.style.setProperty("--dy", (Math.sin(a) * dist - 30) + "px");
+    s.style.animationDelay = (Math.random() * 80) + "ms";
+    layer.appendChild(s);
+    setTimeout(() => s.remove(), 1100);
+  }
+}
+
+/* ---------- 组间计时（独立组件，手动开，记住上次选的时长） ---------- */
+let tRun = false, tEnd = 0, tLeft = 0, tTick = null;
+let tSec = Number(lsGet(LS_T)) || 90;
+if (!(tSec > 0)) tSec = 90;
+const $fab = document.getElementById("timerFab");
+const $fabTime = document.getElementById("fabTime");
+
+function fmt(sec){
+  sec = Math.max(0, sec);
+  return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+}
+function tPaint(){
+  const left = tRun ? Math.max(0, Math.round((tEnd - Date.now()) / 1000)) : Math.round(tLeft / 1000);
+  $fabTime.textContent = (tRun || tLeft > 0) ? fmt(left) : "计时";
+  $fab.classList.toggle("on", tRun || tLeft > 0);
+  const big = document.getElementById("tBig");
+  if (big) big.textContent = fmt(tRun ? left : (tLeft > 0 ? tLeft / 1000 : tSec));
+}
+function tStart(sec){
+  tSec = sec;
+  tEnd = Date.now() + sec * 1000;
+  tLeft = 0;
+  tRun = true;
+  clearInterval(tTick);
+  tPaint();
+  tTick = setInterval(() => {
+    tPaint();
+    if (tRun && Date.now() >= tEnd){
+      tRun = false;
+      tLeft = 0;
+      clearInterval(tTick); tTick = null;
+      if (navigator.vibrate){ try { navigator.vibrate([200, 80, 200]); } catch(_){} }
+      toast("休息结束 · 下一组");
+      tPaint();
+    }
+  }, 250);
+}
+function tPause(){
+  if (!tRun) return;
+  tLeft = tEnd - Date.now();
+  tRun = false;
+  clearInterval(tTick); tTick = null;
+  tPaint();
+}
+function tResume(){
+  if (tRun || tLeft <= 0) return;
+  tEnd = Date.now() + tLeft;
+  tRun = true;
+  clearInterval(tTick);
+  tTick = setInterval(() => { tPaint(); if (tRun && Date.now() >= tEnd){ tRun = false; tLeft = 0; clearInterval(tTick); tTick = null; toast("休息结束 · 下一组"); tPaint(); } }, 250);
+  tPaint();
+}
+function tStop(){
+  tRun = false; tLeft = 0;
+  clearInterval(tTick); tTick = null;
+  tPaint();
+}
+function openTimer(){
+  document.getElementById("timerSheet").classList.add("show");
+  document.querySelectorAll("#tPresets button").forEach(b => b.classList.toggle("on", Number(b.dataset.sec) === tSec));
+  tPaint();
+}
+document.getElementById("tStart").addEventListener("click", () => {
+  if (tRun) { tPause(); document.getElementById("tStart").textContent = "继续"; }
+  else if (tLeft > 0) { tResume(); document.getElementById("tStart").textContent = "暂停"; }
+  else { tStart(tSec); document.getElementById("tStart").textContent = "暂停"; }
+});
+document.getElementById("tAdd").addEventListener("click", () => {
+  if (tRun) tEnd += 30000;
+  else tLeft += 30000;
+  tPaint();
+});
+document.querySelectorAll("#tPresets button").forEach(b => {
+  b.addEventListener("click", () => {
+    tSec = Number(b.dataset.sec);
+    lsSet(LS_T, String(tSec));
+    document.querySelectorAll("#tPresets button").forEach(x => x.classList.toggle("on", x === b));
+    tStop();
+    document.getElementById("tStart").textContent = "开始";
+    tPaint();
+  });
+});
+$fab.addEventListener("click", openTimer);
+tPaint();
+
+/* ---------- 蛋白质 ---------- */
+function proteinTarget(){ return Math.round(weight * 2); }
+function pArr(d){
+  let v = plog[d];
+  if (Array.isArray(v)) return v;
+  if (typeof v === "number"){ v = [v]; plog[d] = v; return v; }
+  v = []; plog[d] = v; return v;
+}
+function proteinDay(){ return pArr(viewDate).reduce((a, b) => a + b, 0); }
+
+function renderProtein(){
+  const box = document.getElementById("proteinWrap");
+  if (!box) return;
+  const t = proteinTarget();
+  const e = proteinDay();
+  const ok = e >= t;
+  const pct = t ? Math.min(100, Math.round(e / t * 100)) : 0;
+  const today = viewDate === todayISO();
+  box.innerHTML = `
+  <section class="card ${ok ? "complete" : ""}" id="proteinCard">
+    <div class="head">
+      <div class="h-title">蛋白质${today ? "" : '<span class="tag">' + md(viewDate).split(" · ")[0] + '</span>'}</div>
+      <div class="h-sub" id="pTarget">目标 ${t} g · 2.0 g/kg</div>
+    </div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="p-line">
+      <div class="p-num"><b id="pNow">${e}</b><span id="pOf">/ ${t} g</span></div>
+      <div class="p-sub" id="pLeft">${ok ? "已达标 ✓" : "还差 " + (t - e) + " g"}</div>
+    </div>
+    <div class="p-actions">
+      <button data-add="10">+10 g</button>
+      <button data-add="20">+20 g</button>
+      <button data-add="30">+30 g</button>
+      <button class="ghost" id="pUndo">撤销</button>
+    </div>
+    <div class="p-weight">
+      体重 <input id="wInput" type="number" inputmode="decimal" min="30" max="150" step="0.5" value="${weight}"> kg
+      <span class="sp"></span><span>目标 = 体重 × 2.0</span>
+    </div>
+    <div class="p-hint">鸡蛋 1 个 ≈ 6 g · 鸡胸 100 g ≈ 23 g · 乳清 1 勺 ≈ 24 g · 牛奶 250 ml ≈ 8 g</div>
+  </section>`;
+}
+
+function updateProtein(){
+  const card = document.getElementById("proteinCard");
+  if (!card) return;
+  const t = proteinTarget();
+  const e = proteinDay();
+  const ok = e >= t;
+  card.classList.toggle("complete", ok);
+  const bar = card.querySelector(".bar>i");
+  if (bar) bar.style.width = (t ? Math.min(100, Math.round(e / t * 100)) : 0) + "%";
+  const now = card.querySelector("#pNow");
+  if (now) now.textContent = e;
+  const of = card.querySelector("#pOf");
+  if (of) of.textContent = "/ " + t + " g";
+  const tg = card.querySelector("#pTarget");
+  if (tg) tg.textContent = "目标 " + t + " g · 2.0 g/kg";
+  const left = card.querySelector("#pLeft");
+  if (left){
+    left.textContent = ok ? "已达标 ✓" : "还差 " + (t - e) + " g";
+    left.style.color = ok ? "var(--ok)" : "";
+  }
+}
+
+function addProtein(g){
+  const arr = pArr(viewDate);
+  const before = arr.reduce((a, b) => a + b, 0);
+  if (g > 0) arr.push(g); else arr.pop();
+  const after = arr.reduce((a, b) => a + b, 0);
+  lsSet(LS_P, JSON.stringify(plog));
+  updateProtein(); updateStats();
+  const t = proteinTarget();
+  if (after >= t && before < t){
+    toast("蛋白质达标 ✓ " + after + " / " + t + " g");
+    burst(document.getElementById("pNow") || document.getElementById("proteinCard"));
+    if (navigator.vibrate){ try { navigator.vibrate([10, 40, 20]); } catch(_){} }
+  }
+}
+
+/* ---------- 记录重量弹层（多组） ---------- */
+let sheetIdx = -1;
+let setDraft = null;   // { n, it, sets:[{w,r,rpe}] }
+
+function rpeOptions(sel){
+  let h = '<option value="">—</option>';
+  for (let v = 1; v <= 10; v++) h += `<option value="${v}" ${String(sel)===String(v) ? "selected" : ""}>${v}</option>`;
+  return h;
+}
+function openSet(i){
+  const day = dayFor(viewDate);
+  const it = PLAN[day-1].items[i];
+  if (!it) return;
+  sheetIdx = i;
+  const nm = effName(day, i);
+  const swapped = nm !== it.n;
+  const cur = getSet(day, i);
+  const last = lastSetFor(nm);
+  const n = plannedSets(it);
+
+  let base;
+  if (cur && recSets(cur).length) base = recSets(cur)[recSets(cur).length-1];
+  else if (last && recSets(last).length) base = recSets(last)[recSets(last).length-1];
+  else base = { w: (swapped || !it.w) ? 0 : (planWeight(it.w)||0), r: repTarget(it.s)||10 };
+
+  setDraft = { n: nm, it: it, sets: [] };
+  for (let k = 0; k < n; k++) setDraft.sets.push({ w: base.w||0, r: base.r||10, rpe: "" });
+
+  document.getElementById("setTitle").innerHTML =
+    libEsc(nm) + `<span>${it.s} · ${swapped ? "已换自 " + libEsc(it.n) : "计划 " + (it.w || "自重")}</span>`;
+  document.getElementById("setLast").textContent = cur
+    ? "本日已记录，修改后覆盖"
+    : (last ? "上次：" + summarizeRec(last, it) : "还没有记录过这个动作");
+  document.getElementById("setUnit").textContent = isTimed(it) ? "秒" : "次";
+  renderSetRows();
+  updateSetAdvice();
+  document.getElementById("setSheet").classList.add("show");
+}
+function renderSetRows(){
+  const timed = isTimed(setDraft.it);
+  document.getElementById("setRows").innerHTML = setDraft.sets.map((s, i) => `
+    <div class="srow" data-i="${i}">
+      <span class="s-no">${i+1}</span>
+      <input class="s-w" data-i="${i}" type="number" inputmode="decimal" step="0.5" value="${s.w||''}" placeholder="0">
+      <input class="s-r" data-i="${i}" type="number" inputmode="numeric" step="1" value="${s.r||''}" placeholder="${timed?'秒':'次'}">
+      <select class="s-rpe" data-i="${i}">${rpeOptions(s.rpe)}</select>
+      <button class="s-del" data-i="${i}" aria-label="删除这组">✕</button>
+    </div>`).join("");
+  updateSetVol(); updateSetSug();
+}
+function syncSetDraft(){
+  if (!setDraft) return;
+  setDraft.sets = [...document.querySelectorAll("#setRows .srow")].map(row => ({
+    w: Number(row.querySelector(".s-w").value) || 0,
+    r: Number(row.querySelector(".s-r").value) || 0,
+    rpe: row.querySelector(".s-rpe").value
+  }));
+}
+function updateSetVol(){
+  syncSetDraft();
+  const vol = setDraft.sets.reduce((a,s)=>a+volOfSet(s),0);
+  document.getElementById("setVol").textContent = "本动作容量 " + vol + " kg";
+}
+function updateSetSug(){
+  syncSetDraft();
+  const it = setDraft.it;
+  const target = repTarget(it.s);
+  const maxR = Math.max(0, ...setDraft.sets.map(s=>Number(s.r)||0));
+  const box = document.getElementById("setSug");
+  const unit = isTimed(it) ? " 秒" : " 次";
+  if (!target) box.textContent = "";
+  else if (maxR >= target) box.textContent = "已达目标 " + target + unit;
+  else if (maxR) box.textContent = "还差 " + (target - maxR) + unit + "到目标 " + target;
+  else box.textContent = "";
+}
+function updateSetAdvice(){
+  const a = adviceFor(setDraft.n, setDraft.it);
+  const box = document.getElementById("setAdvice");
+  if (!box) return;
+  if (!a){ box.innerHTML = ""; return; }
+  if (a.type === "up") box.innerHTML = `<span class="adv up">↑ 建议下次加重 ${a.step}</span>`;
+  else if (a.type === "down") box.innerHTML = `<span class="adv down">↓ 建议降重 ${a.step}，或减少 1 组</span>`;
+  else box.innerHTML = `<span class="adv ok">✓ 总容量连续上涨，进步趋势良好</span>`;
+}
+function closeSet(){
+  document.getElementById("setSheet").classList.remove("show");
+  sheetIdx = -1;
+  setDraft = null;
+}
+function saveSet(){
+  if (sheetIdx < 0 || !setDraft) return;
+  syncSetDraft();
+  const valid = setDraft.sets.filter(s => (Number(s.r)||0) >= 1);
+  if (!valid.length){ toast("至少填一组次数"); return; }
+  const day = dayFor(viewDate);
+  const nm = setDraft.n;
+  sets[setKeyFor(viewDate, sheetIdx, nm)] = { n: nm, sets: valid, note: "" };
+  saveSets();
+  const vol = valid.reduce((a,s)=>a+volOfSet(s),0);
+  closeSet();
+  renderCard();
+  toast("已记录 " + nm + " · " + valid.length + " 组 · " + vol + " kg");
+}
+
+/* ---------- 替换动作（按「天 + 位置」记，只影响这一天的这一项） ---------- */
+let swapIdx = -1;
+function openSwap(i){
+  const day = dayFor(viewDate);
+  const it = PLAN[day-1].items[i];
+  if (!it) return;
+  swapIdx = i;
+  const cur = effName(day, i);
+  const opts = (it.a || []).filter(n => n !== it.n);
+  document.getElementById("swapTitle").textContent = it.n;
+  document.getElementById("swapSub").textContent = cur === it.n
+    ? `只换第 ${day} 天的这一项，其他天不变`
+    : `现在是 ${cur}，可以换回原动作；只影响第 ${day} 天`;
+  let h = "";
+  if (cur !== it.n){
+    h += `<button class="opt" data-pick="${libEsc(it.n)}"><span>${libEsc(it.n)}</span><span class="opt-t">还原</span></button>`;
+  }
+  opts.forEach(n => {
+    const tag = n === cur ? "当前" : (findCue(n) ? "有要领" : "");
+    h += `<button class="opt ${n === cur ? "on" : ""}" data-pick="${libEsc(n)}">`
+      + `<span>${libEsc(n)}</span>${tag ? `<span class="opt-t">${tag}</span>` : ""}</button>`;
+  });
+  document.getElementById("swapList").innerHTML = h;
+  document.getElementById("swapSheet").classList.add("show");
+}
+function closeSwap(){
+  document.getElementById("swapSheet").classList.remove("show");
+  swapIdx = -1;
+}
+function pickSwap(name){
+  if (swapIdx < 0) return;
+  const day = dayFor(viewDate);
+  const it = PLAN[day-1].items[swapIdx];
+  if (!it) return;
+  const k = swapKey(day, swapIdx);
+  if (name === it.n) delete swap[k];
+  else swap[k] = name;
+  lsSet(K("swap"), JSON.stringify(swap));
+  closeSwap();
+  renderCard(); renderSwapBox();
+  toast(name === it.n ? "第 " + day + " 天已还原 " + it.n : "第 " + day + " 天 " + it.n + " 换成 " + name);
+}
+document.getElementById("swapList").addEventListener("click", e => {
+  const b = e.target.closest("[data-pick]");
+  if (b) pickSwap(b.dataset.pick);
+});
+function renderSwapBox(){
+  const box = document.getElementById("swapBox");
+  if (!box) return;
+  const keys = Object.keys(swap).filter(k => /^\d+\|\d+$/.test(k));
+  if (!keys.length){ box.innerHTML = ""; return; }
+  const list = keys.sort((a, b) => {
+    const [ad, ai] = a.split("|").map(Number), [bd, bi] = b.split("|").map(Number);
+    return ad - bd || ai - bi;
+  }).map(k => {
+    const [d, i] = k.split("|").map(Number);
+    const it = ((PLAN[d-1] || {}).items || [])[i];
+    if (!it) return "";
+    return `第 ${d} 天 ${libEsc(it.n)} → ${libEsc(swap[k])}`;
+  }).filter(Boolean).join("；");
+  box.innerHTML = `<p>已替换 ${keys.length} 项：${list}</p>
+    <div class="hit"><button id="swapReset">全部还原</button></div>`;
+}
+document.getElementById("swapBox").addEventListener("click", e => {
+  if (!e.target.closest("#swapReset")) return;
+  swap = {};
+  lsSet(K("swap"), "{}");
+  renderSwapBox(); renderCard();
+  toast("已还原全部替换");
+});
+
+/* ---------- 切换训练计划 ---------- */
+function closePlanSheet(){
+  document.getElementById("planSheet").classList.remove("show");
+}
+function renderPlanList(){
+  let h = Object.keys(VERSIONS).map(id => {
+    const V = VERSIONS[id];
+    const on = id === activeId;
+    return `<div class="plan-row">
+      <button class="plan-pick ${on ? "on" : ""}" data-ver="${id}">
+        <b>${V.tag} · ${V.title}${on ? ' <em>当前</em>' : ""}</b>
+        <span class="opt-desc">${V.desc}</span>
+      </button>
+      ${V.custom ? `<button class="plan-edit" data-edit="${id}">编辑</button>` : ""}
+    </div>`;
+  }).join("");
+  h += `<button class="ed-new" data-new="1">＋ 新建一个 8 天计划</button>`;
+  document.getElementById("planList").innerHTML = h;
+}
+function updatePlanBtn(){
+  const V = VERSIONS[activeId];
+  document.getElementById("planBtnText").textContent = V.tag + " · " + V.title;
+}
+function renderRules(){
+  const box = document.getElementById("rules");
+  if (!box) return;
+  const V = VERSIONS[activeId];
+  if (V.rules && V.rules.length){
+    box.innerHTML = V.rules.map(([b, t]) => `<p><b>${b}：</b>${t}</p>`).join("");
+  } else {
+    box.innerHTML = `<p>这套计划是你自己排的：按 1 → 8 走完回到第 1 天。要改就点标题旁的「${V.tag} · ${V.title}」，再点「编辑」。</p>`;
+  }
+}
+function setVersion(id){
+  if (!VERSIONS[id] || id === activeId){ closePlanSheet(); return; }
+  save(); saveSets();
+  activeId = id;
+  lsSet(LS_VER, id);
+  PLAN = VERSIONS[id].plan;
+  loadPlanData();
+  viewDate = todayISO();
+  sheetIdx = -1; swapIdx = -1;
+  closePlanSheet();
+  syncStartSelects();
+  renderAll(); renderRules(); updatePlanBtn();
+  window.scrollTo({ top: 0 });
+  toast("切到 " + VERSIONS[id].tag + " · " + VERSIONS[id].title);
+}
+document.getElementById("planBtn").addEventListener("click", () => {
+  renderPlanList();
+  document.getElementById("planSheet").classList.add("show");
+});
+document.getElementById("planList").addEventListener("click", e => {
+  const ed = e.target.closest("[data-edit]");
+  if (ed){ closePlanSheet(); openEditor(ed.dataset.edit); return; }
+  if (e.target.closest("[data-new]")){ closePlanSheet(); openEditor(null); return; }
+  const b = e.target.closest("[data-ver]");
+  if (b) setVersion(b.dataset.ver);
+});
+
+/* ---------- 备份 ---------- */
+function openIO(mode){
+  const sheet = document.getElementById("ioSheet");
+  const ta = document.getElementById("ioText");
+  const a = document.getElementById("ioA");
+  const b = document.getElementById("ioB");
+  sheet.classList.add("show");
+  if (mode === "export"){
+    document.getElementById("ioTitle").textContent = "导出备份";
+    const log2 = {}; Object.keys(log).forEach(k => { if (log[k] && log[k].length) log2[k] = log[k]; });
+    ta.value = JSON.stringify({ v: 5, ver: activeId, start, log: log2, sets, swap, warm, cool, dur, daylog, plog, weight, tSec: tSec, pref, custom: loadCustomPlans() }, null, 0);
+    ta.readOnly = true;
+    a.style.display = "block"; b.style.display = "none";
+  } else {
+    document.getElementById("ioTitle").textContent = "导入备份";
+    ta.value = "";
+    ta.readOnly = false;
+    a.style.display = "none"; b.style.display = "block";
+  }
+}
+function copyIO(){
+  const ta = document.getElementById("ioText");
+  ta.select();
+  ta.setSelectionRange(0, ta.value.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+  if (!ok && navigator.clipboard){
+    navigator.clipboard.writeText(ta.value).then(() => toast("已复制"), () => toast("长按全选复制"));
+  } else {
+    toast(ok ? "已复制" : "长按全选复制");
+  }
+}
+function doImport(){
+  try {
+    const o = JSON.parse(document.getElementById("ioText").value);
+    if (!o || typeof o !== "object") throw new Error("bad");
+    if (Array.isArray(o.custom)) lsSet(LS_CUSTOM, JSON.stringify(o.custom));
+    registerVersions();
+    let ver = o.ver;
+    if (!ver || !VERSIONS[ver]) ver = "a";   /* 旧备份没有 ver 时归到一版，避免写到 p8.undefined.* */
+    const pre = prefixOf(ver);
+    if (o.start) lsSet(pre + "start", o.start);
+    if (o.log) lsSet(pre + "log", JSON.stringify(o.log));
+    if (o.sets) lsSet(pre + "sets", JSON.stringify(o.sets));
+    if (o.swap && typeof o.swap === "object") lsSet(pre + "swap", JSON.stringify(o.swap));
+    if (o.warm && typeof o.warm === "object") lsSet(pre + "warm", JSON.stringify(o.warm));
+    if (o.cool && typeof o.cool === "object") lsSet(pre + "cool", JSON.stringify(o.cool));
+    if (o.dur && typeof o.dur === "object") lsSet(pre + "dur", JSON.stringify(o.dur));
+    if (o.daylog && typeof o.daylog === "object") lsSet(pre + "daylog", JSON.stringify(o.daylog));
+    if (o.plog) lsSet(LS_P, JSON.stringify(o.plog));
+    if (o.weight) lsSet(LS_W, String(o.weight));
+    if (typeof o.tSec === "number") lsSet(LS_T, String(o.tSec));
+    if (o.pref && typeof o.pref === "object") lsSet("p8.pref", JSON.stringify(o.pref));
+    lsSet(LS_VER, ver);
+    location.reload();
+  } catch(e){
+    toast("内容格式不对，未导入");
+  }
+}
+
+/* ---------- 导出：CSV / 长图 ---------- */
+function csvCell(v){
+  v = String(v == null ? "" : v);
+  return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+}
+function downloadText(name, text){
+  const blob = new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+function exportCSV(mode){
+  const rows = [];
+  if (mode === "detail"){
+    rows.push(["日期","计划","天","动作","组号","重量kg","次数","RPE","组容量","备注","标签"]);
+    const keys = Object.keys(sets).sort((a, b) => a.split("|")[0] < b.split("|")[0] ? -1 : 1);
+    keys.forEach(k => {
+      const rec = sets[k];
+      if (!rec) return;
+      const parts = k.split("|");
+      const date = parts[0], day = parts[1];
+      const dl = daylog[date] || {};
+      recSets(rec).forEach((s, i) => {
+        rows.push([date, planLabel(), day, rec.n || parts[3] || "", i + 1,
+          Number(s.w) || 0, Number(s.r) || 0, s.rpe || "", volOfSet(s),
+          dl.note || "", (dl.tags || []).join("/")]);
+      });
+    });
+  } else {
+    const t = parseISO(todayISO());
+    const start = mode === "week" ? weekStart(todayISO()) : (t.getFullYear() + "-" + pad(t.getMonth() + 1) + "-01");
+    const end = todayISO();
+    const agg = {};
+    Object.keys(sets).forEach(k => {
+      const date = k.split("|")[0];
+      if (date < start || date > end) return;
+      const rec = sets[k];
+      if (!rec || !rec.n) return;
+      const a = agg[rec.n] || (agg[rec.n] = { name: rec.n, sets: 0, reps: 0, vol: 0, bestW: 0, best1rm: 0, days: new Set() });
+      recSets(rec).forEach(s => {
+        a.sets++; a.reps += Number(s.r) || 0; a.vol += volOfSet(s);
+        a.bestW = Math.max(a.bestW, Number(s.w) || 0);
+        a.best1rm = Math.max(a.best1rm, (Number(s.w) || 0) * (1 + (Number(s.r) || 0) / 30));
+      });
+      a.days.add(date);
+    });
+    rows.push(["周期", start + " ~ " + end]);
+    rows.push(["动作","训练天数","总组数","总次数","总容量kg","最大重量kg","估算1RM"]);
+    Object.values(agg).sort((a, b) => b.vol - a.vol).forEach(a => {
+      rows.push([a.name, a.days.size, a.sets, a.reps, Math.round(a.vol), a.bestW, Math.round(a.best1rm * 10) / 10]);
+    });
+  }
+  const name = "训练记录_" + (mode === "detail" ? "明细" : mode === "week" ? "本周" : "本月") + ".csv";
+  downloadText(name, rows.map(r => r.map(csvCell).join(",")).join("\r\n"));
+  toast("已导出 " + name);
+}
+function roundRect(ctx, x, y, w, h, r){
+  if (ctx.roundRect){ ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function clipText(ctx, text, maxW){
+  if (ctx.measureText(text).width <= maxW) return text;
+  let t = text;
+  while (t.length > 1 && ctx.measureText(t + "…").width > maxW) t = t.slice(0, -1);
+  return t + "…";
+}
+function exportDayImage(){
+  const day = dayFor(viewDate);
+  const p = PLAN[day - 1];
+  if (!p) return;
+  const done = listFor(viewDate, day);
+  const cs = getComputedStyle(document.documentElement);
+  const C = n => cs.getPropertyValue(n).trim() || "#000";
+  const W = 750, pad = 48;
+  const headH = 300, rowH = 46, tailH = 210;
+  const H = headH + p.items.length * rowH + tailH;
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  const bg = C("--bg"), card = C("--card"), ink = C("--ink"), gray = C("--gray"), soft = C("--soft"), ok = C("--ok"), accent = C("--accent");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = card; roundRect(ctx, 24, 24, W - 48, H - 48, 22); ctx.fill();
+  ctx.fillStyle = ink;
+  ctx.font = "700 36px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText(day + ". " + p.t, pad, 108);
+  ctx.fillStyle = gray;
+  ctx.font = "400 21px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText(md(viewDate) + " · " + planLabel(), pad, 146);
+  const doneCount = done.length, total = p.items.length;
+  ctx.fillStyle = doneCount === total ? ok : accent;
+  ctx.font = "700 26px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText(doneCount === total ? "全部完成 ✓" : doneCount + " / " + total + " 动作", pad, 196);
+  let dayVol = 0;
+  p.items.forEach((it, i) => { const r = getSet(day, i); dayVol += r ? volOfRec(r) : 0; });
+  ctx.fillStyle = gray;
+  ctx.font = "400 20px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText("总容量 " + fmtVol(dayVol) + " · 连续 " + streakDays() + " 天", pad, 232);
+  let y = headH;
+  p.items.forEach((it, i) => {
+    const on = done.includes(i);
+    const rec = getSet(day, i);
+    const arr = recSets(rec);
+    const ds = arr.filter(s => (Number(s.r) || 0) >= 1).length;
+    const ts = plannedSets(it);
+    const vol = volOfRec(rec);
+    ctx.fillStyle = on ? soft : ink;
+    ctx.font = "400 23px 'PingFang SC','Microsoft YaHei',sans-serif";
+    ctx.fillText((on ? "✓ " : "○ ") + clipText(ctx, effName(day, i), 380), pad, y);
+    ctx.textAlign = "right";
+    ctx.fillStyle = gray;
+    ctx.font = "400 19px 'PingFang SC','Microsoft YaHei',sans-serif";
+    ctx.fillText(it.s + (ds ? " · " + ds + "/" + ts + " 组" : "") + (vol ? " · " + vol + " kg" : ""), W - pad, y);
+    ctx.textAlign = "left";
+    y += rowH;
+  });
+  ctx.fillStyle = soft;
+  ctx.font = "400 18px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText("训练助手 · " + planLabel() + " · " + viewDate, pad, H - 70);
+  const a = document.createElement("a");
+  a.download = "训练打卡_" + viewDate + ".png";
+  a.href = cv.toDataURL("image/png");
+  document.body.appendChild(a); a.click(); a.remove();
+  toast("已生成长图");
+}
+
+function exportPeriodImage(mode){
+  const data = periodData(mode);
+  if (!data.length) return;
+  const w = mode === "week" ? "周" : "月";
+  const last = data[data.length - 1];
+  const rate = last.trained ? Math.round(last.complete / last.trained * 100) : 0;
+  const cs = getComputedStyle(document.documentElement);
+  const C = n => cs.getPropertyValue(n).trim() || "#000";
+  const W = 750, pad = 48, H = 620;
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  const bg = C("--bg"), card = C("--card"), ink = C("--ink"), gray = C("--gray"), soft = C("--soft"), accent = C("--accent");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = card; roundRect(ctx, 24, 24, W - 48, H - 48, 22); ctx.fill();
+  ctx.fillStyle = ink;
+  ctx.font = "700 36px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText("训练报告 · 本" + w, pad, 108);
+  ctx.fillStyle = gray;
+  ctx.font = "400 21px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText(planLabel() + " · " + md(todayISO()), pad, 146);
+  ctx.fillStyle = ink;
+  ctx.font = "600 24px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText("本" + w + "训练 " + last.trained + " 天 · 完成率 " + (last.trained ? rate + "%" : "—") + " · 容量 " + fmtVol(last.vol), pad, 196);
+
+  const baseY = 440, chartW = W - pad * 2;
+  const max = Math.max(1, ...data.map(d => d.vol));
+  const slot = chartW / data.length;
+  const barW = Math.min(48, slot * 0.5);
+  data.forEach((d, i) => {
+    const cx = pad + slot * i + slot / 2;
+    const h = Math.max(2, Math.round(d.vol / max * 160));
+    ctx.fillStyle = accent;
+    roundRect(ctx, cx - barW / 2, baseY - h, barW, h, 4); ctx.fill();
+    ctx.fillStyle = gray;
+    ctx.font = "400 15px 'PingFang SC','Microsoft YaHei',sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(d.vol ? fmtVol(d.vol) : "—", cx, baseY - h - 10);
+    ctx.fillStyle = soft;
+    ctx.font = "400 16px 'PingFang SC','Microsoft YaHei',sans-serif";
+    ctx.fillText(d.label, cx, baseY + 30);
+  });
+  ctx.textAlign = "left";
+  ctx.strokeStyle = C("--line") || "#ddd";
+  ctx.beginPath(); ctx.moveTo(pad, baseY + 0.5); ctx.lineTo(W - pad, baseY + 0.5); ctx.stroke();
+  ctx.fillStyle = soft;
+  ctx.font = "400 18px 'PingFang SC','Microsoft YaHei',sans-serif";
+  ctx.fillText("训练助手 · " + todayISO() + " 生成", pad, H - 60);
+
+  const a = document.createElement("a");
+  a.download = "训练报告_" + (mode === "week" ? "本周" : "本月") + ".png";
+  a.href = cv.toDataURL("image/png");
+  document.body.appendChild(a); a.click(); a.remove();
+  toast("已生成" + w + "报告长图");
+}
+
+/* ---------- 事件 ---------- */
+$days.addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  viewDate = dateForDay(Number(b.dataset.day), cycleIdx(viewDate));
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("prevD").addEventListener("click", () => { viewDate = addDays(viewDate, -1); renderAll(); });
+document.getElementById("nextD").addEventListener("click", () => { viewDate = addDays(viewDate, 1); renderAll(); });
+document.getElementById("todayD").addEventListener("click", () => { viewDate = todayISO(); renderAll(); });
+
+$main.addEventListener("click", e => {
+  const ex = e.target.closest("[data-expand]");
+  if (ex){
+    const ei = Number(ex.dataset.expand);
+    expandedSet = (expandedSet === ei) ? -1 : ei;
+    renderCard();
+    return;
+  }
+  const cue = e.target.closest("[data-cue]");
+  if (cue){
+    openCue(cue.dataset.cue);
+    return;
+  }
+  const sw = e.target.closest("[data-swap]");
+  if (sw){
+    openSwap(Number(sw.dataset.swap));
+    return;
+  }
+  const wm = e.target.closest("[data-warm]");
+  if (wm){
+    const n = wm.dataset.warm;
+    const key = viewDate + "|" + dayFor(viewDate);
+    const arr = warm[key] ? warm[key].slice() : [];
+    const at = arr.indexOf(n);
+    if (at >= 0) arr.splice(at, 1); else arr.push(n);
+    if (arr.length) warm[key] = arr; else delete warm[key];
+    lsSet(K("warm"), JSON.stringify(warm));
+    renderCard();
+    return;
+  }
+  const cl = e.target.closest("[data-cool]");
+  if (cl){
+    const key = viewDate + "|" + dayFor(viewDate);
+    cool[key] = true;
+    lsSet(K("cool"), JSON.stringify(cool));
+    renderCard();
+    return;
+  }
+  const tg = e.target.closest("[data-dl-tag]");
+  if (tg){
+    const t = tg.dataset.dlTag;
+    const d = daylog[viewDate] || { note: "", tags: [] };
+    d.tags = d.tags || [];
+    const at = d.tags.indexOf(t);
+    if (at >= 0) d.tags.splice(at, 1); else d.tags.push(t);
+    daylog[viewDate] = d;
+    lsSet(K("daylog"), JSON.stringify(daylog));
+    tg.classList.toggle("on");
+    updateStats();
+    return;
+  }
+  const meta = e.target.closest("[data-edit]");
+  if (meta){
+    openSet(Number(meta.dataset.edit));
+    return;
+  }
+  const tick = e.target.closest("[data-check]");
+  if (!tick) return;
+  const row = tick.closest(".row");
+  if (!row) return;
+  const i = Number(row.dataset.i);
+  const day = dayFor(viewDate);
+  const p = PLAN[day-1];
+  const total = p.items.length;
+  const d = listFor(viewDate, day);
+  const at = d.indexOf(i);
+  const wasAll = d.length === total;
+
+  if (at >= 0){
+    d.splice(at, 1);
+    row.classList.remove("done");
+  } else {
+    d.push(i);
+    row.classList.add("done", "flash");
+    const tk = row.querySelector(".tick");
+    if (tk){ tk.classList.remove("pop"); void tk.offsetWidth; tk.classList.add("pop"); }
+    if (navigator.vibrate){ try { navigator.vibrate(8); } catch(_){} }
+    setTimeout(() => row.classList.remove("flash"), 700);
+  }
+  save();
+
+  const pct = Math.round(d.length / total * 100);
+  const bar = $main.querySelector(".bar>i");
+  if (bar) bar.style.width = pct + "%";
+  const all = d.length === total;
+  const card = $main.querySelector(".card");
+  const count = $main.querySelector(".count");
+  if (card) card.classList.toggle("complete", all);
+  if (count){
+    count.classList.toggle("done", all);
+    count.textContent = all ? "全部完成 ✓" : d.length + " / " + total + (p.rest ? " 项" : " 动作");
+  }
+  const cyc = $main.querySelector(".cycle");
+  if (cyc) cyc.outerHTML = cycleSegments(viewDate);
+
+  if (all && !wasAll){
+    toast(p.t + " 完成 ✓ · 第 " + day + " 天");
+    burst(row);
+    if (navigator.vibrate){ try { navigator.vibrate([12, 40, 24]); } catch(_){} }
+  }
+  if (all !== wasAll){
+    renderCard();          // 完成状态翻转：重绘以刷新冷身区、进度等
+    renderChips();
+  } else {
+    renderChips(); updateLabel(); updateStats();
+  }
+});
+
+$main.addEventListener("input", e => {
+  if (e.target.id === "durInput"){
+    const v = Number(e.target.value) || 0;
+    if (v > 0) dur[viewDate] = v; else delete dur[viewDate];
+    lsSet(K("dur"), JSON.stringify(dur));
+    updateStats();
+  } else if (e.target.id === "noteInput"){
+    const d = daylog[viewDate] || { note: "", tags: [] };
+    d.note = e.target.value;
+    daylog[viewDate] = d;
+    lsSet(K("daylog"), JSON.stringify(daylog));
+  }
+});
+
+document.getElementById("proteinWrap").addEventListener("click", e => {
+  const add = e.target.closest("[data-add]");
+  if (add){ addProtein(Number(add.dataset.add)); return; }
+  if (e.target.closest("#pUndo")) addProtein(-10);
+});
+document.getElementById("proteinWrap").addEventListener("input", e => {
+  if (e.target.id !== "wInput") return;
+  const v = Number(e.target.value);
+  if (!v || v < 30 || v > 150) return;
+  weight = v;
+  lsSet(LS_W, String(v));
+  updateProtein(); updateStats();
+});
+
+document.querySelectorAll("[data-close]").forEach(el => {
+  el.addEventListener("click", () => {
+    const which = el.dataset.close;
+    if (which === "set") closeSet();
+    else if (which === "swap") closeSwap();
+    else if (which === "plan") closePlanSheet();
+    else if (which === "io") document.getElementById("ioSheet").classList.remove("show");
+    else if (which === "timer") document.getElementById("timerSheet").classList.remove("show");
+    else document.getElementById("cueSheet").classList.remove("show");
+  });
+});
+document.getElementById("setSave").addEventListener("click", saveSet);
+
+/* 多组记录：输入实时更新容量/目标；删除组；加一组 */
+document.getElementById("setRows").addEventListener("input", () => {
+  if (setDraft){ updateSetVol(); updateSetSug(); }
+});
+document.getElementById("setRows").addEventListener("click", e => {
+  const del = e.target.closest(".s-del");
+  if (!del || !setDraft) return;
+  const i = Number(del.dataset.i);
+  setDraft.sets.splice(i, 1);
+  if (!setDraft.sets.length) setDraft.sets.push({ w: 0, r: 0, rpe: "" });
+  renderSetRows();
+});
+document.getElementById("setAdd").addEventListener("click", () => {
+  if (!setDraft) return;
+  const last = setDraft.sets[setDraft.sets.length-1] || { w: 0, r: 0 };
+  setDraft.sets.push({ w: last.w, r: last.r, rpe: "" });
+  renderSetRows();
+});
+
+
+document.getElementById("exportBtn").addEventListener("click", () => openIO("export"));
+document.getElementById("importBtn").addEventListener("click", () => openIO("import"));
+document.getElementById("csvBtn").addEventListener("click", () => exportCSV("detail"));
+document.getElementById("imgBtn").addEventListener("click", exportDayImage);
+document.getElementById("ioA").addEventListener("click", copyIO);
+document.getElementById("ioB").addEventListener("click", doImport);
+
+/* ---------- 起始日 ---------- */
+const $sy = document.getElementById("sy");
+const $sm = document.getElementById("sm");
+const $sd = document.getElementById("sd");
+
+function fillSelect(el, from, to, current){
+  let h = "";
+  for (let v = from; v <= to; v++) h += `<option value="${v}">${v}</option>`;
+  el.innerHTML = h;
+  if (current) el.value = String(current);
+}
+function daysInMonth(y, m){ return new Date(y, m, 0).getDate(); }
+function syncSelects(pos){
+  fillSelect($sy, 2024, 2030, pos.getFullYear());
+  fillSelect($sm, 1, 12, pos.getMonth()+1);
+  fillSelect($sd, 1, daysInMonth(pos.getFullYear(), pos.getMonth()+1), pos.getDate());
+}
+function currentPick(){
+  const y = Number($sy.value), m = Number($sm.value);
+  const dim = daysInMonth(y, m);
+  fillSelect($sd, 1, dim, Math.min(Number($sd.value) || 1, dim));
+  return { y: y, m: m, d: Number($sd.value) };
+}
+function applyStart(y, m, d){
+  start = y + "-" + pad(m) + "-" + pad(d);
+  lsSet(K("start"), start);
+  viewDate = todayISO();
+  renderAll();
+}
+
+syncSelects(parseISO(start));
+$sy.value = start.slice(0,4);
+$sm.value = String(Number(start.slice(5,7)));
+fillSelect($sd, 1, daysInMonth(Number(start.slice(0,4)), Number(start.slice(5,7))), Number(start.slice(8,10)));
+
+[$sy, $sm, $sd].forEach(el => el.addEventListener("change", () => {
+  const p = currentPick();
+  applyStart(p.y, p.m, p.d);
+}));
+document.getElementById("todayBtn").addEventListener("click", () => {
+  const t = new Date();
+  syncSelects(t);
+  $sy.value = String(t.getFullYear());
+  $sm.value = String(t.getMonth()+1);
+  $sd.value = String(t.getDate());
+  applyStart(t.getFullYear(), t.getMonth()+1, t.getDate());
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  const V = VERSIONS[activeId];
+  if (!confirm("清空「" + V.tag + " · " + V.title + "」的打卡、重量和热身冷身记录？\n另一版、体重、蛋白质都不受影响。")) return;
+  log = {}; sets = {}; warm = {}; cool = {};
+  lsSet(K("log"), "{}"); lsSet(K("sets"), "{}"); lsSet(K("warm"), "{}"); lsSet(K("cool"), "{}");
+  renderAll();
+});
+
+function renderAll(){
+  renderChips(); renderDateBar(); renderCard(); renderProtein(); updateStats(); renderSwapBox();
+}
+
+document.addEventListener("keydown", e => {
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.key === "ArrowLeft"){ viewDate = addDays(viewDate, -1); renderAll(); }
+  else if (e.key === "ArrowRight"){ viewDate = addDays(viewDate, 1); renderAll(); }
+  else if (e.key === "Escape"){
+    closeSet(); closeSwap(); closePlanSheet();
+    document.getElementById("ioSheet").classList.remove("show");
+  }
+});
+
+/* ================= 动作库 ================= */
+const LIB_CATS = [
+  {id:"leg",name:"腿"},{id:"glute",name:"臀"},{id:"chest",name:"胸"},{id:"back",name:"背"},
+  {id:"shoulder",name:"肩"},{id:"arm",name:"手臂"},{id:"core",name:"核心"},{id:"other",name:"其他知识"}
+];
+const LIB_TYPES = {machine:"器械",dumbbell:"哑铃",bodyweight:"自重",warm:"热身",knowledge:"知识"};
+const LIB = [
+ {
+  "cat": "leg",
+  "type": "warm",
+  "name": "青蛙拉伸",
+  "en": "Frog stretch",
+  "target": "髋内收肌、髋关节活动度",
+  "sets": "2 组 × 10 次",
+  "ts": "00:53",
+  "cues": [
+   "双膝分开跪地，小腿内侧贴地，肘部撑地",
+   "髋部向后推，同时保持腰部的自然前凸，不要塌腰",
+   "膝盖主动向下压地，制造一点对抗的力量",
+   "前后小幅移动，两端各停 1 秒，全程慢"
+  ],
+  "mistakes": [
+   "腰椎塌陷、弓背去换幅度",
+   "骨盆翻转后还在硬推",
+   "速度快、靠惯性"
+  ],
+  "alt": "",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "leg",
+  "type": "warm",
+  "name": "青蛙式髋内旋",
+  "en": "Frog stretch + hip internal rotation",
+  "target": "髋内旋活动度、内收肌",
+  "sets": "2 组",
+  "ts": "03:18",
+  "cues": [
+   "保持青蛙拉伸的姿势，身体前移压紧",
+   "两侧髋同时向内旋转，不要一侧一侧做",
+   "脊柱全程保持不动，只让髋关节转",
+   "内旋到底停 1 秒再回，几下就会有明显灼烧感"
+  ],
+  "mistakes": [
+   "单侧做导致躯干侧倾、旋转代偿",
+   "为了幅度弓腰",
+   "憋气硬压"
+  ],
+  "alt": "",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "leg",
+  "type": "warm",
+  "name": "世界最伟大拉伸",
+  "en": "World's Greatest Stretch",
+  "target": "髋屈肌、臀、大腿后侧、胸椎",
+  "sets": "2 组 × 每侧 10 次",
+  "ts": "05:48",
+  "cues": [
+   "前脚向前迈一大步，后腿伸直，膝盖不弯",
+   "同侧手撑地，另一只手向上打开，眼睛看着指尖",
+   "身体向上、向内延展，像要把自己拉长",
+   "支撑腿的臀部和大腿后侧要有明显拉伸感"
+  ],
+  "mistakes": [
+   "后腿弯曲、塌腰",
+   "身体往后坐，而不是向上延展",
+   "手臂乱甩、不跟随视线"
+  ],
+  "alt": "",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "leg",
+  "type": "warm",
+  "name": "90/90 髋部转换",
+  "en": "90/90 hip switch",
+  "target": "髋内外旋、髋关节本体感觉",
+  "sets": "2 组",
+  "ts": "08:16",
+  "cues": [
+   "坐姿，前腿和后腿都摆成大约 90°",
+   "骨盆保持中立，腰不要塌",
+   "向一侧翻转，再翻回另一侧，手可以撑地辅助",
+   "熟练后尝试手离地，髋部主动向前推"
+  ],
+  "mistakes": [
+   "臀部抬得过高",
+   "用手臂把身体拽过去",
+   "只转腿不转骨盆"
+  ],
+  "alt": "",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "leg",
+  "type": "machine",
+  "name": "站姿提踵",
+  "en": "Standing calf raise",
+  "target": "腓肠肌、比目鱼肌、足底",
+  "sets": "3 组 × 12–20",
+  "ts": "12:25",
+  "cues": [
+   "前脚掌踩在垫高处，脚跟悬空，前脚掌面积越大越容易",
+   "脚趾和前脚掌先抓紧地面，再开始发力",
+   "向上、向后发力，不是向前顶",
+   "躯干和重心保持不动，不要靠屈膝借力",
+   "下放到能控制的位置，不要为了幅度把前脚掌翘起来"
+  ],
+  "mistakes": [
+   "脚趾松掉、前脚掌翘起，练不到足底",
+   "屈膝、重心前移代偿",
+   "第一次练就做六七组，第二天走路都疼"
+  ],
+  "alt": "坐姿提踵（更多比目鱼肌）、单腿提踵（更难）",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "leg",
+  "type": "machine",
+  "name": "坐姿 / 仰卧内收肌",
+  "en": "Adductor machine",
+  "target": "内收肌群、内侧腘绳肌",
+  "sets": "2–3 组 × 12–15",
+  "ts": "18:15",
+  "cues": [
+   "优先选仰卧款；背垫抬高 15–20°，不要完全放平",
+   "下背全程贴紧垫子，不要塌腰",
+   "顶峰主动夹紧 1 秒，再慢慢回",
+   "第一次练用轻重量、小幅度，内侧很容易拉伤"
+  ],
+  "mistakes": [
+   "塌腰、用腰部发力",
+   "靠惯性甩",
+   "一开始就大幅度、大重量"
+  ],
+  "alt": "没有仰卧款就用坐姿内收机",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "leg",
+  "type": "machine",
+  "name": "坐姿腿屈伸",
+  "en": "Seated leg extension",
+  "target": "股四头肌（股直肌为主，髋屈主导）",
+  "sets": "2–3 组 × 10–15",
+  "ts": "43:00",
+  "cues": [
+   "膝盖朝正前方，脚尖不要外翻",
+   "躯干稳定，不要后仰或弓背去借力",
+   "用髋屈带动，而不是用腰椎屈曲把重量甩起来",
+   "顶端不要完全锁死，做 2/3 幅度对膝盖更友好",
+   "膝盖不舒服时，缩小幅度、放慢离心"
+  ],
+  "mistakes": [
+   "后仰甩重量",
+   "膝关节完全锁死",
+   "脚外翻，变成踢腿"
+  ],
+  "alt": "",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "leg",
+  "type": "machine",
+  "name": "俯卧腿弯举",
+  "en": "Prone leg curl",
+  "target": "腘绳肌",
+  "sets": "2–3 组 × 10–15",
+  "ts": "48:27",
+  "cues": [
+   "脚背屈、脚尖向内扣，先把足弓收紧",
+   "核心收紧，骨盆保持稳定",
+   "下放时不要完全放到底，保留一点张力",
+   "脚位一松，说明已经超过极限，该停了"
+  ],
+  "mistakes": [
+   "脚放松、外翻",
+   "完全放下再重新起",
+   "塌腰、骨盆前倾"
+  ],
+  "alt": "",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "leg",
+  "type": "dumbbell",
+  "name": "哑铃直腿硬拉",
+  "en": "Dumbbell stiff-leg deadlift",
+  "target": "腘绳肌、竖脊肌",
+  "sets": "2–3 组 × 8–12",
+  "ts": "34:40",
+  "cues": [
+   "双脚与髋同宽，脚尖略内扣，膝盖微微外开形成对抗",
+   "下放到后链能控制住的范围就停，不是越深越好",
+   "起身时不要完全站直，留一点角度保持张力",
+   "如果怎么调下背都不舒服，换成罗马尼亚硬拉"
+  ],
+  "mistakes": [
+   "下放过深、弓腰",
+   "膝盖内扣",
+   "完全站直，后链失去张力"
+  ],
+  "alt": "哑铃罗马尼亚硬拉、腿弯举",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "leg",
+  "type": "dumbbell",
+  "name": "哑铃罗马尼亚硬拉",
+  "en": "Dumbbell Romanian deadlift",
+  "target": "臀大肌、腘绳肌",
+  "sets": "2–3 组 × 8–12",
+  "ts": "37:57",
+  "cues": [
+   "髋部向后推，膝盖微屈后固定住角度",
+   "重心压在中足，不要前后晃",
+   "起身时夹紧臀部，膝盖不要向前顶",
+   "幅度按自己的能力来，下背没压力就是对的"
+  ],
+  "mistakes": [
+   "膝盖前移，做成深蹲",
+   "用腰把重量拉起来",
+   "顶端臀部没有夹紧"
+  ],
+  "alt": "",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "leg",
+  "type": "bodyweight",
+  "name": "保加利亚分腿蹲",
+  "en": "Bulgarian split squat",
+  "target": "后腿股四头近端、臀",
+  "sets": "2–3 组 × 每侧 8–12",
+  "ts": "24:34",
+  "cues": [
+   "后脚搭在凳子上，前脚往前放，让下蹲时小腿接近垂直",
+   "躯干可以略微后仰，重心压在后腿",
+   "起立时向后、向上，不是向前顶",
+   "后腿伸直发力，前腿只做支撑",
+   "膝盖或髋有压力时，把重心往前移一点、缩小幅度"
+  ],
+  "mistakes": [
+   "前脚太近，膝盖前顶",
+   "弓背完成动作",
+   "重心跑到前腿，后腿没发力"
+  ],
+  "alt": "箭步蹲、单腿腿举",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "腿部总量：高频、低强度",
+  "ts": "00:08",
+  "body": "正式组 10 组出头，整节课的组数控制在 20 组以内就够了。腿的恢复比上肢慢，多数人练腿时容易不知不觉练过头，结果影响下一次。与其一周一次练到废，不如提高频率、每次留点余力。",
+  "part": "通用",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "cues": [],
+  "mistakes": [],
+  "alt": ""
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "髋关节决定下肢发展",
+  "ts": "07:35",
+  "body": "想练好股四头、腘绳和臀，髋关节的功能比选哪个动作更关键，就像练胸背要先有肩关节功能。髋活动度不够，动作幅度和发力都会打折。",
+  "part": "通用",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "cues": [],
+  "mistakes": [],
+  "alt": ""
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "内收肌被低估",
+  "ts": "20:41",
+  "body": "内收肌和腹斜肌、对侧大腿的筋膜是连在一起的。练内收肌不只是练大腿内侧，还能改善肋骨外翻、下背不适、骨盆稳定和膝盖问题。多数人的内收肌又紧又弱，光拉伸不够，要练。",
+  "part": "通用",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "cues": [],
+  "mistakes": [],
+  "alt": ""
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "小腿是「第二心脏」",
+  "ts": "16:51",
+  "body": "小腿的力量和循环、踝关节功能、甚至血糖都有关系，也影响深蹲的稳定。很多人不练小腿，其实它值得单独安排。",
+  "part": "通用",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "cues": [],
+  "mistakes": [],
+  "alt": ""
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "离心阶段对增肌重要",
+  "ts": "42:13",
+  "body": "硬拉不完全站直、腿弯举不完全放到底，都是为了不让张力断掉。肌肉在离心阶段受到的刺激对围度增长很关键，控制下放比甩上去更有价值。",
+  "part": "通用",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "cues": [],
+  "mistakes": [],
+  "alt": ""
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "前侧后侧交替安排",
+  "ts": "33:49",
+  "body": "这节课的顺序是：小腿 → 内收 → 单腿 → 后链 → 前侧 → 后侧。前后交替，让同一肌群有时间恢复，也顺便补齐冠状面（内收）的训练。",
+  "part": "通用",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "cues": [],
+  "mistakes": [],
+  "alt": ""
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "疼痛位置决定停不停",
+  "ts": "29:04",
+  "body": "压力在肌腹上，通常是练到位了；压力在肌腱或关节上，就该停或换动作。这个判断比「疼不疼」更有用。",
+  "part": "通用",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "cues": [],
+  "mistakes": [],
+  "alt": ""
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "恢复能力按部位不同",
+  "ts": "24:06",
+  "body": "上肢练得多的人，上肢恢复明显快于下肢。别人第三组还能做同样重量，你可能第二组就掉了——这不是意志力问题，是恢复差异，按自己的来。",
+  "part": "通用",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "cues": [],
+  "mistakes": [],
+  "alt": ""
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "核心与骨盆：不用追求零前倾",
+  "ts": "49:58",
+  "body": "做腿弯举这类动作时，轻微的骨盆前倾是正常的、避免不了的。关键是核心收紧、骨盆稳定，而不是强行把腰压平。",
+  "part": "通用",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "cues": [],
+  "mistakes": [],
+  "alt": ""
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "足弓与抓地",
+  "ts": "37:00",
+  "body": "下肢拉和蹲的时候，脚是发力的起点。脚尖略内扣、足弓收紧、膝盖外开，能让后链更容易参与，也能减少腰椎压力。",
+  "part": "通用",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "cues": [],
+  "mistakes": [],
+  "alt": ""
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "新手先控制强度",
+  "ts": "14:36",
+  "body": "第一次或很久没练的部位，2–3 组就够，别一上来就六七组。尤其小腿、内收肌、前臂，练过头会直接影响走路和日常。",
+  "part": "通用",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "cues": [],
+  "mistakes": [],
+  "alt": ""
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "幅度由能力决定",
+  "ts": "25:24",
+  "body": "同一个动作，别人能下得更深不代表你也该下那么深。幅度应该由你的活动度和控制力决定，硬追幅度只会让腰和膝盖代偿。",
+  "part": "通用",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "cues": [],
+  "mistakes": [],
+  "alt": ""
+ },
+ {
+  "cat": "shoulder",
+  "type": "warm",
+  "name": "弹力带绕肩",
+  "en": "Band Shoulder Dislocate",
+  "target": "肩关节/肩袖",
+  "sets": "1组×20次",
+  "ts": "00:00",
+  "cues": [
+   "选最轻两档的弹力带，双手抓宽一点把张力撑住",
+   "只从肩的正前方绕到正后方，不必下放到髋以下",
+   "全程保持带子绷紧，回程也别松掉",
+   "做满20次，把肩关节彻底升温热开"
+  ],
+  "mistakes": [
+   "贪幅度放到腰部以下，张力丢光变成空转",
+   "松手松肩，让带子贴着关节摩擦",
+   "带子选太紧绕不过去，靠耸肩硬别过去"
+  ],
+  "alt": "",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "shoulder",
+  "type": "warm",
+  "name": "TRX Y字上举",
+  "en": "TRX Y Raise",
+  "target": "下斜方/肩胛稳定",
+  "sets": "1组，约10次，作激活用",
+  "ts": "02:40",
+  "cues": [
+   "身体后倾抓住把手，脚越靠前难度越大，取适中站位",
+   "手臂沿头顶方向画Y字推上去，胸口打开",
+   "顶端不锁死，回程留一点张力就重新上举",
+   "只让肩胛带动，腰别往前顶出去"
+  ],
+  "mistakes": [
+   "上举时塌腰顶腰，用腰椎代偿",
+   "回程完全松掉，再启动时没了张力",
+   "用上斜方耸肩替代肩胛的控制"
+  ],
+  "alt": "泡沫轴Y字上举",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "shoulder",
+  "type": "warm",
+  "name": "泡沫轴Y字上举",
+  "en": "Foam Roller Y Raise",
+  "target": "下斜方/肩胛激活",
+  "sets": "1组，约10次",
+  "ts": "04:22",
+  "cues": [
+   "胸口压住泡沫轴，双膝抬离地面",
+   "躯干锁住不动，只让肩胛带手臂走",
+   "手臂朝斜上方延伸成Y形",
+   "顶端略停，感受肩胛之间的酸胀"
+  ],
+  "mistakes": [
+   "用脊柱后仰代替肩胛运动",
+   "躯干跟着前后晃",
+   "只做半程，手臂抬不到位"
+  ],
+  "alt": "TRX Y字上举",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "shoulder",
+  "type": "dumbbell",
+  "name": "俯身哑铃肩伸",
+  "en": "Bent-Over Dumbbell Shoulder Extension",
+  "target": "三角肌后束",
+  "sets": "4组正式组（对握2组+正手2组），每组15次以上，做到力竭感",
+  "ts": "05:31",
+  "cues": [
+   "俯身角度按能力调，压得越低越孤立后束",
+   "先沉肩稳住肩胛，再让手臂向后伸",
+   "从后束已有张力的位置启动，不放到最底",
+   "顶峰略停收紧，手肘内旋能加强后束感受",
+   "重量宁轻，目标是找感觉而非堆重量"
+  ],
+  "mistakes": [
+   "肩胛往上翻、耸肩顶着做",
+   "幅度贪大放到完全松弛",
+   "重量偏大，做不到15次以上",
+   "身体上下晃动把哑铃甩起来"
+  ],
+  "alt": "对握反飞鸟",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "shoulder",
+  "type": "machine",
+  "name": "坐姿反飞鸟",
+  "en": "Seated Reverse Pec Deck",
+  "target": "三角肌后束",
+  "sets": "4组正式组",
+  "ts": "13:41",
+  "cues": [
+   "座椅调到把手与肩齐平，坐着别悬空上提",
+   "躯干微微前倾，压住不后仰",
+   "手肘始终保持抬起，走内旋位",
+   "双脚往前放，减少腰椎代偿",
+   "发力想成向斜外远方延展，不是往后夹"
+  ],
+  "mistakes": [
+   "座椅太低，肩胛上提、重量也上不去",
+   "后仰用肩胛后缩代替后束发力",
+   "力竭后手肘掉下去变成外旋",
+   "往后缩着拉，感受跑到菱形和中斜方"
+  ],
+  "alt": "俯身哑铃肩伸",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "shoulder",
+  "type": "dumbbell",
+  "name": "哑铃推肩",
+  "en": "Dumbbell Shoulder Press",
+  "target": "三角肌前中束",
+  "sets": "4组正式组",
+  "ts": "21:05",
+  "cues": [
+   "靠背调到接近垂直，腰背全程贴住凳面",
+   "手腕略微内扣，先把肩部张力立起来",
+   "下放到眼睛高度就够，能力不足别更深",
+   "顶端留一点距离不锁死，别把张力推丢",
+   "起哑铃用膝盖顶、髋部发力，不许用腰拽"
+  ],
+  "mistakes": [
+   "顶腰起桥，肩胛失稳、上斜抢走负荷",
+   "下放过深，肩前侧压力骤增",
+   "推直后完全放松，一组里反复丢张力",
+   "从地面硬拉哑铃，腰瞬间被压塌"
+  ],
+  "alt": "坐姿器械推肩",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "shoulder",
+  "type": "dumbbell",
+  "name": "哑铃侧平举",
+  "en": "Dumbbell Lateral Raise",
+  "target": "三角肌中束",
+  "sets": "3组正式组",
+  "ts": "30:47",
+  "cues": [
+   "朝身体前侧斜上方抬，不要正侧面平推",
+   "躯干微前倾并锁住，全程不后仰",
+   "抬到接近肩高，起点位置才收得饱满",
+   "下放碰到腿侧就走，不落到底",
+   "发力前把气吸满，撑住胸廓再抬"
+  ],
+  "mistakes": [
+   "重量一大就后仰，用脊柱做功",
+   "不敢抬满，只做半程",
+   "放到底完全松掉再重新启动",
+   "手臂往后甩，变成后束主导"
+  ],
+  "alt": "",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "shoulder",
+  "type": "dumbbell",
+  "name": "哑铃前平举",
+  "en": "Dumbbell Front Raise",
+  "target": "三角肌前束",
+  "sets": "4组（对握2组+正手2组）",
+  "ts": "34:37",
+  "cues": [
+   "从大腿前方起始，前束始终挂着张力",
+   "抬到接近肩高，起点位置收得更紧",
+   "主动抑制屈肘，手臂近乎伸直",
+   "躯干不后仰，配合吸满气稳住",
+   "正手更孤立前束，对握两侧更均衡"
+  ],
+  "mistakes": [
+   "上抬时肘一弯，力就传不到肩上",
+   "从最低点松掉再甩起来",
+   "身体后仰借力",
+   "反握让二头抢走大部分负荷"
+  ],
+  "alt": "龙门架坐姿反手绳索前平举",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "热身是为了升温而不是拉幅度",
+  "en": "",
+  "target": "肩关节",
+  "sets": "",
+  "ts": "00:48",
+  "cues": [],
+  "mistakes": [],
+  "alt": "",
+  "body": "肩部热身用弹力带就够，20次把关节温度提上来，活动度会明显变好，还会分泌滑液起到保养作用。所以宁可幅度小一点，也要保证带子全程绷住；把幅度拉到极限反而丢了张力、增加磨损。",
+  "part": "肩"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "肩伸能力决定上半身动作上限",
+  "en": "",
+  "target": "肩关节功能",
+  "sets": "",
+  "ts": "11:29",
+  "cues": [],
+  "mistakes": [],
+  "alt": "",
+  "body": "肩伸能力提升后，三角肌前束的张力会跟着变好，双杠、推胸、三头下压的行程和刻度都会改善。所以俯身肩伸别只当后束动作看，它是在补肩的功能短板，肩受限则二头三头都练不出形。",
+  "part": "肩"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "选动作看重量、有效行程与感受",
+  "en": "",
+  "target": "动作选择",
+  "sets": "",
+  "ts": "14:18",
+  "cues": [],
+  "mistakes": [],
+  "alt": "",
+  "body": "一个动作能上重量、有效行程长、目标肌感受强，它就是这个部位的最优解，坐姿反飞鸟正好三点齐备。排动作顺序时先想清这个动作的优势在哪，而不是只知道它练哪块肌肉。",
+  "part": "肩"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "换握法能淡化后中束的分界",
+  "en": "",
+  "target": "三角肌后束/中束衔接",
+  "sets": "",
+  "ts": "08:39",
+  "cues": [],
+  "mistakes": [],
+  "alt": "",
+  "body": "长期只做正手后束训练，后束和中束之间容易出现凹陷和一条深线。加入对握、内旋或反手的后束动作，能让这一段的衔接更饱满、侧面看起来更连贯。",
+  "part": "肩"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "吸气稳住躯干再发力",
+  "en": "",
+  "target": "肩关节保护",
+  "sets": "",
+  "ts": "18:33",
+  "cues": [],
+  "mistakes": [],
+  "alt": "",
+  "body": "肩部动作的不适多半来自躯干失稳和幅度贪大：发力前把气吸满撑住胸廓，力线就不容易压到关节。组中撑不住时先吐气再重新吸满，比硬顶更安全。",
+  "part": "肩"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "加重后还能保持轨迹才叫进阶",
+  "en": "",
+  "target": "训练进阶",
+  "sets": "",
+  "ts": "26:08",
+  "cues": [],
+  "mistakes": [],
+  "alt": "",
+  "body": "轻重量做得标准谁都能做到，重量上去还维持同样的轨迹和张力才是进步，小重量多次数与大重量少次数只是先后顺序。为保证每组强度，宁可把一次训练拉长到九十分钟，也别压缩组间休息。",
+  "part": "肩"
+ },
+ {
+  "cat": "chest",
+  "type": "warm",
+  "name": "泡沫轴Y字抬臂",
+  "en": "Prone Y-Raise on Foam Roller",
+  "target": "下斜方肌、肩胛稳定",
+  "sets": "2组，多次数（约15–20次），幅度不足就加次数",
+  "ts": "00:56",
+  "cues": [
+   "胸口压住泡沫轴，吸气把胸廓顶开形成对抗",
+   "只转肩胛带动手臂，脊柱保持不动",
+   "抬到能控制的最高点，别为了高度耸肩",
+   "膝盖撑地起步，稳定后把膝盖离地加难度",
+   "把泡沫轴垫高，行程会更大、效率更高"
+  ],
+  "mistakes": [
+   "用脊柱后伸带动抬臂，竖脊肌抢了活",
+   "幅度太小、次数太少，热身不到位",
+   "塌着胸做，胸廓没有进入扩张状态"
+  ],
+  "alt": "站姿或上斜凳上的Y字抬臂",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "chest",
+  "type": "warm",
+  "name": "泡沫轴Y字推举",
+  "en": "Foam Roller Y-Press",
+  "target": "肩胛稳定、肩胸联动",
+  "sets": "",
+  "ts": "04:21",
+  "cues": [
+   "保持胸骨与泡沫轴的对抗，不松气",
+   "在胸廓扩张位上沿Y字轨迹向上推",
+   "推的过程脊柱不动，只让肩胛跟着走",
+   "把它当成调整肩肱节律的工具，慢一点做"
+  ],
+  "mistakes": [
+   "一推就把胸口抬离泡沫轴，扩张位丢掉了",
+   "靠顶腰制造推举幅度",
+   "为了推高而耸肩、肩胛失控"
+  ],
+  "alt": "弹力带Y字推举",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "chest",
+  "type": "bodyweight",
+  "name": "双杠臂屈伸",
+  "en": "Chest Dip",
+  "target": "下胸、胸外沿",
+  "sets": "4组",
+  "ts": "06:50",
+  "cues": [
+   "屈髋、臀部往后坐，重心压在下胸位置",
+   "挺胸吸满气再下，全程别把胸松掉",
+   "身体保持前倾，别回到直立中立位",
+   "核心绷住，用维持姿势的方式让胸持续受力",
+   "下到肩能接受的深度，肩有压力就减幅"
+  ],
+  "mistakes": [
+   "身体直立做，刺激跑到三头而不是下胸",
+   "核心一松，胸的持续张力就断了",
+   "含胸驼背，前侧被压缩",
+   "肩不适还硬做大幅下放"
+  ],
+  "alt": "小龙门架夹胸；辅助双杠",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "chest",
+  "type": "machine",
+  "name": "小龙门架夹胸",
+  "en": "Low Cable Crossover",
+  "target": "下胸、胸外沿",
+  "sets": "",
+  "ts": "13:06",
+  "cues": [
+   "吸满气挺胸，先把胸廓位置锁定",
+   "轨迹朝腹股沟方向夹，不要往胸口夹",
+   "收紧就收到最紧，再往里就是含胸了",
+   "夹的过程躯干稳住，胸廓不许内收",
+   "把它当作双杠的模拟替代，动作模式尽量一致"
+  ],
+  "mistakes": [
+   "夹着夹着往内收，胸廓塌掉",
+   "没吸满气就开始夹，前侧扩张不足",
+   "重量偏大导致躯干跟着晃"
+  ],
+  "alt": "双杠臂屈伸",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "chest",
+  "type": "machine",
+  "name": "坐姿器械平推",
+  "en": "Seated Machine Chest Press",
+  "target": "中胸、下胸",
+  "sets": "4组",
+  "ts": "14:27",
+  "cues": [
+   "用半握，让压力更多落在尺侧",
+   "吸满气、腰贴住靠背再开肋",
+   "推到胸收紧就够，不必把手臂完全推直",
+   "吐气时保持胸腔扩张，别一下吐空",
+   "想找收紧感，就在末端多顶住一秒"
+  ],
+  "mistakes": [
+   "全握让肩关节压力变大、胸的受力变差",
+   "顶腰开肋，用姿势代替扩张能力",
+   "为了推直而内旋，肋骨回收、胸变软",
+   "吐气太猛，胸腔一松张力就掉了"
+  ],
+  "alt": "哑铃平板卧推；上斜哑铃卧推",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "chest",
+  "type": "machine",
+  "name": "上斜器械推胸",
+  "en": "Incline Machine Chest Press",
+  "target": "上胸、锁骨部",
+  "sets": "4组",
+  "ts": "22:06",
+  "cues": [
+   "肘抬高，让把手位置趋向水平面而不是往下",
+   "握宽一点，减少手臂代偿",
+   "贴腰、略收肋，不吸气直接推",
+   "下放幅度小一点，重点放在推起的过程",
+   "吐气推起，保持胸廓不塌"
+  ],
+  "mistakes": [
+   "肘往下走变成斜推，刺激跑到下胸",
+   "握太窄，手臂先没力",
+   "下放过深，肩前侧压力大",
+   "顶腰挺胸，把上胸练成下胸"
+  ],
+  "alt": "上斜哑铃卧推；低位绳索上斜推",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "chest",
+  "type": "machine",
+  "name": "绳索夹上胸",
+  "en": "Low-to-High Cable Fly",
+  "target": "上胸、锁骨部",
+  "sets": "4组",
+  "ts": "28:19",
+  "cues": [
+   "滑轮调到膝盖附近高度，手从下往上夹",
+   "贴腰、收肋，先把下胸的参与压下去",
+   "往鼻子正前方夹，别太高也别太低",
+   "幅度小而收紧，每一下都要夹到底",
+   "先找到向心收缩感，再考虑离心幅度"
+  ],
+  "mistakes": [
+   "放太大，肋骨打开、控制丢了",
+   "夹得太高变成练肩前束",
+   "夹得太低变成平夹",
+   "下放时挺胸代偿"
+  ],
+  "alt": "上斜哑铃飞鸟",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "chest",
+  "type": "machine",
+  "name": "绳索前平举",
+  "en": "Cable Front Raise",
+  "target": "三角肌前束（胸训后带练肩）",
+  "sets": "4组",
+  "ts": "33:16",
+  "cues": [
+   "滑轮放到最低，手从下往上走而不是从外往内",
+   "大臂保持外旋位，让前束预先拉长",
+   "抬到胸到下巴的高度就够，别太低也别过头",
+   "躯干稳住，胸廓和脊柱不跟着晃",
+   "做不动就停，别用身体后仰借力"
+  ],
+  "mistakes": [
+   "下放时肩胛前倾、耸肩",
+   "后仰甩重量，躯干稳定丢失",
+   "幅度过大，肩关节压力上升",
+   "大臂内旋，前束没有被拉长"
+  ],
+  "alt": "哑铃前平举；杠铃片前平举",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "挺胸是胸廓扩张，不是顶腰",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "ts": "00:30",
+  "cues": [
+   "挺胸等于把胸廓向前撑开，不是把腰塌下去",
+   "吸气扩胸，再带着这个扩张位做动作",
+   "胸廓撑开后再推、再夹，胸的受力才足"
+  ],
+  "mistakes": [
+   "用顶腰、塌腰冒充挺胸",
+   "全程含胸做推类动作，前侧被压缩"
+  ],
+  "alt": "",
+  "body": "练胸要的是前纵隔、胸廓的扩张能力，所以挺胸是吸气把胸廓撑开并维持住，而不是靠腰椎前顶做出幅度。挺胸状态下肩伸与水平外展能力更好，胸的面积和肩胸的立体感更容易出来；长期含胸则会让上胸与肩的分界变模糊。",
+  "part": "胸"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "热身要热到微微发喘",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "ts": "06:23",
+  "cues": [
+   "热到心率和体温上来、稍微有点喘",
+   "宁可热身多一点，也别省这点力气",
+   "幅度以不痛为准，宁可减幅加次数"
+  ],
+  "mistakes": [
+   "热身走过场，直接上大重量",
+   "为了留余力而缩短热身",
+   "肩不舒服还硬做大幅度绕肩"
+  ],
+  "alt": "",
+  "body": "热身的目的是把心率提上来、告诉大脑要开始运动，做到微微发喘才到位，这点消耗远不到动糖原的程度。练得久、练得稳比练得快更重要，热身不充分换来的伤病代价，远大于省下的那点体力。",
+  "part": "胸"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "躯干稳定优先于重量",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "ts": "35:20",
+  "cues": [
+   "先稳住胸廓和脊柱，再动四肢",
+   "把注意力放在维持躯干上，别让它代偿",
+   "状态差就降重量，不要用晃动换次数"
+  ],
+  "mistakes": [
+   "一发力就塌腰、耸肩代偿",
+   "重量偏大导致躯干跟着晃",
+   "肩胛已经前倾还在继续做"
+  ],
+  "alt": "",
+  "body": "任何动作模式都应先保证躯干稳定，一旦稳定丢失，整个人就进入代偿模式，目标肌受力被分散，也更容易出现不适。维持稳定本身极耗注意力，所以看起来轻松的动作其实对专注度要求很高，这也是肌肉分界线能变清晰的关键。",
+  "part": "胸"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "开肋要靠扩张，不能靠塌腰",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "ts": "15:26",
+  "cues": [
+   "吸满气开肋，但腰要贴住不离开",
+   "开肋来自前侧扩张，不是塌腰换角度",
+   "腰一顶起来，胸的持续张力就断了"
+  ],
+  "mistakes": [
+   "用塌腰顶起胸腔冒充开肋",
+   "肋骨闭合着去推中下胸",
+   "靠改变身体姿势去换幅度"
+  ],
+  "alt": "",
+  "body": "下胸长在肋骨上，肋骨闭合时上胸的效率也会下降，所以中下胸需要开肋。但开肋必须建立在腰贴住的前提下，靠前侧扩张完成；靠顶腰改变身体位置得到的是姿势，不是能力，胸的持续张力也会随之消失。",
+  "part": "胸"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "幅度让位于收紧",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "ts": "14:00",
+  "cues": [
+   "收到还能维持胸廓扩张的最紧位置",
+   "再往里收就开始含胸，那就停在那里",
+   "先找到收缩感，再谈离心放大幅度"
+  ],
+  "mistakes": [
+   "为追求行程放大，结果肋骨打开",
+   "每次都没真正收紧，中缝自然起不来",
+   "没有收缩感却一味堆离心"
+  ],
+  "alt": "",
+  "body": "夹胸和推胸都要在胸廓不塌的前提下收到最紧，超过这个幅度就是在含胸，说明平时没在该姿势下收紧过。中缝不明显往往不是花样问题，而是肉量不足加上从未真正收紧；找不到收缩感时，缩小幅度比堆离心更有意义。",
+  "part": "胸"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "制造不适应才会进步",
+  "en": "",
+  "target": "",
+  "sets": "",
+  "ts": "20:17",
+  "cues": [
+   "定期换姿势、换重量、换节奏",
+   "把身体推到不熟悉的刺激里",
+   "别长期只练一套做顺手的动作"
+  ],
+  "mistakes": [
+   "一个动作练到麻木还从不调整",
+   "只盯着加重，不换训练模式",
+   "怕别扭，一直待在舒适区"
+  ],
+  "alt": "",
+  "body": "身体缺的是不适应性：换身体姿势、换重量、换训练模式，都是在给身体新的刺激，进步才会发生。练熟悉的东西提升往往很小，所以要让训练稍微难受一点；前提仍是动作标准，否则新鲜感换不来质量。",
+  "part": "胸"
+ },
+ {
+  "cat": "arm",
+  "type": "warm",
+  "name": "手臂训练轻重量热身组",
+  "en": "Arm Warm-Up Sets",
+  "target": "肱三头肌、肱二头肌、肘关节",
+  "sets": "正式组前1–2组轻重量",
+  "ts": "01:31",
+  "cues": [
+   "手臂不用复杂热身，直接开练",
+   "先用轻重量做一两组，把肘关节活动开",
+   "热身组不抠细节，找发力感就行",
+   "肘部有旧伤就从小幅度低负荷开始"
+  ],
+  "mistakes": [
+   "一上来就上正式组重量，肘部不舒服",
+   "把热身组当正式组练，提前力竭",
+   "跳过热身直接冲大重量"
+  ],
+  "alt": "",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "arm",
+  "type": "machine",
+  "name": "绳索俯身三头下压",
+  "en": "Cable Bent-Over Triceps Pushdown",
+  "target": "肱三头肌，长头为主",
+  "sets": "热身1–2组加正式3组",
+  "ts": "01:31",
+  "cues": [
+   "滑轮降到下巴高度，绳索不会蹭到身体",
+   "上身微前倾，先做肩伸再伸肘",
+   "沉肩不耸肩，大臂尽量抬但肩胛稳住",
+   "顶端把肘完全锁直，不留半程",
+   "末端内收并让手腕外翻，三头收得更紧",
+   "最高点停一下再还原"
+  ],
+  "mistakes": [
+   "滑轮设太高，绳子卡身体两侧发力不均",
+   "抬臂时耸肩、肩胛前倾，肩关节不稳",
+   "伸肘不到位只走半程",
+   "肘往外张、手腕外展，长头松掉"
+  ],
+  "alt": "反手绳索下压（肘不适时只做三分之二行程）",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "arm",
+  "type": "machine",
+  "name": "仰卧杠铃臂屈伸",
+  "en": "Lying EZ-Bar Skull Crusher",
+  "target": "肱三头肌，整体",
+  "sets": "适应1组加正式3组，每边7.5–15kg",
+  "ts": "07:00",
+  "cues": [
+   "靠背抬高约15度，别完全放平",
+   "从额头上方的位置起始，不从最低点起",
+   "下放到额头，手腕始终顶住不塌",
+   "手肘内收并保持外旋，握距与肩同宽",
+   "推到起始位就停，不必锁死",
+   "腰贴住凳面，不要反弓"
+  ],
+  "mistakes": [
+   "下放时手腕一松，压力全压到肘",
+   "把凳子调平，核心代偿变多",
+   "起身时把杠往头顶方向推，张力丢掉",
+   "腰离凳反弓借力"
+  ],
+  "alt": "双杠臂屈伸（杠不需分单双杆）",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "arm",
+  "type": "machine",
+  "name": "坐姿绳索弯举",
+  "en": "Seated Cable Curl",
+  "target": "肱二头肌，短头内侧",
+  "sets": "热身1组加正式3组",
+  "ts": "14:08",
+  "cues": [
+   "大臂前伸架在膝盖上方，垫个垫子护膝",
+   "半握并让前臂外旋，多用尺侧发力",
+   "下放到小臂接近水平就停，别放直",
+   "躯干稳住，别被重量带走",
+   "只做眼前这段，不往颈后拉",
+   "顶峰用力夹紧，像要把二头挤爆"
+  ],
+  "mistakes": [
+   "一外旋就外展，大臂跑到身体外侧",
+   "为了加行程低头或往颈后绕",
+   "完全放到底，二头松掉不发力",
+   "身体前后晃，被重量拖着走"
+  ],
+  "alt": "",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "arm",
+  "type": "dumbbell",
+  "name": "仰卧哑铃弯举",
+  "en": "Lying Dumbbell Curl",
+  "target": "肱二头肌，长头拉长位",
+  "sets": "适应1组加正式3组",
+  "ts": "21:36",
+  "cues": [
+   "靠背调到约45度，颈后垫瑜伽砖或毛巾",
+   "手臂自然垂在肩伸位，前臂外旋",
+   "边内收边外旋，大臂别向两侧张开",
+   "下放到还剩一点距离就收住",
+   "胸廓和躯干保持稳定，靠屈肘完成",
+   "快没力就停，这动作掉力很快"
+  ],
+  "mistakes": [
+   "靠背太低，肩关节压力大",
+   "二头张力不足还硬下放，肩膀往前翻",
+   "靠脊柱和胸廓晃动把重量甩起来",
+   "下放时抬头看重量，脖子不舒服"
+  ],
+  "alt": "",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "arm",
+  "type": "machine",
+  "name": "单手臂后绳索臂屈伸",
+  "en": "Single-Arm Overhead Cable Triceps Extension",
+  "target": "肱三头肌，长头拉长位",
+  "sets": "正式3组",
+  "ts": "27:15",
+  "cues": [
+   "滑轮调到最低，单手反握把手转体站位",
+   "大臂尽量抬高，把三头拉到最长再伸肘",
+   "向上向后推，别往前推成省力轨迹",
+   "收住肋骨，别顶腰",
+   "手腕向上翘住，下放时别塌",
+   "主动向内收，别让手臂往外转"
+  ],
+  "mistakes": [
+   "顶腰借力，腰椎代偿",
+   "往前推代替向上伸，行程被砍掉",
+   "下放时手腕塌陷，压力转到肘",
+   "手臂外展外转，三头收不紧"
+  ],
+  "alt": "双手颈后臂屈伸（肩屈受限时不建议）",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "arm",
+  "type": "machine",
+  "name": "绳索锤式弯举",
+  "en": "Cable Hammer Curl",
+  "target": "肱肌、肱桡肌",
+  "sets": "正式3组，每侧约20次",
+  "ts": "32:40",
+  "cues": [
+   "对握握住绳索，只做上半程",
+   "下到接近伸直前就停，保留张力",
+   "顶端做顶峰收缩，停一下再放",
+   "大臂固定不上抬，身体别后仰",
+   "重心略前压，次数做多一点",
+   "想更针对肱肌就加内旋"
+  ],
+  "mistakes": [
+   "后仰借力把重量甩起来",
+   "大臂跟着抬，变成练肩动作",
+   "做成面拉，肩膀和躯干参与过多",
+   "下放太深，肱肌张力丢失"
+  ],
+  "alt": "内旋位绳索弯举（更孤立肱肌）",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "arm",
+  "type": "machine",
+  "name": "坐姿内旋位绳索弯举",
+  "en": "Seated Internal-Rotation Cable Curl",
+  "target": "肱肌",
+  "sets": "正式3组，多次数",
+  "ts": "34:03",
+  "cues": [
+   "坐姿固定躯干，肩不动只做肘屈伸",
+   "前臂内旋、掌心朝下握住把手",
+   "肘部往斜下方走，大臂不要抬起",
+   "顶端再补一点内旋，把肱肌收紧",
+   "幅度小而精，重量选轻一点"
+  ],
+  "mistakes": [
+   "做成面拉，肩膀带着走",
+   "肘有弹响或旋前受限还硬做",
+   "后仰借力甩重量",
+   "追大重量导致轨迹变形"
+  ],
+  "alt": "外旋位抬肩弯举（肘响或旋前受限时用）",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "先三头后二头，交替安排",
+  "en": "",
+  "target": "训练顺序",
+  "sets": "",
+  "ts": "00:24",
+  "cues": [
+   "第一个动作先安排三头",
+   "练完三头换二头，让三头先恢复",
+   "回头再练一次三头，强度能更高"
+  ],
+  "mistakes": [
+   "上来就练二头，手臂充血后三头收不紧",
+   "连续两三个动作都做同一块肌肉，强度反而下降"
+  ],
+  "alt": "",
+  "body": "先做二头会让手臂充血、伸不直，三头根本收不紧，所以第一个动作给三头。练胀之后切到二头，等于给三头留出恢复窗口，再回头补一个三头动作时强度更大。这套顺序本质是拿肌群交替来管恢复。",
+  "part": "手臂"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "收缩位与拉长位都要练",
+  "en": "",
+  "target": "肌肉完整度",
+  "sets": "",
+  "ts": "04:31",
+  "cues": [
+   "每次训练都安排肩伸位和肩屈位动作",
+   "动作末端必须把肌肉收到最紧",
+   "重量服从完整收缩，别只看维度"
+  ],
+  "mistakes": [
+   "只堆重量，肌肉质量和刻度上不去",
+   "只练收缩位，拉长位长期缺失"
+  ],
+  "alt": "",
+  "body": "三头只练大并不好看，差别在肌肉质量、刻度与完整度，这要求在末端把肌肉收到最紧。因此训练里既做肩伸位（收缩位）也做肩屈位（拉长位），二头同理兼顾两个位置，两侧都要完全收紧才算完成。",
+  "part": "手臂"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "质量优先于重量和次数",
+  "en": "",
+  "target": "训练质量",
+  "sets": "",
+  "ts": "05:27",
+  "cues": [
+   "先把每一次动作做标准，再考虑做几个",
+   "每个都完全收缩，别留半程",
+   "重量要能支撑全程到位，做重不等于做好"
+  ],
+  "mistakes": [
+   "为凑次数前几个就开始糊弄",
+   "组前先想着保留余力，结果全程不到位",
+   "组数次数看得比质量更重"
+  ],
+  "alt": "",
+  "body": "每一组的第一下就应该把目标肌收紧，再去想下一个；一组能做几个做几个，不必预设数字。练重不代表练好，做标准才代表练好，先保证当次收缩质量，再谈重量和次数。",
+  "part": "手臂"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "功能受限要在动作里练",
+  "en": "",
+  "target": "关节功能",
+  "sets": "",
+  "ts": "14:59",
+  "cues": [
+   "受限的功能放进动作里反复练，别只做放松",
+   "动作一走形就降重量，接受轻重量打磨",
+   "靠高频率训练反复练这个位置"
+  ],
+  "mistakes": [
+   "外旋受限就改成内旋省力完成",
+   "不肯降重量，一直用代偿姿势练"
+  ],
+  "alt": "",
+  "body": "外旋等活动度受限，光靠放松帮助有限，真正改变要靠高频率训练里反复用这个位置去做动作。做不到位就先降重量，把姿势能力打磨出来再加负荷，接受轻重量是必要的一步。",
+  "part": "手臂"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "别用时长压缩休息",
+  "en": "",
+  "target": "训练安排",
+  "sets": "",
+  "ts": "18:15",
+  "cues": [
+   "组间休息够了再上，别赶时间",
+   "宁可练久一点，也别压缩休息",
+   "计划按能保证质量的时间来排"
+  ],
+  "mistakes": [
+   "卡死一小时硬塞完所有组",
+   "怕练太久而缩短休息，重量和质量一起掉"
+  ],
+  "alt": "",
+  "body": "同样做20组，用两小时完成比一小时完成的强度和质量更高，因为休息更彻底，当组能用的重量和强度更大。不必逼自己一小时内收工，匆匆忙忙练完，形体也只能给你匆匆忙忙的结果。",
+  "part": "手臂"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "按当天状态调整，别死守计划",
+  "en": "",
+  "target": "训练安排",
+  "sets": "",
+  "ts": "20:23",
+  "cues": [
+   "状态好就多做几组、多冲几个",
+   "状态差就减量，别硬顶计划",
+   "以动作质量为核心，不纠结组数次数"
+  ],
+  "mistakes": [
+   "死守计划数字，状态差也照抄",
+   "把组数次数看得比质量重要"
+  ],
+  "alt": "",
+  "body": "形体训练跟当下状态关系很大，不只看力量和个数。状态好就多练一点，状态不好就少练一点；非专业训练者不必做严谨的周期化，把注意力放在质量上比抠计划更有用。",
+  "part": "手臂"
+ },
+ {
+  "cat": "back",
+  "type": "warm",
+  "name": "跪姿泡沫轴前推",
+  "en": "Foam Roller Rollout",
+  "target": "前锯肌、核心、肩胛稳定",
+  "sets": "热身 2 组，每组 8-12 次",
+  "ts": "02:13",
+  "cues": [
+   "双膝跪地，前臂压在泡沫轴上，手指自然伸直",
+   "先把重心整体向前送一点，再靠肩胛前伸把轴推出去",
+   "只让肩带走，躯干重心留在原处不跟着前后晃",
+   "推到最远端时把上背拱高，肩胛控制感更强",
+   "全程维持前锯肌和下背外侧的持续张力"
+  ],
+  "mistakes": [
+   "整个人跟着前后晃，靠体重推而不是靠肩胛推",
+   "站着做，根本稳不住，也推不动",
+   "为了更远幅度超出可控范围，脊柱已经失稳",
+   "手肘塌下去，变成只压手腕"
+  ],
+  "alt": "健腹轮前推",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "back",
+  "type": "bodyweight",
+  "name": "跪姿健腹轮前推",
+  "en": "Ab Wheel Rollout",
+  "target": "前锯肌、核心、背阔肌",
+  "sets": "热身 2 组，做到接近力竭",
+  "ts": "04:46",
+  "cues": [
+   "跪姿握轮，手腕略微屈曲，减少腕部压力",
+   "肩胛保持前伸位，核心整段收紧再动",
+   "髋部往后坐一点就是最基础的退阶版本",
+   "想加难度可把膝盖离地，或把重心继续往前送",
+   "前推到底时去感受背与腹部被拉长的收缩"
+  ],
+  "mistakes": [
+   "髋部一路后移，变成只推手臂",
+   "手腕塌陷，压力全压在腕关节上",
+   "幅度过大失去躯干控制，改由肩代偿",
+   "身体整体后坐，动作变成前后摇摆"
+  ],
+  "alt": "泡沫轴前推",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "back",
+  "type": "warm",
+  "name": "跪姿肘屈伸",
+  "en": "Kneeling Elbow Flexion and Extension",
+  "target": "前锯肌、肩胛稳定",
+  "sets": "热身 2 组，每组 8-10 次或静态保持",
+  "ts": "07:04",
+  "cues": [
+   "肩胛先主动前伸顶出去，再屈伸手肘",
+   "吸气配合动作，用呼吸把后背撑开",
+   "觉得太轻松就把重心往后坐，负荷自然变大",
+   "肩部不适者缩小幅度，或改成静态撑住"
+  ],
+  "mistakes": [
+   "幅度过大，肩前侧出现不适",
+   "只动手肘，肩胛全程不参与",
+   "忘记吸气，靠憋气硬撑",
+   "重心前移过头，直接压在手腕上"
+  ],
+  "alt": "静态支撑保持",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "back",
+  "type": "machine",
+  "name": "绳索直臂下压",
+  "en": "Straight-Arm Pulldown",
+  "target": "背阔肌",
+  "sets": "4 组（先 1-2 组热身）",
+  "ts": "08:14",
+  "cues": [
+   "身体只微微前倾，别整个趴下去",
+   "手腕略微内扣，半旋前握更容易找到背",
+   "发力方向是正下方，不是往后拉",
+   "肩胛锁住不动，只做肩关节伸",
+   "压到底停一下，主动收缩背阔",
+   "回程别放太高，张力一散这组就白做"
+  ],
+  "mistakes": [
+   "往后拉把手，把下压做成了划船",
+   "前倾太多，靠体重往下压",
+   "回程放得又高又松，丢掉全程张力",
+   "手腕松掉，力量传不到背上"
+  ],
+  "alt": "单臂绳索直臂下压",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "back",
+  "type": "machine",
+  "name": "单臂绳索划船",
+  "en": "Single-Arm Cable Row",
+  "target": "背阔肌、大圆肌",
+  "sets": "每侧 4 组，组间休息 2-3 分钟",
+  "ts": "11:35",
+  "cues": [
+   "双脚踩实，空闲手撑住器械把身体推离滑轮",
+   "先把胸椎摆回中立位，再开始拉",
+   "拉之前深吸一口气，用扩张感预紧张背",
+   "对抗侧屈，躯干不跟着倒向一侧",
+   "肘部贴身略内收，再向后完成伸肩",
+   "回程留一点行程，别让重量把肩胛拽出去"
+  ],
+  "mistakes": [
+   "越拉越侧弯，用身体代偿发力",
+   "拉得太高，手往上跑，肩胛被拉开",
+   "呼吸太浅或憋气，背根本展不开",
+   "一味追求幅度，肩胛失稳后还在硬拉"
+  ],
+  "alt": "坐姿双手绳索划船",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "back",
+  "type": "machine",
+  "name": "对握高位下拉",
+  "en": "Neutral-Grip Lat Pulldown",
+  "target": "背阔肌外侧缘",
+  "sets": "4 组",
+  "ts": "18:50",
+  "cues": [
+   "中宽对握再稍加外旋，手肘会自然内收",
+   "身体只小幅前倾，前倾是为了抵消后仰",
+   "起始先深吸气，让肋骨和背阔一起撑开",
+   "下拉幅度按肩胛控制力决定，别硬求更低",
+   "主动把肘往内收，找肩胛下角外侧的拉伸",
+   "离心段控住，髋部稳住，不让人被带上去"
+  ],
+  "mistakes": [
+   "身体后仰，下拉做成了划船",
+   "拉到最低时肩部前扣、耸肩",
+   "重量偏大，离心段被重量拽着走",
+   "回程彻底放松，张力全丢"
+  ],
+  "alt": "宽握高位下拉",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "back",
+  "type": "machine",
+  "name": "坐姿双手绳索划船",
+  "en": "Seated Cable Row (Two-Arm)",
+  "target": "背阔肌、中背",
+  "sets": "4 组",
+  "ts": "29:08",
+  "cues": [
+   "脚踩实，脚跟蹬地、后链收紧稳住骨盆",
+   "从身体微屈的姿势起步，不要坐得笔直",
+   "先让背阔预紧张，再沿肚脐方向拉",
+   "用肩胛前伸而不是塌胸弓背去就位",
+   "肘略内收地拉，不要往上提",
+   "回程只放到一半多一点，保持张力"
+  ],
+  "mistakes": [
+   "腿松、骨盆散，压力全落到下背",
+   "一拉就后仰，背的效率立刻下降",
+   "过度挺胸塌腰，腰椎幅度过大",
+   "末端耸肩、肩胛往前翻"
+  ],
+  "alt": "单臂绳索划船",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "back",
+  "type": "machine",
+  "name": "单臂全幅绳索下压",
+  "en": "Single-Arm Full-Range Cable Press-Down",
+  "target": "背阔肌",
+  "sets": "每侧 4 组",
+  "ts": "35:01",
+  "cues": [
+   "手只略微外旋，别转到极限，免得前臂吃力",
+   "全程手腕角度不变，回程也不要内旋",
+   "身体后仰约 20 度，是重心后移而不是塌腰",
+   "肩胛先稳住，再向下压把手",
+   "路线是往下往前下方，不是往回拉",
+   "压到底略作停顿，确认背在收紧"
+  ],
+  "mistakes": [
+   "侧屈过度，身体明显倒向一侧",
+   "躯干跟着旋转借力",
+   "抬手时弓背，肩胛往前翻",
+   "发力方向偏后，变成纯用手臂拉"
+  ],
+  "alt": "绳索直臂下压",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "back",
+  "type": "machine",
+  "name": "胸抵斜板肩胛后缩划船",
+  "en": "Chest-Supported Scapular Retraction Row",
+  "target": "中背（菱形肌、中斜方、大圆肌）",
+  "sets": "3 组，每组做到后缩到位",
+  "ts": "42:40",
+  "cues": [
+   "胸抵住斜板，躯干整段贴稳不动",
+   "只做肩胛后缩，脊柱不参与伸展",
+   "后缩幅度不大，但每一下都要做满",
+   "吸气时把气吸向后背，胸口不要鼓起来",
+   "手肘略打开，让大圆肌一起收紧"
+  ],
+  "mistakes": [
+   "靠伸展脊柱把胸口抬起来代偿",
+   "肋骨外翻、身体塌下去",
+   "后缩不到位，只拉了一点点",
+   "力竭后耸肩弓背，动作走形"
+  ],
+  "alt": "器械反向飞鸟",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "稳定优先原则",
+  "en": "Torso and Scapular Stability First",
+  "target": "躯干与肩胛稳定",
+  "sets": "",
+  "ts": "01:24",
+  "cues": [
+   "先锁住躯干和肩胛，再让肩关节单独动",
+   "拉或划都一样，起点必须是稳定姿势",
+   "躯干跟着动，背的训练就失去效率"
+  ],
+  "mistakes": [
+   "把全身当成一个整体一起晃",
+   "靠躯干摆动制造幅度"
+  ],
+  "alt": "",
+  "body": "背部训练最重要的一条：无论拉还是划，躯干和肩胛必须先处在稳定位置，再由肩关节完成目标动作。全身一起动会让背几乎不受力，这是动作失效最常见的原因。",
+  "part": "背"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "热身是激活不是放松",
+  "en": "Warm-Up Means Activation",
+  "target": "肩胛活动度、前锯肌",
+  "sets": "",
+  "ts": "01:05",
+  "cues": [
+   "热身以激活为主，放松拉伸放在次要位置",
+   "重点打开肩胛活动度，让前锯肌和核心参与",
+   "热身动作就是正式动作的缩小版"
+  ],
+  "mistakes": [
+   "把热身当成拉长肌肉的拉伸环节",
+   "热身随便动两下就上重量"
+  ],
+  "alt": "",
+  "body": "热身的目标不是松弛，而是激活：先把肩胛的活动度和控制力打开，让前锯肌、核心进入工作状态。稳定能力建立起来，后面的正式组才有质量。",
+  "part": "背"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "幅度不等于收益",
+  "en": "Range of Motion Must Stay Controllable",
+  "target": "动作质量控制",
+  "sets": "",
+  "ts": "04:39",
+  "cues": [
+   "幅度上限由可控程度决定，不是越远越好",
+   "超出控制后先停，别继续加行程",
+   "宁可缩短行程，也要保住躯干和肩胛稳定"
+  ],
+  "mistakes": [
+   "一味追求更大行程",
+   "失控后仍继续推远，让肩和脊柱代偿"
+  ],
+  "alt": "",
+  "body": "更大幅度并不总是更好。一旦超出现有控制能力，代偿就会从肩和脊柱冒出来，稳定性先丢，目标肌肉反而更少参与。判断标准是能不能稳住，而不是能推多远。",
+  "part": "背"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "组次安排与重量选择",
+  "en": "Sets, Reps and Load Selection",
+  "target": "训练安排",
+  "sets": "每个动作 4 组，组间 2-3 分钟",
+  "ts": "14:32",
+  "cues": [
+   "每个动作大约 4 组，不用堆太多",
+   "接近力竭的组，组间休息 2-3 分钟",
+   "重量服务于收缩质量，不为数字加重量",
+   "次数自己做记录，重点是每一下都标准"
+  ],
+  "mistakes": [
+   "为了加重量牺牲收缩和稳定",
+   "组间休息太短，后几组只能甩重量",
+   "只数次数，不管动作是否走形"
+  ],
+  "alt": "",
+  "body": "视频给出的框架是每个动作约 4 组，接近力竭的组之间休息 2-3 分钟。重量和次数没有统一答案，原则是先保证每一下的动作质量；重量一旦超过可控范围，练的就不再是背。",
+  "part": "背"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "螺丝理论：两端同时固定",
+  "en": "Screw Theory",
+  "target": "全程张力维持",
+  "sets": "",
+  "ts": "27:47",
+  "cues": [
+   "把背想成湿毛巾，两端同时反向用力才拧得出水",
+   "髋部稳住，手往上抬时主动对抗",
+   "离心段同样保持收缩，不让张力散掉"
+  ],
+  "mistakes": [
+   "只固定一端，另一端被重量带走",
+   "回程放手不管，全程张力断掉"
+  ],
+  "alt": "",
+  "body": "拧毛巾要两端同时用力，只有一端固定就永远拧不干。背部训练同理：骨盆与手两端都要稳住并反向对抗，尤其离心段要抵抗手上抬，才能全程保持收缩。",
+  "part": "背"
+ },
+ {
+  "cat": "other",
+  "type": "knowledge",
+  "name": "下压还是后缩：练哪块就动哪个关节",
+  "en": "Depression vs Retraction",
+  "target": "背阔肌与中背的区分",
+  "sets": "",
+  "ts": "45:44",
+  "cues": [
+   "练背阔靠肩胛下压，同时收小幅度",
+   "练中上背以肩胛后缩为主，不必刻意下压",
+   "两者共同点：脊柱必须保持稳定"
+  ],
+  "mistakes": [
+   "全程只有肩胛后缩，还以为在练背阔",
+   "靠伸展脊柱代替肩胛后缩"
+  ],
+  "alt": "",
+  "body": "想练背阔，关键是肩胛下压并把幅度收小；想练中背和上背，则以肩胛后缩为主，不需要下压。动作路径决定练到哪一段，但无论练哪块，脊柱稳定都是前提。",
+  "part": "背"
+ },
+ {
+  "cat": "leg",
+  "type": "bodyweight",
+  "name": "徒手深蹲",
+  "en": "Bodyweight squat",
+  "target": "股四头肌、臀大肌、核心",
+  "sets": "3 组 × 10–12",
+  "ts": "",
+  "cues": [
+   "双脚与肩同宽，脚尖朝前或略外八，重心压在全脚掌",
+   "先屈髋把臀部向后送，再屈膝下蹲，膝盖跟着脚尖方向打开",
+   "下到髋部略低于膝盖，或到能保持腰背中立的最低点",
+   "全程膝盖不内扣、脚跟不离地",
+   "起身用脚掌踩实、臀腿一起发力，胸口保持朝前"
+  ],
+  "mistakes": [
+   "膝盖内扣、脚跟抬起",
+   "弓背塌腰往下坐",
+   "起身时先抬屁股，做成早安深蹲"
+  ],
+  "alt": "高脚杯深蹲、箱式深蹲、靠墙静蹲",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "glute",
+  "type": "bodyweight",
+  "name": "臀桥",
+  "en": "Glute bridge",
+  "target": "臀大肌、后侧链",
+  "sets": "3 组 × 12–15",
+  "ts": "",
+  "cues": [
+   "仰卧屈膝，脚跟离臀部约一掌，双脚与髋同宽",
+   "收腹、下巴微收，先让骨盆稍微后倾再发力",
+   "用脚跟蹬地，臀部把髋顶起来",
+   "顶到肩、髋、膝成一条直线就停 1 秒，不要继续顶腰",
+   "慢慢下放，臀部不完全放松就起下一次"
+  ],
+  "mistakes": [
+   "靠腰椎过伸把髋顶高",
+   "用大腿后侧和腰代偿，臀部没感觉",
+   "脚离臀部太远，变成腿后侧主导"
+  ],
+  "alt": "单腿臀桥、负重臀桥、臀推",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "glute",
+  "type": "bodyweight",
+  "name": "臀推",
+  "en": "Hip thrust",
+  "target": "臀大肌",
+  "sets": "3 组 × 12–15",
+  "ts": "",
+  "cues": [
+   "上背靠在长凳边缘，凳高大约到肩胛下角",
+   "双脚与髋同宽，脚跟踩实，膝盖约 90°",
+   "下巴微收、肋骨下沉，用臀发力顶髋",
+   "顶端肩、髋、膝成一条线，夹紧臀部停 1 秒",
+   "下放到臀部接近地面，腰不要塌"
+  ],
+  "mistakes": [
+   "顶腰代替伸髋",
+   "脚离身体太近或太远，膝角不对",
+   "顶端没夹紧就下放，靠惯性弹"
+  ],
+  "alt": "臀桥、单腿臀推、绳索后踢腿",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "core",
+  "type": "bodyweight",
+  "name": "平板支撑",
+  "en": "Plank",
+  "target": "腹横肌、腹直肌、肩胛稳定",
+  "sets": "2 组 × 20–30 秒",
+  "ts": "",
+  "cues": [
+   "肘关节在肩膀正下方，前臂平行支撑",
+   "收腹、夹臀，让肋骨和骨盆靠近",
+   "头到脚跟成一条直线，不塌腰也不翘屁股",
+   "正常呼吸，不憋气",
+   "撑不住就停，别用塌腰换时间"
+  ],
+  "mistakes": [
+   "塌腰，压力全落在腰椎",
+   "憋气",
+   "头抬太高或低头埋肩"
+  ],
+  "alt": "跪姿平板支撑、侧平板",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "chest",
+  "type": "bodyweight",
+  "name": "跪姿俯卧撑",
+  "en": "Kneeling push-up",
+  "target": "胸大肌、肱三头肌、前三角",
+  "sets": "3 组 × 6–10",
+  "ts": "",
+  "cues": [
+   "双手比肩略宽，手腕在肩膀正下方",
+   "膝盖着地，从膝到肩保持一条直线",
+   "屈肘下放，肘与身体约 45°，胸口离地一拳",
+   "推起时先把胸推离地面，不要先抬屁股",
+   "全程核心收紧，肩胛不塌"
+  ],
+  "mistakes": [
+   "塌腰、屁股先起",
+   "手肘完全向外张成 T 字",
+   "幅度太浅，只做半程"
+  ],
+  "alt": "上斜俯卧撑、哑铃卧推、器械推胸",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "chest",
+  "type": "dumbbell",
+  "name": "哑铃卧推",
+  "en": "Dumbbell bench press",
+  "target": "胸大肌、前三角、肱三头",
+  "sets": "3 组 × 8–12",
+  "ts": "",
+  "cues": [
+   "肩胛骨后缩下沉贴住凳面，胸廓微挺",
+   "哑铃在胸线正上方，手腕保持中立不后折",
+   "下放到肘略低于胸，或到肩部舒服的深度",
+   "推到胸收紧就够，不用把肘锁死",
+   "起哑铃用大腿顶或用同伴递，别用腰拽"
+  ],
+  "mistakes": [
+   "顶腰起桥，肩胛失稳",
+   "下放过深，肩前侧压力大",
+   "手腕过度后折",
+   "两臂轨迹外扩成一条直线"
+  ],
+  "alt": "器械推胸、史密斯卧推、跪姿俯卧撑",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "shoulder",
+  "type": "machine",
+  "name": "绳索侧平举",
+  "en": "Cable lateral raise",
+  "target": "三角肌中束",
+  "sets": "2 组 × 12–15",
+  "ts": "",
+  "cues": [
+   "滑轮调到最低，侧对器械站，另一只手扶住架子",
+   "手臂微屈，朝身体前外侧斜上方抬，不要正侧面平推",
+   "抬到接近肩高就停，不要过肩",
+   "下放控制住，回到身体侧前方再起",
+   "重量轻、次数多，躯干全程不后仰"
+  ],
+  "mistakes": [
+   "重量一大就后仰，用腰甩",
+   "抬过肩，变成斜方肌主导",
+   "手肘锁死伸直"
+  ],
+  "alt": "哑铃侧平举、器械侧平举、弹力带侧平举",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "back",
+  "type": "machine",
+  "name": "绳索高位下拉",
+  "en": "Cable lat pulldown",
+  "target": "背阔肌、大圆肌",
+  "sets": "3 组 × 10–12",
+  "ts": "",
+  "cues": [
+   "膝盖卡进压腿垫，握距略宽于肩",
+   "先下沉肩胛，再屈肘把横杆拉到锁骨附近",
+   "身体只小幅后仰，不要来回晃",
+   "回程控制，手臂伸直但肩胛不完全松开",
+   "想着肘往身体两侧下方走，不是用手臂拉"
+  ],
+  "mistakes": [
+   "后仰借力，把下拉做成划船",
+   "拉到颈后",
+   "含胸弓背、耸肩"
+  ],
+  "alt": "对握高位下拉、辅助引体向上、器械下拉",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "core",
+  "type": "bodyweight",
+  "name": "鸟狗",
+  "en": "Bird dog",
+  "target": "核心抗旋转、竖脊肌、臀中肌",
+  "sets": "2 组 × 8–10 次/侧",
+  "ts": "",
+  "cues": [
+   "四点跪姿，手腕在肩下、膝盖在髋下",
+   "收紧腹部，先把腰椎摆到中立位",
+   "对侧手和腿同时伸直，抬到大腿与地面平行就够",
+   "伸展时骨盆不旋转、不塌腰",
+   "停 2 秒再慢慢收回，换另一侧"
+  ],
+  "mistakes": [
+   "抬腿过高，腰椎过伸",
+   "骨盆跟着转",
+   "速度太快，靠惯性甩"
+  ],
+  "alt": "死虫、跪姿对侧伸展、平板支撑",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "core",
+  "type": "bodyweight",
+  "name": "死虫",
+  "en": "Dead bug",
+  "target": "腹横肌、腹直肌、核心抗伸展",
+  "sets": "2 组 × 8–10 次/侧",
+  "ts": "",
+  "cues": [
+   "仰卧，双臂指向天花板，髋和膝各 90°",
+   "腰背贴地，先吐气让肋骨下沉",
+   "对侧手和腿慢慢往地面放，腰始终不离开地面",
+   "放到一半或腰快离地就收回",
+   "全程呼吸，不憋气"
+  ],
+  "mistakes": [
+   "腰离地拱起",
+   "腿伸太快、幅度太大",
+   "憋气"
+  ],
+  "alt": "鸟狗、仰卧交替伸腿、平板支撑",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "leg",
+  "type": "dumbbell",
+  "name": "高脚杯深蹲",
+  "en": "Goblet squat",
+  "target": "股四头肌、臀大肌、核心",
+  "sets": "3 组 × 10–12",
+  "ts": "",
+  "cues": [
+   "双手捧住哑铃或壶铃贴在胸前，肘部朝下",
+   "双脚略宽于肩，脚尖略外八",
+   "屈髋屈膝一起下蹲，膝盖跟着脚尖方向打开",
+   "蹲到肘能碰到膝盖内侧或更低，腰背保持中立",
+   "起身时脚掌踩实，臀腿一起发力"
+  ],
+  "mistakes": [
+   "重量压在手臂上，躯干前倾太多",
+   "膝盖内扣",
+   "脚跟离地"
+  ],
+  "alt": "徒手深蹲、杠铃深蹲、史密斯深蹲",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "leg",
+  "type": "bodyweight",
+  "name": "箭步蹲",
+  "en": "Lunge",
+  "target": "股四头肌、臀大肌、臀中肌",
+  "sets": "2 组 × 8–10 次/侧",
+  "ts": "",
+  "cues": [
+   "站距与髋同宽，向前或向后跨一大步",
+   "下蹲时前脚膝盖朝脚尖方向，不内扣",
+   "后膝下沉到接近地面，躯干保持直立",
+   "前脚全脚掌踩实，用前腿发力起身",
+   "步幅小一点更容易稳住膝盖"
+  ],
+  "mistakes": [
+   "步幅太小，膝盖压力集中",
+   "前膝内扣",
+   "躯干前倾或左右晃"
+  ],
+  "alt": "保加利亚分腿蹲、后撤步箭步蹲、高脚杯深蹲",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "glute",
+  "type": "bodyweight",
+  "name": "侧卧抬腿",
+  "en": "Side-lying leg raise",
+  "target": "臀中肌、髋外展肌",
+  "sets": "2 组 × 12–15 次/侧",
+  "ts": "",
+  "cues": [
+   "侧卧，下侧腿微屈，上侧腿伸直与身体成一条线",
+   "髋部略向前倾，别向后翻",
+   "脚尖朝前或略朝下，用臀侧发力把腿抬起",
+   "抬到约 45° 就停，不要抬到极限",
+   "慢慢下放，不碰下侧腿就再起"
+  ],
+  "mistakes": [
+   "骨盆向后翻转，靠腰方肌代偿",
+   "抬腿过高，变成腰侧发力",
+   "速度太快甩腿"
+  ],
+  "alt": "弹力带侧走、站姿髋外展、坐姿髋外展",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "leg",
+  "type": "machine",
+  "name": "倒蹬机",
+  "en": "Leg press",
+  "target": "股四头肌、臀大肌",
+  "sets": "3 组 × 12–15",
+  "ts": "",
+  "cues": [
+   "背和臀贴紧靠垫，腰不要拱起离开靠背",
+   "双脚与肩同宽踩在踏板中上部，脚尖略外八",
+   "下放到膝盖约 90°，或臀部快卷起前就推起",
+   "膝盖跟着脚尖方向，不要内扣",
+   "推起时膝盖不锁死，留一点弯曲"
+  ],
+  "mistakes": [
+   "下放过深，骨盆卷起、腰椎离开靠垫",
+   "膝盖内扣",
+   "脚放得太低，膝盖压力集中"
+  ],
+  "alt": "史密斯深蹲、高脚杯深蹲、腿举（换脚位）",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "glute",
+  "type": "machine",
+  "name": "坐姿髋外展",
+  "en": "Seated hip abduction",
+  "target": "臀中肌、臀小肌",
+  "sets": "3 组 × 12–15",
+  "ts": "",
+  "cues": [
+   "坐到最里侧，背和臀贴紧靠垫",
+   "双脚踩在踏板上，膝垫贴在大腿外侧",
+   "用臀部外侧发力把腿向外打开，身体不要后仰",
+   "打开到最大停 1 秒，再慢慢收回",
+   "收回时不要完全松掉，保持一点张力"
+  ],
+  "mistakes": [
+   "身体前倾或后仰借力",
+   "幅度太大靠惯性甩",
+   "重量太大，变成腰和髋屈肌代偿"
+  ],
+  "alt": "侧卧抬腿、弹力带侧走、站姿髋外展",
+  "body": "",
+  "part": ""
+ },
+ {
+  "cat": "back",
+  "type": "machine",
+  "name": "单手器械反手高位下拉",
+  "en": "Single-arm underhand machine pulldown",
+  "target": "背阔肌下缘、肱二头肌",
+  "sets": "3 组 × 10–12",
+  "ts": "",
+  "cues": [
+   "单手抓把手，反手握（掌心朝自己），手腕保持中立",
+   "压腿垫卡住大腿，躯干只轻微后仰，不要侧倾",
+   "先沉肩，再用肘引导把把手拉到肩胛下方",
+   "肘贴住身体侧面，别向外翻",
+   "回程慢放，手臂接近伸直但肩胛不松掉"
+  ],
+  "mistakes": [
+   "身体侧倾、用腰把重量拽下来",
+   "耸肩拉，背没参与",
+   "回程完全放松，张力丢了",
+   "手腕后折，肘内侧压力大"
+  ],
+  "alt": "单手绳索反手高位下拉、对握高位下拉",
+  "body": "",
+  "part": ""
+ }
+];
+let libState = { cat:"leg", type:"all", q:"" };
+
+const $libList = document.getElementById("libList");
+const $libCats = document.getElementById("libCats");
+const $libTypes = document.getElementById("libTypes");
+const $libQ = document.getElementById("libQ");
+
+function libEsc(s){
+  return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+}
+function libCount(cat){ return LIB.filter(d => d.cat === cat).length; }
+
+function libRenderCats(){
+  $libCats.innerHTML = LIB_CATS.map(c => {
+    const n = libCount(c.id);
+    const on = libState.cat === c.id && !libState.q;
+    return `<button class="lib-tab ${on ? "on" : ""}" data-cat="${c.id}">${c.name}${n ? " " + n : ""}</button>`;
+  }).join("");
+}
+function libRenderTypes(){
+  if (libState.q){ $libTypes.innerHTML = ""; return; }
+  let items;
+  if (libState.cat === "other"){
+    const parts = [...new Set(LIB.filter(d => d.cat === "other").map(d => d.part))];
+    items = [["all","全部"]].concat(parts.map(p => [p, p]));
+  } else {
+    const set = new Set(LIB.filter(d => d.cat === libState.cat).map(d => d.type));
+    const list = [...set];
+    if (list.length < 2){ $libTypes.innerHTML = ""; return; }
+    items = [["all","全部"]].concat(list.map(t => [t, LIB_TYPES[t] || t]));
+  }
+  $libTypes.innerHTML = items.map(([id, label]) =>
+    `<button class="${libState.type === id ? "on" : ""}" data-type="${id}">${label}</button>`
+  ).join("");
+}
+function libCardOf(d){
+  if (d.type === "knowledge"){
+    return `<article class="lib-card">
+      <div class="lib-h"><h3>${libEsc(d.name)}</h3><span class="lib-ts">${d.ts || ""}</span></div>
+      <div class="lib-tags"><span class="hl">${libEsc(d.part || "通用")}</span></div>
+      <div class="lib-body">${libEsc(d.body)}</div>
+    </article>`;
+  }
+  const cues = (d.cues || []).map(s => `<li>${libEsc(s)}</li>`).join("");
+  const mist = (d.mistakes && d.mistakes.length)
+    ? `<div class="lib-mist"><b>常见错误</b><ul>${d.mistakes.map(s => `<li>${libEsc(s)}</li>`).join("")}</ul></div>` : "";
+  const alt = d.alt ? `<div class="lib-alt"><b>可换：</b>${libEsc(d.alt)}</div>` : "";
+  return `<article class="lib-card">
+    <div class="lib-h">
+      <div><h3>${libEsc(d.name)}</h3><div class="lib-en">${libEsc(d.en)}</div></div>
+      <span class="lib-ts">${d.ts || ""}</span>
+    </div>
+    <div class="lib-tags">
+      <span class="hl">${libEsc(d.target)}</span>
+      <span>${LIB_TYPES[d.type] || d.type}</span>
+      ${d.sets ? `<span>${libEsc(d.sets)}</span>` : ""}
+    </div>
+    <ul class="cues">${cues}</ul>
+    ${mist}${alt}
+  </article>`;
+}
+function libRender(){
+  let rows;
+  if (libState.q){
+    const q = libState.q.toLowerCase();
+    rows = LIB.filter(d => {
+      const hay = [d.name, d.en, d.target, d.sets, d.body, (d.cues||[]).join(" "), (d.mistakes||[]).join(" "), d.alt, d.part]
+        .filter(Boolean).join(" ").toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+  } else {
+    rows = LIB.filter(d => {
+      if (d.cat !== libState.cat) return false;
+      if (libState.type === "all") return true;
+      return libState.cat === "other" ? d.part === libState.type : d.type === libState.type;
+    });
+  }
+  if (!rows.length){
+    const cat = LIB_CATS.find(c => c.id === libState.cat);
+    $libList.innerHTML = `<div class="lib-card" style="text-align:center;color:#9AA3AF">`
+      + `${libState.q ? "没有匹配的内容" : (cat ? cat.name + " 还没整理" : "还没有内容")}</div>`;
+    return;
+  }
+  $libList.innerHTML = rows.map(libCardOf).join("");
+}
+function libRenderAll(){ libRenderCats(); libRenderTypes(); libRender(); }
+
+$libCats.addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]");
+  if (!b) return;
+  libState.cat = b.dataset.cat; libState.type = "all"; libState.q = ""; $libQ.value = "";
+  libRenderAll();
+});
+$libTypes.addEventListener("click", e => {
+  const b = e.target.closest("[data-type]");
+  if (!b) return;
+  libState.type = b.dataset.type;
+  libRenderAll();
+});
+$libQ.addEventListener("input", () => {
+  libState.q = $libQ.value.trim();
+  libRenderAll();
+});
+
+/* 视图切换 */
+document.getElementById("views").addEventListener("click", e => {
+  const b = e.target.closest("[data-view]");
+  if (!b) return;
+  const isLib = b.dataset.view === "lib";
+  document.body.classList.toggle("view-lib", isLib);
+  document.querySelectorAll("#views button").forEach(x => x.classList.toggle("on", x === b));
+  if (isLib) libRenderAll();
+  window.scrollTo({ top: 0 });
+});
+
+/* 动作要领弹层：只认「同一个动作」，不做模糊匹配 */
+const CUE_ALIAS = {
+  "器械上斜推胸": "上斜器械推胸",
+  "器械推胸": "坐姿器械平推",
+  "绳索坐姿划船": "坐姿双手绳索划船",
+  "坐姿绳索划船": "坐姿双手绳索划船",
+  "直臂下压": "绳索直臂下压",
+  "反向飞鸟": "坐姿反飞鸟",
+  "俯身腿弯举": "俯卧腿弯举",
+  "坐姿哑铃推举": "哑铃推肩",
+  "坐姿哑铃推肩": "哑铃推肩"
+};
+function findCue(name){
+  if (!name) return null;
+  const target = CUE_ALIAS[name] || name;
+  return LIB.find(d => d.name === target && d.type !== "knowledge") || null;
+}
+function nameHtml(name){
+  return findCue(name)
+    ? `<span class="name cue" data-cue="${libEsc(name)}">${libEsc(name)}</span>`
+    : `<span class="name">${libEsc(name)}</span>`;
+}
+function openCue(name){
+  const hit = findCue(name);
+  if (!hit){ toast("动作库暂时没有「" + name + "」"); return; }
+  document.getElementById("cueTitle").textContent = hit.name;
+  document.getElementById("cueTarget").textContent =
+    (hit.name === name ? "" : "对应「" + name + "」· ")
+    + [hit.en, hit.target, hit.sets].filter(Boolean).join(" · ");
+  const cues = (hit.cues || []).map(c => `<li>${libEsc(c)}</li>`).join("");
+  const mist = (hit.mistakes && hit.mistakes.length)
+    ? `<div class="cue-mist"><b>常见错误</b><ul>${hit.mistakes.map(m => `<li>${libEsc(m)}</li>`).join("")}</ul></div>` : "";
+  const alt = hit.alt ? `<div class="lib-alt"><b>可换：</b>${libEsc(hit.alt)}</div>` : "";
+  document.getElementById("cueBody").innerHTML = (cues ? `<ul>${cues}</ul>` : "") + mist + alt;
+  document.getElementById("cueSheet").classList.add("show");
+}
+
+
+/* ================= 自己编辑 8 天计划 ================= */
+let edDraft = null, edId = null;
+
+function clonePlan(plan){
+  return JSON.parse(JSON.stringify(plan)).map(p => ({
+    d: p.d,
+    t: p.t || "",
+    rest: !!p.rest,
+    items: p.rest ? [] : (p.items || []).map(it => ({ n: it.n || "", s: it.s || "", w: it.w || "", a: it.a || [] })),
+    note: p.note || ""
+  }));
+}
+function openEditor(id){
+  if (id && VERSIONS[id] && VERSIONS[id].custom){
+    edId = id;
+    edDraft = { title: VERSIONS[id].title, plan: clonePlan(VERSIONS[id].plan) };
+  } else {
+    edId = null;
+    const V = VERSIONS[activeId];
+    edDraft = { title: V.custom ? V.title + " 改" : "我的计划", plan: clonePlan(V.plan) };
+  }
+  document.getElementById("edName").value = edDraft.title;
+  document.getElementById("edTitle").textContent = edId ? "编辑计划" : "新建计划";
+  document.getElementById("edDel").style.display = edId ? "block" : "none";
+  document.getElementById("edHint").textContent = edId
+    ? "改的是「" + VERSIONS[id].title + "」本身，保存后立刻生效。"
+    : "已把「" + VERSIONS[activeId].tag + " · " + VERSIONS[activeId].title + "」复制成草稿，直接改就行；想从空开始就点下面的「清空全部动作」。";
+  renderEditor();
+  document.body.classList.add("view-edit");
+  window.scrollTo({ top: 0 });
+}
+function renderEditor(){
+  document.getElementById("edBody").innerHTML = edDraft.plan.map((day, di) => {
+    const d = di + 1;
+    const items = (day.items || []).map((it, ii) => `
+      <div class="ed-item" data-i="${ii}">
+        <input class="ed-n" list="libNames" placeholder="动作名" value="${libEsc(it.n)}">
+        <button class="ed-x" data-del="${ii}" aria-label="删除这个动作">✕</button>
+        <input class="ed-s" placeholder="3 × 10–12" value="${libEsc(it.s)}">
+        <input class="ed-w" placeholder="重量（可空）" value="${libEsc(it.w)}">
+      </div>`).join("");
+    return `<div class="ed-day" data-d="${d}">
+      <div class="ed-dh">
+        <span class="ed-num">第 ${d} 天</span>
+        <input class="ed-t" maxlength="14" placeholder="${day.rest ? "休息" : "标题，如 腿臀"}" value="${libEsc(day.t)}">
+        <label class="ed-rest"><input type="checkbox" ${day.rest ? "checked" : ""}>休息</label>
+      </div>
+      <div class="ed-items" style="${day.rest ? "display:none" : ""}">
+        ${items || '<div class="ed-empty">还没有动作，点下面加一个</div>'}
+        <button class="ed-add" data-add="${d}">＋ 加动作</button>
+      </div>
+      <input class="ed-note" maxlength="60" placeholder="备注（可空）" value="${libEsc(day.note)}">
+    </div>`;
+  }).join("");
+}
+function syncDraft(){
+  document.querySelectorAll("#edBody .ed-day").forEach(el => {
+    const d = Number(el.dataset.d);
+    const day = edDraft.plan[d-1];
+    if (!day) return;
+    day.t = el.querySelector(".ed-t").value.trim();
+    day.rest = el.querySelector(".ed-rest input").checked;
+    day.note = el.querySelector(".ed-note").value.trim();
+    day.items = [...el.querySelectorAll(".ed-item")].map(itEl => {
+      const old = (day.items[Number(itEl.dataset.i)] || {});
+      return {
+        n: itEl.querySelector(".ed-n").value.trim(),
+        s: itEl.querySelector(".ed-s").value.trim(),
+        w: itEl.querySelector(".ed-w").value.trim(),
+        a: old.a || []
+      };
+    });
+  });
+}
+function addItem(d){ syncDraft(); edDraft.plan[d-1].items.push({ n: "", s: "", w: "", a: [] }); renderEditor(); }
+function delItem(d, i){ syncDraft(); edDraft.plan[d-1].items.splice(i, 1); renderEditor(); }
+function editorToPlan(){
+  return edDraft.plan.map((day, idx) => {
+    const d = idx + 1;
+    if (day.rest){
+      return { d, t: day.t || "休息", s: "", m: "—", rest: true,
+        items: [{ n: "休息", s: "主动恢复", w: "" }], note: day.note || "不安排训练。" };
+    }
+    const items = day.items.filter(it => it.n).map(it => ({
+      n: it.n,
+      s: it.s || "3 × 10",
+      w: it.w || "",
+      a: Array.isArray(it.a) ? it.a : []
+    }));
+    const sets = items.reduce((sum, it) => {
+      const m = String(it.s).match(/(\d+)/);
+      return sum + (m ? Number(m[1]) : 0);
+    }, 0);
+    return { d, t: day.t || ("第 " + d + " 天"), s: sets ? sets + " 组" : "", m: "—", items, note: day.note || "" };
+  });
+}
+function saveEditor(){
+  syncDraft();
+  for (let i = 0; i < edDraft.plan.length; i++){
+    const day = edDraft.plan[i];
+    if (!day.rest && !day.items.some(it => it.n)){
+      toast("第 " + (i+1) + " 天还没有动作，不练就勾「休息」");
+      return;
+    }
+  }
+  const title = (document.getElementById("edName").value || "").trim() || "我的计划";
+  const id = edId || ("c" + Date.now().toString(36));
+  const rec = { id, tag: "自定", title, desc: "自己排的 8 天循环", plan: editorToPlan(), rules: [], custom: true };
+  const arr = loadCustomPlans().filter(p => p.id !== id);
+  arr.push(rec);
+  lsSet(LS_CUSTOM, JSON.stringify(arr));
+  registerVersions();
+  edDraft = null; edId = null;
+  document.body.classList.remove("view-edit");
+  activeId = id;
+  lsSet(LS_VER, id);
+  PLAN = VERSIONS[id].plan;
+  loadPlanData();
+  viewDate = todayISO(); sheetIdx = -1; swapIdx = -1;
+  syncStartSelects();
+  renderAll(); renderRules(); updatePlanBtn();
+  window.scrollTo({ top: 0 });
+  toast("已保存「" + title + "」");
+}
+function deleteEditorPlan(){
+  if (!edId){ toast("还没保存，直接取消就行"); return; }
+  const V = VERSIONS[edId];
+  if (!confirm("删除「" + V.title + "」？\n它的打卡和重量记录会一起删掉。")) return;
+  lsSet(LS_CUSTOM, JSON.stringify(loadCustomPlans().filter(p => p.id !== edId)));
+  const pre = prefixOf(edId);
+  ["start", "log", "sets", "swap"].forEach(k => { try { localStorage.removeItem(pre + k); } catch(e){} });
+  registerVersions();
+  const wasActive = activeId === edId;
+  edDraft = null; edId = null;
+  document.body.classList.remove("view-edit");
+  if (wasActive){
+    activeId = "a"; lsSet(LS_VER, "a");
+    PLAN = VERSIONS.a.plan; loadPlanData(); viewDate = todayISO();
+  }
+  syncStartSelects();
+  renderAll(); renderRules(); updatePlanBtn();
+  toast("已删除");
+}
+function clearEditorItems(){
+  if (!confirm("清空这个计划里的所有动作？")) return;
+  syncDraft();
+  edDraft.plan.forEach(day => { day.items = []; day.rest = false; });
+  renderEditor();
+}
+function syncStartSelects(){
+  syncSelects(parseISO(start));
+  $sy.value = start.slice(0,4);
+  $sm.value = String(Number(start.slice(5,7)));
+  fillSelect($sd, 1, daysInMonth(Number(start.slice(0,4)), Number(start.slice(5,7))), Number(start.slice(8,10)));
+}
+function fillLibNames(){
+  const dl = document.getElementById("libNames");
+  if (!dl) return;
+  const names = [...new Set(LIB.filter(d => d.type !== "knowledge").map(d => d.name))];
+  dl.innerHTML = names.map(n => `<option value="${libEsc(n)}"></option>`).join("");
+}
+
+document.getElementById("edBody").addEventListener("click", e => {
+  const add = e.target.closest("[data-add]");
+  if (add){ addItem(Number(add.dataset.add)); return; }
+  const del = e.target.closest("[data-del]");
+  if (del){
+    const dayEl = del.closest(".ed-day");
+    delItem(Number(dayEl.dataset.d), Number(del.dataset.del));
+  }
+});
+document.getElementById("edBody").addEventListener("change", e => {
+  if (e.target.matches(".ed-rest input")){
+    const dayEl = e.target.closest(".ed-day");
+    const d = Number(dayEl.dataset.d);
+    syncDraft();
+    if (e.target.checked){ edDraft.plan[d-1].t = ""; edDraft.plan[d-1].note = ""; }
+    renderEditor();
+  }
+});
+document.getElementById("edSave").addEventListener("click", saveEditor);
+document.getElementById("edCancel").addEventListener("click", () => {
+  edDraft = null; edId = null;
+  document.body.classList.remove("view-edit");
+  toast("已取消，没有保存");
+});
+document.getElementById("edDel").addEventListener("click", deleteEditorPlan);
+document.getElementById("edClear").addEventListener("click", clearEditorItems);
+
+libRenderAll();
+fillLibNames();
+updatePlanBtn();
+renderRules();
+renderPref();
+
+/* ---------- 热身/冷身偏好 ---------- */
+function renderPref(){
+  const box = document.getElementById("prefBox");
+  if (!box) return;
+  box.innerHTML = `
+    <label class="pref"><input type="checkbox" data-pref="warm" ${pref.warm ? "checked" : ""}><span>热身推荐</span></label>
+    <label class="pref"><input type="checkbox" data-pref="cool" ${pref.cool ? "checked" : ""}><span>冷身推荐</span></label>`;
+}
+document.getElementById("prefBox").addEventListener("change", e => {
+  const k = e.target.dataset.pref;
+  if (!k) return;
+  pref[k] = e.target.checked;
+  lsSet("p8.pref", JSON.stringify(pref));
+  renderCard();
+});
+
+/* ---------- 主题 ---------- */
+(function(){
+  const LS_THEME = "p8.theme";
+  const list = [
+    { id:"paper", name:"01 纸感", dots:["#F7F4EE", "#1B1A17", "#A6583F"] },
+    { id:"neon",  name:"02 夜训", dots:["#0A0B0E", "#D9FF4D", "#4BE3A0"] },
+    { id:"cream", name:"03 奶油", dots:["#FFF7F1", "#FF7A59", "#3FB98F"] },
+    { id:"swiss", name:"04 瑞士", dots:["#FFFFFF", "#0A0A0A", "#0B49F4"] }
+  ];
+  const bg = { paper:"#F7F4EE", neon:"#0A0B0E", cream:"#FFF7F1", swiss:"#FFFFFF" };
+  const box = document.getElementById("themePick");
+  const metaColor = document.querySelector('meta[name="theme-color"]');
+
+  function current(){
+    return document.documentElement.getAttribute("data-theme") || "paper";
+  }
+  function paintPick(){
+    if (!box) return;
+    const cur = current();
+    box.innerHTML = list.map(t => `
+      <button class="theme-opt${t.id === cur ? " on" : ""}" data-theme="${t.id}">
+        <span class="tp">${t.dots.map(c => `<i style="background:${c}"></i>`).join("")}</span>
+        <span class="tp-name">${t.name}</span>
+        <span class="tp-check">✓</span>
+      </button>`).join("");
+  }
+  function apply(id, remember){
+    if (!list.some(t => t.id === id)) id = "paper";
+    document.documentElement.setAttribute("data-theme", id);
+    if (remember) lsSet(LS_THEME, id);
+    if (metaColor) metaColor.setAttribute("content", bg[id] || "#F7F4EE");
+    paintPick();
+  }
+  if (box){
+    box.addEventListener("click", e => {
+      const b = e.target.closest("[data-theme]");
+      if (!b) return;
+      const id = b.dataset.theme;
+      if (id === current()) return;
+      apply(id, true);
+      const t = list.find(x => x.id === id);
+      toast("界面已换成 " + (t ? t.name : id));
+    });
+  }
+  apply(lsGet(LS_THEME) || "paper", false);
+})();
+
+renderAll();
+</script>
+</body>
+</html>
