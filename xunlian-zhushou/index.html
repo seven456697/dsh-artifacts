@@ -238,6 +238,8 @@
   .meta .rec{font-size:11px; color:var(--ok); font-weight:600}
   .meta .vol{font-size:11px; color:var(--ok); font-weight:600; white-space:nowrap}
   .up-mark{font-style:normal; font-weight:700; color:var(--accent); font-size:13px; margin-right:1px}
+  .main-tag{font-style:normal; font-size:9.5px; line-height:1.4; color:var(--accent); background:var(--accent-soft);
+    border-radius:3px; padding:0 4px; margin-left:1px; font-weight:600}
   .prog{
     align-self:flex-start; margin-top:4px; border:1px solid var(--line); background:var(--card-2);
     border-radius:var(--r-pill); padding:1px 8px; font:inherit; font-size:10.5px; color:var(--gray);
@@ -540,6 +542,7 @@
   .s-advice .adv.up{color:var(--accent)}
   .s-advice .adv.down{color:var(--warn)}
   .s-advice .adv.ok{color:var(--ok)}
+  .s-advice .adv.hold{color:var(--gray)}
 
   .swap-list{margin-top:12px; display:flex; flex-direction:column; gap:8px}
   .swap-list .opt{
@@ -969,7 +972,7 @@ const BUILTIN = {
         {n:"器械推肩", s:"3 × 10–12", w:"22.5 kg", a:["坐姿哑铃推举","史密斯肩推","单臂地雷管推举"]},
         {n:"绳索侧平举", s:"5 × 15–20", w:"5 kg", a:["哑铃侧平举","单臂绳索侧平举","器械侧平举","侧卧哑铃侧平举"]},
         {n:"绳索下压", s:"3 × 12–15", w:"20 kg", a:["反手下压","过头绳索臂屈伸","仰卧哑铃臂屈伸"]}
-      ], note:"中束 5 组是肩宽重点；夹胸底部要有拉伸感；卧推 3 秒下放。"},
+      ], note:"中束 5 组是肩宽重点；夹胸底部要有拉伸感；卧推离心 1–2 秒，别放太慢。"},
     
       {d:6, t:"拉日 + 腹", s:"背厚优先", m:"70 分钟", items:[
         {n:"直臂下压", s:"2 × 12–15", w:"轻重量", a:["单臂绳索下拉","仰卧哑铃上拉"]},
@@ -1001,7 +1004,7 @@ const BUILTIN = {
       ["腿部", "只求维持。腿部 11 组 + 提踵 3 组，RIR 4（离力竭差 4 次就停），不做到力竭。"],
       ["跑步", "腿日当天和次日不跑步；户外跑放第 1、2、5、6 天，跑量每周增幅 ≤ 10%。"],
       ["腹肌", "放拉日末尾，10 组 / 8 天；要刻度先降体脂，目标约 12%。"],
-      ["进阶", "次数区间下限都完成且 RPE ≤ 8 再加重量：上肢 +2.5 kg、腿 +2.5–5 kg（跑量没加的周）。器械按配重档位加，常见 5 kg 一档。"]
+      ["进阶", "只有主项（卧推、上斜推胸、高位下拉、坐姿划船、单臂划船）线性加重：次数到上限且 RPE ≤ 8 就 +2.5 kg；辅项与孤立动作保持重量，先把次数做满、动作做标准。每周只挑 2–3 个主项当加重目标。"]
     ]
   },
   b: {
@@ -1448,6 +1451,15 @@ function historyFor(name){
     .filter(x => x.date <= viewDate)
     .sort((a,b) => a.date < b.date ? -1 : 1);
 }
+/* 主项 / 辅项：只有主项建议加重，辅项保持重量、先加次数与质量 */
+const AUX_NAMES = new Set([
+  "器械夹胸","器械推肩","绳索侧平举","绳索下压","反向飞鸟","直臂下压",
+  "单手器械反手高位下拉","绳索 / 哑铃弯举","绳索卷腹","悬垂举腿",
+  "倒蹬机","坐姿腿屈伸","俯身腿弯举","坐姿髋外展","站姿提踵",
+  "鸟狗","死虫","箭步蹲","臀推","臀桥","侧卧抬腿","跪姿俯卧撑",
+  "坐姿哑铃推肩","平板支撑","哑铃罗马尼亚硬拉"
+]);
+function roleOf(it){ return (it && AUX_NAMES.has(it.n)) ? "aux" : "main"; }
 function adviceFor(name, it){
   const h = historyFor(name);
   if (h.length < 2) return null;
@@ -1460,7 +1472,10 @@ function adviceFor(name, it){
   // 1) 加重：最近 2 次都达上限，且最近一次最后一组 RPE<=8（未填 RPE 视为可通过）
   const hitTop = hi > 0 && last2.every(x => recTopR(x.rec) >= hi);
   const rpeOK = lastRpe(last2[1].rec) === 0 || lastRpe(last2[1].rec) <= 8;
-  if (hitTop && rpeOK) return { type: "up", step };
+  if (hitTop && rpeOK){
+    // 主项才提示加重；辅项达到上限时只提示保持
+    return roleOf(it) === "main" ? { type: "up", step } : { type: "hold", step };
+  }
   // 2) 降重：最近 2 次都低于下限
   if (lo > 0 && last2.every(x => recTopR(x.rec) < lo)) return { type: "down", step };
   // 3) 趋势：总容量连续 3 次上涨
@@ -1542,7 +1557,7 @@ function renderCard(){
     return `<div class="row ${on}${swapped ? " swapped" : ""}" data-i="${i}">
       <button class="tick" data-check="${i}" aria-label="完成">✓</button>
       <div class="body">
-        <span class="nline">${nameHtml(nm)}${up}${swapBtn}</span>
+        <span class="nline">${nameHtml(nm)}${roleOf(it) === "main" ? '<i class="main-tag" title="主项：优先加重">主</i>' : ""}${up}${swapBtn}</span>
         ${from}
         ${prog}
       </div>
@@ -2142,6 +2157,7 @@ function updateSetAdvice(){
   if (!a){ box.innerHTML = ""; return; }
   if (a.type === "up") box.innerHTML = `<span class="adv up">↑ 建议下次加重 ${a.step}</span>`;
   else if (a.type === "down") box.innerHTML = `<span class="adv down">↓ 建议降重 ${a.step}，或减少 1 组</span>`;
+  else if (a.type === "hold") box.innerHTML = `<span class="adv hold">— 辅项：保持重量，先加次数、把动作做标准</span>`;
   else box.innerHTML = `<span class="adv ok">✓ 总容量连续上涨，进步趋势良好</span>`;
 }
 function closeSet(){
